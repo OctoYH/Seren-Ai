@@ -1,0 +1,78 @@
+{
+  "judul": "Kenapa Meja Berantakan Bikin Otak Cepat Lelah?",
+  "kalimat": [
+    "Pernah merasa cepat lelah saat bekerja?",
+    "Bisa jadi penyebabnya adalah meja kerja yang berantakan.",
+    "Tanpa disadari, otak terus memproses gangguan visual di sekitar kita.",
+    "Setiap barang yang berserakan bisa menciptakan beban kognitif, sehingga energi mental terkuras hanya untuk mengabaikannya.",
+    "Tidak perlu langsung membersihkan semuanya.",
+    "Cukup rapikan satu laci kecil selama tiga menit hari ini dan rasakan pikiran yang lebih lega."
+  ],
+  "visual": [
+    {
+      "label": "cepat lelah",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong"
+    },
+    {
+      "label": "meja berantakan",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "buku",
+      "kamera": "keluar",
+      "teman": "kosong"
+    },
+    {
+      "label": "gangguan visual",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "tanya",
+      "kamera": "diam",
+      "teman": "kosong"
+    },
+    {
+      "label": "energi terkuras",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "baterai_habis",
+      "kamera": "masuk",
+      "teman": "kosong"
+    },
+    {
+      "label": "tidak perlu",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "hati",
+      "kamera": "keluar",
+      "teman": "kosong"
+    },
+    {
+      "label": "rapikan laci",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "jam",
+      "kamera": "diam",
+      "teman": "kosong"
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim hubungan antara meja berantakan dan kelelahan mental masuk akal secara psikologis (beban kognitif).",
+      "Visual konsisten dengan naskah dan tidak mengandung unsur berisiko."
+    ]
+  },
+  "youtube": {
+    "judul": "Atasi Cepat Lelah dengan Merapikan Meja Kerja",
+    "deskripsi": "Barang yang berserakan di meja kerja dapat menciptakan beban kognitif dan menguras energi mental Anda. Mulailah merapikan satu laci kecil hari ini untuk pikiran yang lebih lega.",
+    "hashtag": [
+      "produktivitas",
+      "mejakerja",
+      "tipskerja",
+      "kesehatanmental"
+    ]
+  }
+}
