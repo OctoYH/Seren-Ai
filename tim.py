@@ -1,6 +1,5 @@
 # Perencana -> Penulis -> Editor -> Sutradara -> Animator -> Pemeriksa
 import json, os, re, time, glob, datetime
-import httpx
 from google import genai
 from google.genai import types, errors
 
@@ -22,8 +21,8 @@ def agent(peran, tugas, sebagai_json=False):
                 if e.code not in (429, 500, 503, 504):
                     raise
                 print(model, "gagal:", e.code, flush=True)
-            except httpx.HTTPError as e:
-                print(model, "tidak membalas:", type(e).__name__, flush=True)
+            except Exception as e:   # jaringan, batas waktu, balasan rusak
+                print(model, "bermasalah:", type(e).__name__, str(e)[:200], flush=True)
         time.sleep(60)
     raise SystemExit("Semua model gagal. Coba lagi nanti.")
 
