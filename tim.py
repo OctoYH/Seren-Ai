@@ -1,0 +1,48 @@
+# Perencana -> Penulis -> Editor -> Sutradara -> Animator -> Pemeriksa
+import json, os, re, time, glob, datetime
+from google import genai
+from google.genai import types, errors
+
+NICHE = "edukasi pengembangan diri dan kebiasaan sehari-hari"   # ganti sesukamu
+MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+def agent(peran, tugas, sebagai_json=False):
+    cfg = types.GenerateContentConfig(system_instruction=peran,
+        response_mime_type="application/json" if sebagai_json else None)
+    for percobaan in range(3):
+        for model in MODELS:
+            try:
+                teks = client.models.generate_content(model=model, contents=tugas, config=cfg).text
+                return json.loads(teks) if sebagai_json else teks
+            except errors.APIError as e:
+                if e.code not in (429, 503):
+                    raise
+                print(model, "sibuk", e.code)
+        time.sleep(60)
+    raise SystemExit("Semua model sibuk.")
+
+lama = [json.load(open(f, encoding="utf-8"))["judul"] for f in glob.glob("antrian/*.json")]
+ide = agent("Kamu perencana YouTube Shorts. Pilih SATU ide baru yang aman dan bukan berita/politik. "
+    'Balas JSON {"judul": "...", "kerangka": "hook, masalah, penjelasan, langkah kecil, ajakan"}',
+    f"Bidang: {NICHE}\nJangan ulangi: {lama}", True)
+draf = agent("Kamu penulis voice-over bahasa Indonesia santai, kalimat pendek, sekitar 110 kata. "
+    "Jangan mengarang fakta atau angka. Balas narasinya saja.", json.dumps(ide, ensure_ascii=False))
+naskah = agent("Kamu editor. Perbaiki naskah agar ringkas dan jelas. Balas narasi final saja, tanpa markdown.", draf)
+arahan = agent("Kamu sutradara animasi 9:16. Beri arahan singkat emosi dan visual per kalimat.", naskah)
+
+kalimat = [k.strip() for k in re.split(r"(?<=[.!?])\s+", re.sub(r"[*_#`>]", "", naskah).strip()) if k.strip()]
+visual = agent("Kamu animator. Balas array JSON, jumlah dan urutan sama dengan kalimat: "
+    '{"label": "maks 3 kata", "pose": "diam|angkat|lemas|tunjuk|minum|senang", "latar": "sinar|gym|otot", '
+    '"benda": "kosong|baterai_habis|baterai_isi|powerbank|barbel|botol|tanya|hati", "kamera": "masuk|keluar|diam"}. '
+    "Pose angkat serta latar gym/otot hanya untuk topik olahraga.",
+    f"Kalimat: {json.dumps(kalimat, ensure_ascii=False)}\nArahan sutradara:\n{arahan}", True)
+cek = agent("Kamu pemeriksa. Cek klaim meragukan, hal berisiko, dan visual yang tidak cocok. "
+    'Balas JSON {"layak": true/false, "catatan": ["..."]}',
+    json.dumps({"kalimat": kalimat, "visual": visual}, ensure_ascii=False), True)
+
+os.makedirs("antrian", exist_ok=True)
+nama = datetime.datetime.utcnow().strftime("antrian/%Y%m%d-%H%M")
+data = {"judul": ide["judul"], "kalimat": kalimat, "visual": visual, "pemeriksa": cek}
+json.dump(data, open(nama + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+print(json.dumps(data, ensure_ascii=False, indent=2))
