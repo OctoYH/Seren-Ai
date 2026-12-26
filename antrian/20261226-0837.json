@@ -1,0 +1,62 @@
+{
+  "judul": "Teknik 2 Menit untuk Menghentikan Kebiasaan Menunda-nunda",
+  "kalimat": [
+    "Suka menunda pekerjaan sampai detik terakhir?",
+    "Tenang, itu wajar karena otak kita menganggap tugas besar sebagai ancaman.",
+    "Untuk mengatasinya, gunakan aturan dua menit.",
+    "Ambil langkah kecil tanpa beban, seperti membuka dokumen atau membaca satu halaman buku.",
+    "Fokuslah untuk memulai, bukan langsung menyelesaikannya.",
+    "Yuk, coba sekarang dan tulis hasilnya di komentar!"
+  ],
+  "visual": [
+    {
+      "label": "Menunda Pekerjaan",
+      "pose": "lemas",
+      "latar": "sinar",
+      "benda": "kosong",
+      "kamera": "diam"
+    },
+    {
+      "label": "Ancaman Otak",
+      "pose": "diam",
+      "latar": "sinar",
+      "benda": "tanya",
+      "kamera": "masuk"
+    },
+    {
+      "label": "Aturan Dua Menit",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "hati",
+      "kamera": "diam"
+    },
+    {
+      "label": "Langkah Kecil",
+      "pose": "diam",
+      "latar": "sinar",
+      "benda": "kosong",
+      "kamera": "masuk"
+    },
+    {
+      "label": "Mulai Saja",
+      "pose": "tunjuk",
+      "latar": "sinar",
+      "benda": "kosong",
+      "kamera": "masuk"
+    },
+    {
+      "label": "Tulis Komentar",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "hati",
+      "kamera": "keluar"
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim psikologis tentang aturan dua menit dan persepsi otak sudah sesuai secara umum dan edukatif.",
+      "Visual konsisten dan tidak mengandung unsur berisiko."
+    ]
+  }
+}
