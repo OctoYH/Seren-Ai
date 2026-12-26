@@ -28,25 +28,37 @@ def agent(peran, tugas, sebagai_json=False):
 
 lama = [json.load(open(f, encoding="utf-8"))["judul"] for f in glob.glob("antrian/*.json")]
 ide = agent("Kamu perencana YouTube Shorts. Pilih SATU ide baru yang aman dan bukan berita/politik. "
+    'Hook maksimal 8 kata berupa situasi sehari-hari yang bikin penasaran. '
     'Balas JSON {"judul": "...", "kerangka": "hook, masalah, penjelasan, langkah kecil, ajakan"}',
     f"Bidang: {NICHE}\nJangan ulangi: {lama}", True)
 draf = agent("Kamu penulis voice-over bahasa Indonesia santai, kalimat pendek, sekitar 110 kata. "
     "Jangan mengarang fakta atau angka. Balas narasinya saja.", json.dumps(ide, ensure_ascii=False))
-naskah = agent("Kamu editor. Perbaiki naskah agar ringkas dan jelas. Balas narasi final saja, tanpa markdown.", draf)
+naskah = agent("Kamu editor. Perbaiki naskah agar ringkas dan jelas. Jangan menyatakan dugaan atau penyederhanaan ilmiah sebagai fakta; pakai kata sering atau bisa jadi. Balas narasi final saja, tanpa markdown.", draf)
 arahan = agent("Kamu sutradara animasi 9:16. Beri arahan singkat emosi dan visual per kalimat.", naskah)
 
 kalimat = [k.strip() for k in re.split(r"(?<=[.!?])\s+", re.sub(r"[*_#`>]", "", naskah).strip()) if k.strip()]
 visual = agent("Kamu animator. Balas array JSON, jumlah dan urutan sama dengan kalimat: "
-    '{"label": "maks 3 kata", "pose": "diam|angkat|lemas|tunjuk|minum|senang", "latar": "sinar|gym|otot", '
-    '"benda": "kosong|baterai_habis|baterai_isi|powerbank|barbel|botol|tanya|hati", "kamera": "masuk|keluar|diam"}. '
+    '{"label": "maks 3 kata", "pose": "diam|angkat|lemas|tunjuk|minum|senang|pikir|main_hp", "latar": "sinar|gym|otot|kamar|sekolah|kantor", '
+    '"benda": "kosong|baterai_habis|baterai_isi|powerbank|barbel|botol|tanya|hati|hp|buku|jam", "kamera": "masuk|keluar|diam", "teman": "kosong|teman|orangtua"}. '
+    "Jangan ulang pose atau latar lebih dari 2 kalimat berturut-turut. "
     "Pose angkat serta latar gym/otot hanya untuk topik olahraga.",
     f"Kalimat: {json.dumps(kalimat, ensure_ascii=False)}\nArahan sutradara:\n{arahan}", True)
 cek = agent("Kamu pemeriksa. Cek klaim meragukan, hal berisiko, dan visual yang tidak cocok. "
     'Balas JSON {"layak": true/false, "catatan": ["..."]}',
     json.dumps({"kalimat": kalimat, "visual": visual}, ensure_ascii=False), True)
 
+if not cek.get("layak", True):   # satu kali revisi visual
+    visual = agent("Perbaiki visual sesuai catatan. Balas array JSON saja, format dan jumlah item sama.",
+        json.dumps({"kalimat": kalimat, "visual": visual, "catatan": cek.get("catatan")}, ensure_ascii=False), True)
+
+try:
+    youtube = agent("Buat metadata unggahan yang jujur, tanpa clickbait berlebihan. "
+        'Balas JSON {"judul": "maks 60 huruf", "deskripsi": "2 kalimat", "hashtag": ["..."]}', naskah, True)
+except SystemExit:
+    youtube = {}
+
 os.makedirs("antrian", exist_ok=True)
-nama = datetime.datetime.utcnow().strftime("antrian/%Y%m%d-%H%M")
-data = {"judul": ide["judul"], "kalimat": kalimat, "visual": visual, "pemeriksa": cek}
+nama = datetime.datetime.now(datetime.timezone.utc).strftime("antrian/%Y%m%d-%H%M")
+data = {"judul": ide["judul"], "kalimat": kalimat, "visual": visual, "pemeriksa": cek, "youtube": youtube}
 json.dump(data, open(nama + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(json.dumps(data, ensure_ascii=False, indent=2))

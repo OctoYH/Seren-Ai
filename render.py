@@ -16,7 +16,11 @@ print("Render:", pilih, data["judul"])
 
 def buat_suara(teks, file):
     subprocess.run(["edge-tts", "--voice", SUARA, "--rate=+8%",
-                    "--text", teks, "--write-media", file], check=True)
+                    "--text", teks, "--write-media", file + ".mentah.mp3"], check=True)
+    # pangkas hening di awal dan akhir, sisakan jeda pendek
+    potong = "silenceremove=start_periods=1:start_threshold=-40dB"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", file + ".mentah.mp3", "-af",
+        f"{potong},areverse,{potong},areverse,apad=pad_dur=0.15", file], check=True)
 
 def lama(file):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
@@ -28,7 +32,21 @@ def font(n):
 G = "#1B1B2A"
 
 def latar(d, nama, t, warna):
-    if nama == "gym":
+    if nama in ("kamar", "sekolah", "kantor"):
+        d.rectangle([0, 0, W, H], {"kamar": "#3B3566", "sekolah": "#E9C77B", "kantor": "#9DB7C9"}[nama])
+        d.rectangle([0, 920, W, H], "#7A5540")
+        if nama == "kamar":
+            d.rounded_rectangle([60, 290, 300, 560], 20, "#152046", G, 10)
+            d.ellipse([200, 320, 260, 380], "#FFF1A8")
+            d.rounded_rectangle([430, 760, 760, 920], 30, "#6C8CD5", G, 8)
+        elif nama == "sekolah":
+            d.rounded_rectangle([60, 270, 660, 620], 16, "#2F6B4F", "#8A5A3B", 18)
+            d.text((360, 340), "A B C  1 2 3", font=font(44), fill="#E8F5E9", anchor="mm")
+        else:
+            for x in (50, 270, 490):
+                d.rectangle([x, 290, x+180, 620], "#DFF1FA", G, 8)
+            d.rectangle([0, 820, 190, 850], "#5B3B2A", G, 5)
+    elif nama == "gym":
         d.rectangle([0, 0, W, H], "#34406B")
         for x in (40, 280, 520):
             d.rounded_rectangle([x, 300, x+170, 620], 20, "#8FB8E8", G, 8)
@@ -51,7 +69,7 @@ def anggota(d, titik, warna, tebal):
     x, y = titik[-1]
     d.ellipse([x-22, y-22, x+22, y+22], warna, G, 6)
 
-def karakter(d, t, pose, buka):
+def karakter(d, t, pose, buka, baju="#FF6B4A", rambut=G, kacamata=False):
     x, y = W//2, 610 + int(math.sin(t*4)*8)
     if pose == "senang":
         y -= int(abs(math.sin(t*6))*60)
@@ -59,7 +77,7 @@ def karakter(d, t, pose, buka):
         y += 45
     for k in (-1, 1):
         anggota(d, [(x+k*45, y+230), (x+k*60, y+300), (x+k*65, y+370)], "#38446B", 28)
-    d.rounded_rectangle([x-90, y+50, x+90, y+255], 45, "#FF6B4A", G, 7)
+    d.rounded_rectangle([x-90, y+50, x+90, y+255], 45, baju, G, 7)
     naik = int((math.sin(t*5)+1)*55)
     for k in (-1, 1):
         bahu = (x+k*75, y+90)
@@ -74,14 +92,24 @@ def karakter(d, t, pose, buka):
             siku, tangan = (x+165, y+90), (x+225, y+10+naik//4)
         elif pose == "minum" and k == 1:
             siku, tangan = (x+160, y+120), (x+95, y+20)
+        if pose == "pikir" and k == 1:
+            siku, tangan = (x+120, y+165), (x+35, y+55)
+        elif pose == "main_hp":
+            siku, tangan = (x+k*125, y+180), (x+k*40, y+140)
         anggota(d, [bahu, siku, tangan], "#FFD9B3", 24)
+    if pose == "main_hp":
+        d.rounded_rectangle([x-42, y+80, x+42, y+200], 14, "#222639", "#9FE8FF", 6)
     if pose == "angkat":
         by = y+40-naik*2
         d.line([(x-245, by), (x+245, by)], fill=G, width=18)
         for k in (-1, 1):
             d.rounded_rectangle([x+k*245-28, by-75, x+k*245+28, by+75], 16, "#555A7A", G, 7)
     d.ellipse([x-120, y-180, x+120, y+60], "#FFD9B3", G, 7)
-    d.chord([x-122, y-188, x+122, y+20], 190, 350, G)
+    d.chord([x-122, y-188, x+122, y+20], 190, 350, rambut)
+    if kacamata:
+        for k in (-1, 1):
+            d.ellipse([x+k*45-32, y-97, x+k*45+32, y-33], outline=G, width=6)
+        d.line([(x-13, y-65), (x+13, y-65)], fill=G, width=6)
     for k in (-1, 1):
         ex, ey = x+k*45, y-65
         if pose == "senang":
@@ -132,6 +160,16 @@ def benda(d, nama, t):
         kotak(-25, -110, 25, -70, G)
         kotak(-60, -75, 60, 100, "white")
         kotak(-42, -10, 42, 45, "#FF6B4A")
+    elif nama == "hp":
+        kotak(-55, -100, 55, 100, "#222639")
+        kotak(-40, -75, 40, 65, "#9FE8FF")
+    elif nama == "buku":
+        kotak(-95, -65, 0, 65, "#FFF8E7")
+        kotak(0, -65, 95, 65, "#FFF8E7")
+    elif nama == "jam":
+        d.ellipse([x-90*r, y-90*r, x+90*r, y+90*r], "white", G, 9)
+        for panjang, laju in ((65, 4), (42, 0.5)):
+            d.line([(x, y), (x+panjang*r*math.sin(t*laju), y-panjang*r*math.cos(t*laju))], fill=G, width=9)
     elif nama == "hati":
         d.ellipse([x-70*r, y-60*r, x+5*r, y+15*r], "#FF4F6D")
         d.ellipse([x-5*r, y-60*r, x+70*r, y+15*r], "#FF4F6D")
@@ -144,7 +182,19 @@ def gambar(t, durasi, teks, v, warna):
     im = Image.new("RGB", (W, H), warna)
     d = ImageDraw.Draw(im, "RGBA")
     latar(d, v.get("latar"), t, warna)
-    karakter(d, t, v.get("pose"), int(t*8) % 2)
+    lawan = {"teman": ("#3D7BE0", G, False), "orangtua": ("#8E5BB5", "#B9B9C6", True)}.get(v.get("teman"))
+    def tempel(cx, skala, *arg):
+        lapis = Image.new("RGBA", (W, H))
+        karakter(ImageDraw.Draw(lapis), *arg)
+        kecil = lapis.resize((int(W*skala), int(H*skala)))
+        im.paste(kecil, (int(cx-W*skala/2), int(1000*(1-skala))), kecil)
+    if lawan:
+        reaksi = {"senang": "senang", "lemas": "tunjuk", "tunjuk": "pikir", "minum": "senang"}.get(v.get("pose"), "diam")
+        tempel(190, 0.7, t+1.3, reaksi, False, *lawan)
+        tempel(500, 0.8, t, v.get("pose"), int(t*8) % 2)
+    else:
+        karakter(d, t, v.get("pose"), int(t*8) % 2)
+    d = ImageDraw.Draw(im, "RGBA")
     benda(d, v.get("benda"), t)
     z = {"masuk": 1+0.10*t/durasi, "keluar": 1.10-0.10*t/durasi}.get(v.get("kamera"), 1)
     if t < 0.2:
@@ -185,7 +235,7 @@ def gambar(t, durasi, teks, v, warna):
     for n, br in enumerate(tampil):
         x = (W - d.textlength(" ".join(kata[i] for i in br), font=f))/2
         for i in br:
-            d.text((x, 1060+n*70), kata[i], font=f, fill="#FFE14D" if i == aktif else "white",
+            d.text((x, 1110+n*70), kata[i], font=f, fill="#FFE14D" if i == aktif else "white",
                    anchor="lm", stroke_width=7, stroke_fill=G)
             x += d.textlength(kata[i]+" ", font=f)
     return im
@@ -211,4 +261,33 @@ for n, teks in enumerate(kalimat):
 open("daftar.txt", "w").write("\n".join(daftar))
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0",
     "-i", "daftar.txt", "-c", "copy", "video_v2.mp4"], check=True)
+# musik latar lembut + bunyi "pop" tiap ganti adegan (dibuat sendiri, bebas hak cipta)
+import wave, array
+LAJU = 44100
+mulai, total = [], 0.0
+for n in range(len(kalimat)):
+    mulai.append(total)
+    total += lama(f"adegan{n}.mp4")
+trek = [0.0] * int(total*LAJU)
+
+def nada(awal, frek, panjang, keras, redam):
+    i0 = int(awal*LAJU)
+    for i in range(min(int(panjang*LAJU), len(trek)-i0)):
+        t = i/LAJU
+        trek[i0+i] += keras*math.sin(2*math.pi*frek*t)*math.exp(-redam*t)*min(1, t*200)
+
+akor = [(262, 330, 392), (220, 262, 330), (175, 220, 262), (196, 247, 294)]
+for k in range(int(total/0.4)+1):
+    nada(k*0.4, akor[(k//6) % 4][k % 3], 0.6, 0.05, 5)
+for t0 in mulai:
+    nada(t0, 660, 0.12, 0.18, 30)
+with wave.open("musik.wav", "wb") as w:
+    w.setnchannels(1)
+    w.setsampwidth(2)
+    w.setframerate(LAJU)
+    w.writeframes(array.array("h", [int(max(-1, min(1, x))*32767) for x in trek]).tobytes())
+os.replace("video_v2.mp4", "tanpa_musik.mp4")
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", "tanpa_musik.mp4", "-i", "musik.wav",
+    "-filter_complex", "[0:a][1:a]amix=inputs=2:duration=first:normalize=0[a]",
+    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "video_v2.mp4"], check=True)
 print("Selesai: video_v2.mp4")
