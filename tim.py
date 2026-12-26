@@ -1,26 +1,31 @@
 # Perencana -> Penulis -> Editor -> Sutradara -> Animator -> Pemeriksa
 import json, os, re, time, glob, datetime
+import httpx
 from google import genai
 from google.genai import types, errors
 
 NICHE = "edukasi pengembangan diri dan kebiasaan sehari-hari"   # ganti sesukamu
-MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
-client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+    http_options=types.HttpOptions(timeout=90_000))   # batas 90 detik
 
 def agent(peran, tugas, sebagai_json=False):
     cfg = types.GenerateContentConfig(system_instruction=peran,
         response_mime_type="application/json" if sebagai_json else None)
     for percobaan in range(3):
         for model in MODELS:
+            print("Memanggil", model, "-", peran[:30], flush=True)
             try:
                 teks = client.models.generate_content(model=model, contents=tugas, config=cfg).text
                 return json.loads(teks) if sebagai_json else teks
             except errors.APIError as e:
-                if e.code not in (429, 503):
+                if e.code not in (429, 500, 503, 504):
                     raise
-                print(model, "sibuk", e.code)
+                print(model, "gagal:", e.code, flush=True)
+            except httpx.HTTPError as e:
+                print(model, "tidak membalas:", type(e).__name__, flush=True)
         time.sleep(60)
-    raise SystemExit("Semua model sibuk.")
+    raise SystemExit("Semua model gagal. Coba lagi nanti.")
 
 lama = [json.load(open(f, encoding="utf-8"))["judul"] for f in glob.glob("antrian/*.json")]
 ide = agent("Kamu perencana YouTube Shorts. Pilih SATU ide baru yang aman dan bukan berita/politik. "
