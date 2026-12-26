@@ -1,0 +1,96 @@
+{
+  "judul": "Rahasia Bangun Pagi Tanpa Alarm Berisik",
+  "kalimat": [
+    "Sering terbangun kesiangan meski alarm sudah berbunyi?",
+    "Tenang, kamu tidak sendirian.",
+    "Sebenarnya, tubuh manusia memiliki alarm alami yang disebut ritme sirkadian.",
+    "Jika jam tidur konsisten setiap hari, tubuh bisa jadi secara otomatis tahu kapan harus bangun.",
+    "Dengan begitu, kamu tidak perlu lagi kaget oleh suara alarm yang berisik.",
+    "Kuncinya terletak pada konsistensi waktu tidur dan bangun.",
+    "Coba atur jadwal tidurmu mulai malam ini agar bangun pagi terasa lebih tenang tanpa drama.",
+    "Selamat mencoba!"
+  ],
+  "visual": [
+    {
+      "label": "Kesiangan Alarm",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "jam",
+      "kamera": "masuk",
+      "teman": "kosong"
+    },
+    {
+      "label": "Tidak Sendirian",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "kosong",
+      "kamera": "keluar",
+      "teman": "teman"
+    },
+    {
+      "label": "Ritme Sirkadian",
+      "pose": "pikir",
+      "latar": "sinar",
+      "benda": "tanya",
+      "kamera": "diam",
+      "teman": "kosong"
+    },
+    {
+      "label": "Tidur Konsisten",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "jam",
+      "kamera": "masuk",
+      "teman": "kosong"
+    },
+    {
+      "label": "Bebas Alarm",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong"
+    },
+    {
+      "label": "Kunci Tidur",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "kamera": "diam",
+      "teman": "kosong"
+    },
+    {
+      "label": "Atur Jadwal",
+      "pose": "angkat",
+      "latar": "sinar",
+      "benda": "hati",
+      "kamera": "masuk",
+      "teman": "kosong"
+    },
+    {
+      "label": "Selamat Mencoba",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "kosong",
+      "kamera": "diam",
+      "teman": "kosong"
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim tentang ritme sirkadian dan konsistensi tidur secara ilmiah akurat.",
+      "Visual dan teks sudah sinkron dan tidak mengandung risiko."
+    ]
+  },
+  "youtube": {
+    "judul": "Cara Bangun Pagi Tanpa Alarm Berisik",
+    "deskripsi": "Tubuh manusia memiliki ritme sirkadian yang bisa mengatur waktu bangun secara alami jika jam tidur konsisten. Mulailah mengatur jadwal tidur malam ini agar bangun pagi terasa lebih tenang.",
+    "hashtag": [
+      "ritmesirkadian",
+      "jamtidur",
+      "bangunpagi",
+      "tipshidupsehat"
+    ]
+  }
+}
