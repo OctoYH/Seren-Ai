@@ -1,0 +1,275 @@
+{
+  "judul": "Kenapa Nonton Video Cepat Malah Bikin Lemot?",
+  "kalimat": [
+    "Pernahkah kamu menonton video dengan menggunakan kecepatan dua kali lipat?",
+    "Banyak orang melakukan hal ini agar durasinya cepat selesai dan tidak banyak membuang waktu.",
+    "Dikit-dikit dipercepat, biar serba cepat!",
+    "Namun, pernahkah kamu merasa bahwa otak malah rasanya semakin lambat dalam berpikir?",
+    "Padahal, tujuan awal dari tindakan tersebut adalah agar kegiatan menonton menjadi lebih efisien.",
+    "Kenapa fenomena yang membingungkan ini bisa terjadi pada diri kita?",
+    "Ketika kamu mempercepat tayangan video, otak dipaksa bekerja jauh lebih keras.",
+    "Berbagai informasi baru masuk secara terus-menerus tanpa henti sama sekali.",
+    "Akibatnya, tidak ada waktu jeda yang cukup bagi kepala untuk berpikir.",
+    "Lama-kelamaan, kamu bisa kelelahan sendiri.",
+    "Bukannya paham dengan isinya, kamu malah bisa jadi gampang lupa terhadap apa yang baru saja ditonton.",
+    "Sisi lainnya, tidak semua jenis video harus dicerna dengan cara yang serba cepat.",
+    "Ada saatnya pikiran butuh waktu yang santai.",
+    "Kalau dipaksa terus-menerus, fokus perhatianmu bisa jadi malah gampang pecah ke mana-mana.",
+    "Nah, kamu bisa mencoba menerapkan tiga langkah praktis ini mulai sekarang.",
+    "Pertama, kurangi kecepatan pemutaran video kembali ke normal khusus untuk materi yang rumit.",
+    "Kedua, buatlah catatan kecil sewaktu menonton.",
+    "Ketiga, berikan jeda waktu istirahat setiap lima belas menit sekali.",
+    "Intinya, mengambil jalan pintas sering kali tidak selalu membuat seseorang menjadi lebih pintar.",
+    "Menikmati seluruh proses belajar justru bisa jadi membuat ilmu lebih menempel di kepala.",
+    "Apakah kamu pernah merasa mengalami hal seperti ini juga?",
+    "Kalau iya, silakan coba tuliskan pengalamanmu di kolom komentar yang tersedia ya!"
+  ],
+  "visual": [
+    {
+      "label": "NONTON 2X",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BIAR CEPAT",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "KOK LEMOT",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "OTAK KERAS",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "petir",
+      "rasa": "marah",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "GAMPANG LUPA",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "SANTAI AJA",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "NONTON 2X?",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BIAR CEPAT",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "KOK LEMOT",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "OTAK KERAS",
+      "pose": "lemas",
+      "latar": "otak_besar",
+      "benda": "petir",
+      "rasa": "marah",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "GAMPANG LUPA",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "baterai_habis",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "SANTAI AJA",
+      "pose": "diam",
+      "latar": "halaman",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Pelan-pelan saja",
+        "Pahami isinya",
+        "Nikmati alurnya",
+        "Tanpa terburu"
+      ]
+    },
+    {
+      "label": "NONTON 2X?",
+      "pose": "pikir",
+      "latar": "sinar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BIAR CEPAT",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "KOK LEMOT?",
+      "pose": "pikir",
+      "latar": "otak",
+      "benda": "otak",
+      "rasa": "kaget",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "OTAK KERAS",
+      "pose": "lemas",
+      "latar": "sinar",
+      "benda": "petir",
+      "rasa": "marah",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "GAMPANG LUPA",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "SANTAI AJA",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jalan Pintas?",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Proses Belajar",
+      "pose": "senang",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Pahami materinya",
+        "Catat poin penting",
+        "Ulangi kembali"
+      ]
+    },
+    {
+      "label": "Pernah Mengalami?",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "kaget",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Tulis Komentar",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim tentang menonton video kecepatan 2x membebani otak dan menurunkan retensi informasi sudah sejalan dengan beberapa pengamatan psikologi kognitif terkait kelelahan informasi.",
+      "Visual sudah konsisten dengan naskah yang disampaikan."
+    ]
+  },
+  "youtube": {
+    "judul": "Dampak Nonton Video Kecepatan 2x bagi Otak",
+    "deskripsi": "Menonton video dengan kecepatan tinggi justru bisa membuat otak cepat lelah dan sulit menyerap informasi. Simak penjelasan dan tips mengatasinya di sini.",
+    "hashtag": [
+      "produktivitas",
+      "kesehatanmental",
+      "tipsbelajar"
+    ]
+  },
+  "musik": "serius"
+}
