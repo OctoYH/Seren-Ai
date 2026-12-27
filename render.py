@@ -219,8 +219,8 @@ def gambar(t, durasi, teks, v, warna):
             muncul = (t - i*durasi*0.8/len(butir))*5
             if muncul > 0:
                 geser = max(0, 1-muncul)*300
-                d.rounded_rectangle([110+geser, 240+i*78, 610+geser, 306+i*78], 18, "#20202C", "#FFD21F", 4)
-                d.text((360+geser, 273+i*78), isi[:28], font=font(30), fill="white", anchor="mm")
+                d.rounded_rectangle([110+geser, 232+i*62, 610+geser, 284+i*62], 18, "#20202C", "#FFD21F", 4)
+                d.text((360+geser, 258+i*62), isi[:28], font=font(30), fill="white", anchor="mm")
     else:
         benda(d, v.get("benda"), t)
     z = {"keluar": 1.08-0.08*t/durasi}.get(v.get("kamera"), 1+0.08*t/durasi)
@@ -260,6 +260,22 @@ def gambar(t, durasi, teks, v, warna):
         x += d.textlength(k+" ", font=f)
     d.rectangle([0, 0, W*(v.get("_n", 0)+t/durasi)/v.get("_jml", 1), 10], "#FFD21F")
     return im
+
+# rapikan pilihan agent: daftar maksimal 2 adegan dan tidak berurutan, tanpa gym untuk topik non-olahraga
+olahraga = any(k in " ".join(kalimat).lower() for k in ("olahraga", "gym", "otot", "latihan fisik"))
+visual = [dict(x) if isinstance(x, dict) else {} for x in visual]
+jumlah, sebelumnya = 0, False
+for v in visual:
+    pakai = bool(v.get("daftar")) and jumlah < max(2, len(visual)//5) and not sebelumnya
+    v["daftar"] = v["daftar"][:3] if pakai else []
+    jumlah, sebelumnya = jumlah+pakai, pakai
+    if pakai and v.get("pose") in ("senang", "angkat"):
+        v["pose"] = "tunjuk"
+    if not olahraga:
+        if v.get("pose") == "angkat":
+            v["pose"] = "senang"
+        if v.get("latar") in ("gym", "otot"):
+            v["latar"] = "kamar"
 
 daftar = []
 for n, teks in enumerate(kalimat):

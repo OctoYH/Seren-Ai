@@ -33,11 +33,17 @@ def agent(peran, tugas, sebagai_json=False):
 lama = [json.load(open(f, encoding="utf-8"))["judul"] for f in glob.glob("antrian/*.json")]
 ide = agent("Kamu perencana YouTube Shorts. Pilih SATU ide baru yang aman dan bukan berita/politik. "
     'Hook maksimal 8 kata berupa situasi sehari-hari yang bikin penasaran. '
-    'Balas JSON {"judul": "...", "kerangka": "hook, masalah, penjelasan, langkah kecil, ajakan"}',
+    'Balas JSON {"judul": "...", "kerangka": "hook, cerita contoh, masalah, penjelasan, sisi lain, 3 langkah praktis, ringkasan, ajakan"}',
     f"Bidang: {NICHE}\nJangan ulangi: {lama}", True)
-draf = agent("Kamu penulis voice-over bahasa Indonesia santai, kalimat pendek, sekitar 110 kata. "
+draf = agent("Kamu penulis voice-over bahasa Indonesia santai, kalimat pendek, 230 sampai 260 kata (sekitar 90 detik), berupa cerita yang mengalir tanpa mengulang. "
     "Jangan mengarang fakta atau angka. Balas narasinya saja.", json.dumps(ide, ensure_ascii=False))
-naskah = agent("Kamu editor. Perbaiki naskah agar ringkas dan jelas. Jangan menyatakan dugaan atau penyederhanaan ilmiah sebagai fakta; pakai kata sering atau bisa jadi. Balas narasi final saja, tanpa markdown.", draf)
+naskah = agent("Kamu editor. Perbaiki naskah agar jelas tanpa memendekkannya; panjang tetap 230 sampai 260 kata. Jangan menyatakan dugaan atau penyederhanaan ilmiah sebagai fakta; pakai kata sering atau bisa jadi. Hindari janji mutlak seperti pasti berhasil atau mustahil gagal, juga pada label. Balas narasi final saja, tanpa markdown.", draf)
+for percobaan in range(2):   # pastikan durasinya minimal sekitar 1 menit
+    if len(naskah.split()) >= 200:
+        break
+    naskah = agent("Kamu penulis. Panjangkan naskah menjadi 230 sampai 260 kata dengan contoh nyata, "
+        "tanpa mengarang fakta. Balas narasi saja.", naskah)
+print("Jumlah kata:", len(naskah.split()), flush=True)
 arahan = agent("Kamu sutradara animasi 9:16. Beri arahan singkat emosi dan visual per kalimat.", naskah)
 
 kalimat = [k.strip() for k in re.split(r"(?<=[.!?])\s+", re.sub(r"[*_#`>]", "", naskah).strip()) if k.strip()]
