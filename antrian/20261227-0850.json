@@ -1,0 +1,288 @@
+{
+  "judul": "Kenapa Catatan Rapi Malah Bikin Susah Ingat?",
+  "kalimat": [
+    "Pernah tidak kamu membuat catatan yang warnanya mirip sekali dengan pelangi?",
+    "Akan tetapi, pada saat ujian tiba, kepala malah terasa kosong melompong.",
+    "Kok bisa ya hal itu terjadi begitu saja?",
+    "Coba ingat-ingat lagi waktu kamu berada di dalam kelas kemarin.",
+    "Kamu mungkin sibuk sekali menyalin seluruh tulisan yang ada di papan tulis.",
+    "Berbagai spidol warna-warni dipakai supaya catatan kelihatan sangat estetik.",
+    "Rasanya bisa jadi puas sekali kan saat melihat hasil akhirnya?",
+    "Padahal, hal tersebut sering menjadi jebakan batman bagi otak kamu.",
+    "Waktu tangan sibuk mencatat, otak justru seperti sedang libur berpikir.",
+    "Kamu pada akhirnya hanya bertindak sebagai mesin fotokopi berjalan.",
+    "Berbagai informasi hanya numpang lewat di mata saja.",
+    "Tidak ada satupun yang nyangkut di kepala.",
+    "Makanya, ada sisi lain yang harus kamu tahu.",
+    "Catatan yang kelihatan berantakan justru bisa membuat otak bekerja jauh lebih keras.",
+    "Otak dipaksa merangkum materi pelajaran pakai bahasa sendiri.",
+    "Hasil akhirnya?",
+    "Ingatan tersebut bisa jadi jauh lebih menempel kuat di kepala.",
+    "Tenang saja, buku catatannya tentu tidak harus dibuang begitu saja kok.",
+    "Kamu hanya perlu mengubah cara pakainya saja.",
+    "Coba lakukan tiga langkah praktis ini mulai sekarang juga.",
+    "Pertama, tutup buku waktu menulis ulang rangkuman materi.",
+    "Kedua, pakai kalimat pendek dan sesuaikan dengan gaya bahasa kamu.",
+    "Ketiga, bikin pertanyaan sendiri untuk diuji nanti.",
+    "Intinya, belajar itu bukan soal membuat sebuah karya seni.",
+    "Melainkan soal bagaimana informasi bisa masuk dengan baik ke dalam kepala.",
+    "Catatan yang indah itu hanyalah bonus, bukan tujuan utama.",
+    "Coba jujur deh, warna stabilo apa yang paling sering kamu pakai?",
+    "Tulis di kolom komentar ya!"
+  ],
+  "visual": [
+    {
+      "label": "Catatan Estetik",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "buku",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Catatan Estetik",
+      "pose": "pikir",
+      "latar": "sinar",
+      "benda": "tanya",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Rajin Nyatet",
+      "pose": "diam",
+      "latar": "sekolah",
+      "benda": "buku",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Rajin Nyatet",
+      "pose": "main_hp",
+      "latar": "sekolah",
+      "benda": "buku",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Rajin Nyatet",
+      "pose": "senang",
+      "latar": "sekolah",
+      "benda": "buku",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "spidol merah",
+        "spidol biru",
+        "spidol hijau",
+        "spidol kuning"
+      ]
+    },
+    {
+      "label": "Rajin Nyatet",
+      "pose": "senang",
+      "latar": "sekolah",
+      "benda": "buku",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jebakan Batman",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jebakan Batman",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "hp",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jebakan Batman",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jebakan Batman",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jebakan Batman",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Catatan Berantakan",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Catatan Berantakan",
+      "pose": "angkat",
+      "latar": "otot",
+      "benda": "barbel",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Catatan Berantakan",
+      "pose": "pikir",
+      "latar": "sinar",
+      "benda": "buku",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Catatan Berantakan",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "buku",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "3 Langkah",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "3 Langkah",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "3 Langkah",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "buku",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "tutup buku",
+        "tulis ulang",
+        "pakai bahasa sendiri"
+      ]
+    },
+    {
+      "label": "3 Langkah",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "buku",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "kalimat pendek",
+        "bahasa sendiri"
+      ]
+    },
+    {
+      "label": "3 Langkah",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "bikin pertanyaan",
+        "uji nanti"
+      ]
+    },
+    {
+      "label": "Intinya",
+      "pose": "diam",
+      "latar": "sinar",
+      "benda": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Intinya",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Intinya",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "buku",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Komentar",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "hp",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Komentar",
+      "pose": "tunjuk",
+      "latar": "sinar",
+      "benda": "hp",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Kenapa Catatan Estetik Bikin Kosong Saat Ujian?",
+    "deskripsi": "Catatan warna-warni sering kali membuat otak tidak aktif berpikir saat menyalin materi. Ketahui cara merangkum yang benar agar informasi lebih menempel di kepala.",
+    "hashtag": [
+      "tipsbelajar",
+      "catatanestetik",
+      "metodebelajar"
+    ]
+  }
+}
