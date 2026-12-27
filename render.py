@@ -6,7 +6,7 @@ from matplotlib import font_manager
 W, H, FPS = 720, 1280, 24
 SUARA = "id-ID-ArdiNeural"   # suara wanita: id-ID-GadisNeural
 FONT = font_manager.findfont("DejaVu Sans:bold")
-WARNA = ["#F4901E", "#2D3A5F", "#6A3FB5", "#178F7A", "#C2456B", "#2474B5"]
+WARNA = ["#FF8A3D", "#33407A", "#6C4AB6", "#139A8B", "#D94F70", "#2B7BC4"]
 
 import glob
 pilih = os.environ.get("FILE_NASKAH") or sorted(glob.glob("antrian/*.json"))[-1]
@@ -55,6 +55,18 @@ def latar(d, nama, t, warna):
             for x in (50, 270, 490):
                 d.rectangle([x, 290, x+180, 620], "#DFF1FA", G, 8)
             d.rectangle([0, 820, 190, 850], "#5B3B2A", G, 5)
+    elif nama == "kamar_mandi":
+        d.rectangle([0, 0, W, H], "#BFE6EE")
+        for x in range(0, W, 90):
+            d.line([(x, 0), (x, 920)], fill="#9CCFDB", width=4)
+        for y in range(0, 920, 90):
+            d.line([(0, y), (W, y)], fill="#9CCFDB", width=4)
+        d.rectangle([0, 920, W, H], "#5E8C99")
+        d.line([(0, 250), (120, 250), (150, 290)], fill="#8A97A8", width=22)
+        d.chord([105, 270, 215, 340], 180, 360, "#8A97A8", G, 6)
+        for i in range(36):
+            x, y = 110+(i*37) % 120+(i % 5)*6, 320+(t*520+i*97) % 560
+            d.line([(x, y), (x+4, y+26)], fill="#3FA9E0", width=6)
     elif nama == "gym":
         d.rectangle([0, 0, W, H], "#34406B")
         for x in (40, 280, 520):
@@ -217,6 +229,21 @@ def benda(d, nama, t):
         d.ellipse([x-90*r, y-90*r, x+90*r, y+90*r], "white", G, 9)
         for panjang, laju in ((65, 4), (42, 0.5)):
             d.line([(x, y), (x+panjang*r*math.sin(t*laju), y-panjang*r*math.cos(t*laju))], fill=G, width=9)
+    elif nama == "air":
+        d.polygon([(x, y-100*r), (x-52*r, y+5*r), (x+52*r, y+5*r)], "#4FC3F7")
+        d.ellipse([x-55*r, y-38*r, x+55*r, y+70*r], "#4FC3F7", G, 6)
+    elif nama == "otak":
+        for dx, dy in ((-40, -15), (0, -40), (40, -15), (-30, 30), (30, 30)):
+            d.ellipse([x+(dx-45)*r, y+(dy-42)*r, x+(dx+45)*r, y+(dy+42)*r], "#FF9BB5", G, 6)
+    elif nama == "petir":
+        d.polygon([(x+15*r, y-100*r), (x-50*r, y+15*r), (x-5*r, y+15*r), (x-20*r, y+100*r),
+                   (x+55*r, y-20*r), (x+10*r, y-20*r)], "#FFE14D", G)
+    elif nama == "matahari":
+        for i in range(8):
+            a = i*math.pi/4+t
+            d.line([(x+68*r*math.cos(a), y+68*r*math.sin(a)), (x+105*r*math.cos(a), y+105*r*math.sin(a))],
+                   fill="#FFB800", width=12)
+        d.ellipse([x-55*r, y-55*r, x+55*r, y+55*r], "#FFE14D", G, 7)
     elif nama == "hati":
         d.ellipse([x-70*r, y-60*r, x+5*r, y+15*r], "#FF4F6D")
         d.ellipse([x-5*r, y-60*r, x+70*r, y+15*r], "#FF4F6D")
@@ -224,6 +251,18 @@ def benda(d, nama, t):
     elif nama == "tanya":
         d.text((x, y), "?", font=font(int(190*r)), fill="#FFE14D", anchor="mm",
                stroke_width=8, stroke_fill=G)
+
+CAHAYA = Image.new("L", (W, H), 0)
+TEPI = Image.new("L", (W, H), 0)
+_c, _t = ImageDraw.Draw(CAHAYA), ImageDraw.Draw(TEPI)
+for r in range(520, 0, -10):
+    _c.ellipse([W/2-r, 640-r, W/2+r, 640+r], fill=int(75*(1-r/520)**1.3))
+for i in range(60):
+    _t.rectangle([i*4, i*6, W-i*4, H-i*6], outline=int(120*(1-i/60)**2), width=6)
+
+def mulus(x):
+    x = max(0.0, min(1.0, x))
+    return x*x*(3-2*x)
 
 def gambar(t, durasi, teks, v, warna):
     im = Image.new("RGB", (W, H), warna)
@@ -233,23 +272,39 @@ def gambar(t, durasi, teks, v, warna):
     for y in range(H):
         bayang.putpixel((0, y), int(130*(y/H)**2))
     im.paste((15, 10, 30), (0, 0), bayang.resize((W, H)))
+    im.paste((255, 244, 214), (0, 0), CAHAYA)
     d = ImageDraw.Draw(im, "RGBA")
+    for i in range(14):                  # partikel melayang
+        px = (i*197+int(math.sin(t+i)*30)) % W
+        py = (H - (t*(25+i % 4*12)+i*131)) % H
+        rr = 4+i % 5*3
+        d.ellipse([px-rr, py-rr, px+rr, py+rr], (255, 255, 255, 45))
+    if v.get("pose") == "senang":        # garis semangat
+        for i in range(12):
+            a = i*math.pi/6 + t*0.6
+            d.line([(360+270*math.cos(a), 600+270*math.sin(a)), (360+330*math.cos(a), 600+330*math.sin(a))],
+                   fill=(255, 255, 255, 150), width=9)
     for yy in range(30, H, 56):          # titik-titik halus
         for xx in range(30, W, 56):
             d.ellipse([xx-3, yy-3, xx+3, yy+3], (255, 255, 255, 18))
     d.ellipse([W/2-170, 965, W/2+170, 1005], (0, 0, 0, 70))
     lawan = {"teman": ("#3D7BE0", G, False), "orangtua": ("#8E5BB5", "#B9B9C6", True)}.get(v.get("teman"))
+    n = v.get("_n", 0)
+    masuk = 1-mulus(t/0.4)
+    geser = masuk*(-420 if n % 2 else 420) if n % 3 != 2 else 0
+    pipih = math.sin(min(1, max(0, t-0.3)/0.35)*math.pi)*0.05
     def tempel(cx, skala, *arg):
         lapis = Image.new("RGBA", (W, H))
         karakter(ImageDraw.Draw(lapis), *arg)
-        kecil = lapis.resize((int(W*skala), int(H*skala)))
-        im.paste(kecil, (int(cx-W*skala/2), int(1000*(1-skala))), kecil)
+        lw, lh = int(W*skala*(1+pipih)), int(H*skala*(1-pipih))
+        kecil = lapis.resize((lw, lh), Image.BILINEAR)
+        im.paste(kecil, (int(cx-lw/2), int(1000-1000*lh/H)), kecil)
     if lawan:
         reaksi = {"senang": "senang", "lemas": "tunjuk", "tunjuk": "pikir", "minum": "senang"}.get(v.get("pose"), "diam")
-        tempel(190, 0.7, t+1.3, reaksi, False, *lawan)
-        tempel(500, 0.8, t, v.get("pose"), int(t*8) % 2)
+        tempel(190-geser, 0.7, t+1.3, reaksi, False, *lawan)
+        tempel(500+geser, 0.8, t, v.get("pose"), int(t*8) % 2)
     else:
-        karakter(d, t, v.get("pose"), int(t*8) % 2)
+        tempel(360+geser, 1.0, t, v.get("pose"), int(t*8) % 2)
     d = ImageDraw.Draw(im, "RGBA")
     butir = [str(x) for x in v.get("daftar") or []][:4]
     if butir:    # daftar muncul satu per satu
@@ -261,12 +316,23 @@ def gambar(t, durasi, teks, v, warna):
                 d.text((360+geser, 258+i*62), isi[:28], font=font(30), fill="white", anchor="mm")
     else:
         benda(d, v.get("benda"), t)
-    z = {"keluar": 1.08-0.08*t/durasi}.get(v.get("kamera"), 1+0.08*t/durasi)
-    if t < 0.2:
-        z += (0.2-t)*0.8   # hentakan awal adegan
-    if z > 1.001:
-        cw, ch = W/z, H/z
-        im = im.crop((int((W-cw)/2), int((H-ch)*0.45), int((W+cw)/2), int((H-ch)*0.45+ch))).resize((W, H))
+    p = mulus(t/durasi)
+    mode = v.get("_n", 0) % 4
+    z, fx, fy = 1+0.09*p, 0.5, 0.45
+    if mode == 1 and not v.get("daftar"):    # close-up
+        z, fy = 1.22+0.05*p, 0.5
+    elif mode == 2:
+        z, fx = 1.12, 0.2+0.6*p
+    elif mode == 3:
+        z = 1.12-0.11*p
+    if t < 0.25:
+        z += (0.25-t)*0.5
+    getar = math.sin(t*60)*max(0, 0.4-t)*14 if v.get("pose") == "lemas" else 0
+    cw, ch = W/z, H/z
+    x0 = min(max((W-cw)*fx+getar, 0), W-cw)
+    y0 = (H-ch)*fy
+    im = im.resize((W, H), Image.BILINEAR, box=(x0, y0, x0+cw, y0+ch))
+    im.paste((12, 8, 28), (0, 0), TEPI)
     d = ImageDraw.Draw(im)
     label = str(v.get("label", "")).upper()
     if label:
@@ -294,15 +360,24 @@ def gambar(t, durasi, teks, v, warna):
             break
     mulai_kata = aktif//3*3
     potong = kata[mulai_kata:mulai_kata+3]
-    f = font(60)
-    while d.textlength(" ".join(potong), font=f) > W-70:
-        f = font(f.size-2)
-    x = (W-d.textlength(" ".join(potong), font=f))/2
-    d.rounded_rectangle([x-26, 1064, W-x+26, 1158], 24, "#1C1726", "#FFD21F", 5)
+    f = font(52)
+    baris = [[]]
     for i, k in enumerate(potong, mulai_kata):
-        d.text((x, 1110 - (8 if i == aktif else 0)), k, font=f, fill="#FFE14D" if i == aktif else "white",
-               anchor="lm", stroke_width=8, stroke_fill=G)
-        x += d.textlength(k+" ", font=f)
+        calon = " ".join([w for _, w in baris[-1]]+[k])
+        if baris[-1] and d.textlength(calon, font=f) > W-110:
+            baris.append([])
+        baris[-1].append((i, k))
+    lebar = max(d.textlength(" ".join(w for _, w in b), font=f) for b in baris)
+    d.rounded_rectangle([(W-lebar)/2-28, 1062, (W+lebar)/2+28, 1090+68*len(baris)], 24, "#1C1726", "#FFD21F", 5)
+    for n_b, b in enumerate(baris):
+        x = (W-d.textlength(" ".join(w for _, w in b), font=f))/2
+        for i, k in b:
+            d.text((x, 1110+n_b*68-(6 if i == aktif else 0)), k, font=f,
+                   fill="#FFE14D" if i == aktif else "white", anchor="lm", stroke_width=5, stroke_fill=G)
+            x += d.textlength(k+" ", font=f)
+    if t < 0.22:                          # transisi sapuan
+        tepi = W*mulus(t/0.22)
+        d.polygon([(tepi, 0), (W+200, 0), (W+200, H), (tepi-160, H)], "#FFD21F")
     d.rectangle([0, 0, W*(v.get("_n", 0)+t/durasi)/v.get("_jml", 1), 10], "#FFD21F")
     return im
 
