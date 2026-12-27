@@ -347,15 +347,8 @@ def gambar(t, durasi, teks, v, warna):
     else:
         tempel(360+geser, 1.0, t, v.get("pose"), int(t*8) % 2, rasa=v.get("rasa", ""))
     d = ImageDraw.Draw(im, "RGBA")
-    butir = [str(x) for x in v.get("daftar") or []][:4]
-    if butir:    # daftar muncul satu per satu
-        for i, isi in enumerate(butir):
-            muncul = (t - i*durasi*0.8/len(butir))*5
-            if muncul > 0:
-                geser = max(0, 1-muncul)*300
-                d.rounded_rectangle([110+geser, 232+i*62, 610+geser, 284+i*62], 18, "#20202C", "#FFD21F", 4)
-                d.text((360+geser, 258+i*62), isi[:28], font=font(30), fill="white", anchor="mm")
-    else:
+    butir = [str(x) for x in v.get("daftar") or []][:3]
+    if not butir:
         benda(d, v.get("benda"), t)
     p = mulus(t/durasi)
     mode = v.get("_n", 0) % 4
@@ -375,6 +368,12 @@ def gambar(t, durasi, teks, v, warna):
     im = im.resize((W, H), Image.BILINEAR, box=(x0, y0, x0+cw, y0+ch))
     im.paste((12, 8, 28), (0, 0), TEPI)
     d = ImageDraw.Draw(im)
+    for i, isi in enumerate(butir):
+        muncul = (t - i*durasi*0.8/len(butir))*5
+        if muncul > 0:
+            geser = max(0, 1-muncul)*300
+            d.rounded_rectangle([110+geser, 240+i*62, 610+geser, 292+i*62], 18, "#20202C", "#FFD21F", 4)
+            d.text((360+geser, 266+i*62), isi[:28], font=font(30), fill="white", anchor="mm")
     if v.get("angka") and t < 1.4:
         d.text((110, 340), v["angka"], font=font(int(120+110*mulus(t/0.25))), fill="#FFE14D",
                anchor="mm", stroke_width=12, stroke_fill=G)
@@ -460,7 +459,7 @@ for n, (teks, v) in enumerate(zip(kalimat, visual)):
 
 for teks, v in zip(kalimat, visual):
     kecil = teks.lower()
-    v["angka"] = next((a for k, a in (("pertama", "1"), ("kedua", "2"), ("ketiga", "3")) if kecil.startswith(k)), "")
+    v["angka"] = next((a for k, a in (("pertama", "1"), ("kedua", "2"), ("ketiga", "3")) if kecil.startswith((k, "langkah "+k, "yang "+k))), "")
     if not v.get("rasa"):
         v["rasa"] = next((r for r, ks in (("ngantuk", ("ngantuk", "lelah", "capek")), ("kaget", ("ternyata", "tiba-tiba", "panik")),
                           ("marah", ("kesal", "marah")), ("bingung", ("bingung", "lupa", "kenapa")))
@@ -471,6 +470,21 @@ for teks, v in zip(kalimat, visual):
         v["pose"], v["benda"] = "main_hp", "kosong"
     if v.get("latar") in ("halaman", "otak_besar"):
         v["benda"], v["daftar"] = "kosong", []
+
+baca = otak = 0
+for n, v in enumerate(visual):
+    if v.get("pose") == "baca":
+        baca += 1
+        if baca > 3 or (n and visual[n-1].get("pose") == "baca"):
+            v["pose"] = ("tunjuk", "pikir", "diam")[n % 3]
+    if v.get("latar") == "otak_besar":
+        otak += 1
+        if otak > 2:
+            v["latar"] = "sinar"
+    if n > 1 and v.get("latar") == visual[n-1].get("latar") == visual[n-2].get("latar"):
+        v["latar"] = next(x for x in ("sinar", "kantor", "sekolah") if x != v.get("latar"))
+    if v.get("rasa") == "ngantuk" and not any(k in kalimat[n].lower() for k in ("ngantuk", "lelah", "capek", "tidur")):
+        v["rasa"] = ""
 
 daftar = []
 for n, teks in enumerate(kalimat):
@@ -509,9 +523,26 @@ def nada(awal, frek, panjang, keras, redam):
         t = i/LAJU
         trek[i0+i] += keras*math.sin(2*math.pi*frek*t)*math.exp(-redam*t)*min(1, t*200)
 
-akor = [(262, 330, 392), (220, 262, 330), (175, 220, 262), (196, 247, 294)]
-for k in range(int(total/0.4)+1):
-    nada(k*0.4, akor[(k//6) % 4][k % 3], 0.6, 0.05, 5)
+MUSIK = {   # akor, jeda nada (detik), peredaman, pakai ketukan
+    "ceria":    ([(262, 330, 392), (349, 440, 523), (392, 494, 587), (262, 330, 392)], 0.28, 8, True),
+    "semangat": ([(220, 262, 330), (175, 220, 262), (262, 330, 392), (196, 247, 294)], 0.24, 9, True),
+    "tenang":   ([(262, 330, 392), (220, 262, 330), (175, 220, 262), (196, 247, 294)], 0.55, 3, False),
+    "serius":   ([(220, 262, 330), (175, 220, 262), (147, 175, 220), (165, 208, 247)], 0.45, 4, False),
+}
+tema = data.get("musik")
+if tema not in MUSIK:     # naskah lama: tebak dari judul
+    j_ = (data.get("judul", "")+" "+" ".join(kalimat)).lower()
+    tema = next((m for m, ks in (("serius", ("bahaya", "penyakit", "cemas")), ("semangat", ("olahraga", "tugas", "produktif", "target")),
+                ("tenang", ("tidur", "stres", "tenang"))) if any(k in j_ for k in ks)), "ceria")
+print("Musik:", tema)
+akor, jeda, redam, ketuk = MUSIK[tema]
+for k in range(int(total/jeda)+1):
+    a_ = akor[(k//8) % 4]
+    nada(k*jeda, a_[(0, 1, 2, 1)[k % 4]], jeda*2, 0.045, redam)
+    if k % 8 == 0:                    # bass
+        nada(k*jeda, a_[0]/2, jeda*7, 0.07, 1.2)
+    if ketuk and k % 2 == 0:
+        nada(k*jeda, 70 if k % 4 == 0 else 180, 0.12, 0.09, 35)
 for t0 in mulai:
     nada(t0, 660, 0.12, 0.18, 30)
     i0, halus = int(max(0, t0-0.15)*LAJU), 0.0     # whoosh

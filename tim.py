@@ -77,8 +77,11 @@ try:
 except SystemExit:
     youtube = {}
 
+musik = agent("Pilih suasana musik latar yang cocok. Balas satu kata saja: ceria, semangat, tenang, atau serius.",
+    naskah).strip().lower().strip(".")
+
 os.makedirs("antrian", exist_ok=True)
 nama = datetime.datetime.now(datetime.timezone.utc).strftime("antrian/%Y%m%d-%H%M")
-data = {"judul": ide["judul"], "kalimat": kalimat, "visual": visual, "pemeriksa": cek, "youtube": youtube}
+data = {"judul": ide["judul"], "kalimat": kalimat, "visual": visual, "pemeriksa": cek, "youtube": youtube, "musik": musik}
 json.dump(data, open(nama + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(json.dumps(data, ensure_ascii=False, indent=2))
