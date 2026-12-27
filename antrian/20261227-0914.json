@@ -1,0 +1,143 @@
+{
+  "judul": "Kenapa Mandi Air Dingin Bikin Gampang Fokus?",
+  "kalimat": [
+    "Pernah merasa malas mandi menggunakan air dingin tetapi sebenarnya kamu penasaran dengan sensasinya?",
+    "Coba bayangkan dirimu sebagai seorang mahasiswa yang langsung merasa segar dan melek seketika setelah diguyur air dingin.",
+    "Pagi-pagi hari, kita sering sekali memilih untuk tetap berada di dalam zona nyaman air hangat.",
+    "Padahal, kejutan dari air dingin bisa jadi membuat jantung memompa darah dengan jauh lebih cepat.",
+    "Aliran darah segar tersebut bisa langsung meluncur deras menuju ke area otakmu.",
+    "Otak manusia juga bisa langsung memicu pelepasan hormon dopamin yang berperan penting dalam membuat pikiran menjadi lebih fokus.",
+    "Hal ini bisa bikin kamu tidak gampang mengantuk saat mulai beraktivitas seharian penuh.",
+    "Tapi ingat, tidak semua orang memiliki kondisi ketahanan jantung yang sama, ya.",
+    "Kalau kamu mempunyai riwayat masalah medis tertentu, tentu kamu harus lebih berhati-hati sebelum mencobanya.",
+    "Ada tiga langkah gampang buat kamu coba sendiri besok pagi.",
+    "Pertama, mulailah saja pakai air bersuhu biasa terlebih dahulu.",
+    "Kedua, kurangi suhu airnya secara perlahan setiap harinya agar tubuh bisa beradaptasi.",
+    "Ketiga, atur pernapasanmu agar tetap tenang saat air dingin mulai mengenai permukaan kulitmu.",
+    "Mandi dengan air dingin ini sering dianggap sebagai tombol penyegar instan bagi otakmu.",
+    "Jadi, apakah kamu berani mencobanya besok pagi?",
+    "Silakan tuliskan pendapatmu di kolom komentar, ya!"
+  ],
+  "visual": [
+    {
+      "label": "AIR DINGIN",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "SEGAR SEKETIKA",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "ZONA NYAMAN",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "JANTUNG AKTIF",
+      "pose": "tunjuk",
+      "latar": "sinar",
+      "benda": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "ALIRAN DARAH",
+      "pose": "angkat",
+      "latar": "sinar",
+      "benda": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "DOPAMIN",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "tanya",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "ANTI NGANTUK",
+      "pose": "diam",
+      "latar": "sekolah",
+      "benda": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "CEK KESEHATAN",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "3 LANGKAH MUDAH",
+      "pose": "angkat",
+      "latar": "sekolah",
+      "benda": "buku",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Air biasa",
+        "Kurangi suhu",
+        "Atur napas"
+      ]
+    },
+    {
+      "label": "TOMBOL SEGAR",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "KOMENTAR",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim kesehatan tentang air dingin, dopamin, dan aliran darah sesuai dengan pengetahuan umum yang aman dan tidak berlebihan.",
+      "Peringatan mengenai kondisi jantung sudah disertakan sehingga meminimalkan risiko.",
+      "Visual sudah sesuai dengan naskah kalimat yang diberikan."
+    ]
+  },
+  "youtube": {
+    "judul": "Sensasi dan Manfaat Mandi Air Dingin untuk Pagi Hari",
+    "deskripsi": "Mandi air dingin di pagi hari dapat melancarkan peredaran darah dan membuat pikiran lebih fokus. Simak tiga langkah mudah untuk mulai mencobanya secara bertahap.",
+    "hashtag": [
+      "mandiairdingin",
+      "tipssehat",
+      "produktivitas"
+    ]
+  }
+}
