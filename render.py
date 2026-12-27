@@ -15,8 +15,17 @@ kalimat, visual = data["kalimat"], data["visual"]
 print("Render:", pilih, data["judul"])
 
 def buat_suara(teks, file):
-    subprocess.run(["edge-tts", "--voice", SUARA, "--rate=+12%",
-                    "--text", teks, "--write-media", file + ".mentah.mp3"], check=True)
+    import time
+    cadangan = "id-ID-GadisNeural"
+    for ke, suara in enumerate([SUARA]*4 + [cadangan]*2):
+        hasil = subprocess.run(["edge-tts", "--voice", suara, "--rate=+12%",
+                                "--text", teks, "--write-media", file + ".mentah.mp3"])
+        if hasil.returncode == 0:
+            break
+        print(f"Suara gagal (percobaan {ke+1}), coba lagi...", flush=True)
+        time.sleep(5*(ke+1))
+    else:
+        raise SystemExit("Layanan suara sedang bermasalah. Jalankan lagi nanti.")
     # pangkas hening di awal dan akhir, sisakan jeda pendek
     potong = "silenceremove=start_periods=1:start_threshold=-40dB"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", file + ".mentah.mp3", "-af",
