@@ -1,0 +1,118 @@
+{
+  "judul": "Kenapa Sering Lupa Padahal Baru Saja Dibaca?",
+  "kalimat": [
+    "Pernah nggak, baru saja selesai membaca sebuah paragraf tapi langsung lupa apa isinya?",
+    "Padahal matamu jelas-jelas menatap setiap huruf dan kalimat yang ada di halaman itu.",
+    "Kamu mungkin langsung merasa khawatir dan membatin, Duh, memoriku kok parah banget ya akhir-akhir ini?",
+    "Tenang dulu, kejadian seperti ini sebenarnya bukan karena kamu menderita pelupa akut atau mengalami gangguan ingatan yang serius.",
+    "Saat sedang membaca dalam kondisi tertentu, otakmu sering kali cuma lewat doang tanpa memproses informasi secara mendalam.",
+    "Kamu bisa jadi sibuk melompat ke kata berikutnya tanpa benar-benar mencerna makna yang ingin disampaikan oleh penulisnya.",
+    "Akibatnya, informasi penting itu menguap begitu saja sebelum sempat disimpan dengan baik di dalam memori jangka panjangmu.",
+    "Belum lagi kalau pikiranmu sedang sibuk memikirkan banyak hal lain yang tidak berkaitan dengan bacaan.",
+    "Ketika fokusmu pecah menjadi beberapa bagian, ya sangat wajar sekali kalau isinya langsung hilang dari kepala.",
+    "Padahal kuncinya sebenarnya gampang kok, kamu tidak usah merasa stres atau terbebani.",
+    "Coba praktikkan tiga langkah sederhana ini agar informasi bisa lebih menempel di kepalamu.",
+    "Pertama, pelankan tempo bacaanmu sedikit saja dari biasanya.",
+    "Kedua, coba rangkum kalimat yang baru dibaca pakai bahasamu sendiri secara lisan maupun tulisan.",
+    "Ketiga, ambil jeda sebentar untuk membayangkan isi dari teks tersebut secara visual.",
+    "Membaca bukanlah ajang perlombaan adu cepat menyelesaikan buku.",
+    "Tapi ini tentang seberapa banyak pengetahuan yang benar-benar nyangkut dan bermanfaat di kepala kita.",
+    "Pernah ngalamin hal yang sama juga belakangan ini?",
+    "Coba cerita pengalamanmu di kolom komentar ya!"
+  ],
+  "visual": [
+    {
+      "label": "LUPAAN?",
+      "pose": "pikir",
+      "latar": "sinar",
+      "benda": "buku",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "MATA JELALATAN",
+      "pose": "diam",
+      "latar": "sinar",
+      "benda": "buku",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "PANIK",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "tanya",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "TETAP TENANG",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "OTAK LEWAT",
+      "pose": "pikir",
+      "latar": "sekolah",
+      "benda": "otak",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "PIKIRAN CABANG",
+      "pose": "tunjuk",
+      "latar": "sekolah",
+      "benda": "hp",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "1. Lompat kata",
+        "2. Pikiran kemana-mana"
+      ]
+    },
+    {
+      "label": "TIPS GAMPANG",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "buku",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "1. Pelankan tempo",
+        "2. Rangkum kalimat",
+        "3. Bayangkan visual"
+      ]
+    },
+    {
+      "label": "NGOBROL YUK",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "kosong",
+      "kamera": "keluar",
+      "teman": "teman",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Sering Lupa Isi Bacaan? Ini Penjelasan dan Solusinya",
+    "deskripsi": "Baru baca tapi langsung lupa isinya? Temukan tiga langkah mudah agar informasi dari buku bisa lebih menempel di kepala.",
+    "hashtag": [
+      "tipsmembaca",
+      "dayaingat",
+      "belajarefektif",
+      "literasi"
+    ]
+  }
+}
