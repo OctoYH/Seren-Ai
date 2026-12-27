@@ -8,7 +8,11 @@ MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
     http_options=types.HttpOptions(timeout=90_000))   # batas 90 detik
 
+GAYA = open("SKILL.md", encoding="utf-8").read() if os.path.exists("SKILL.md") else ""
+
 def agent(peran, tugas, sebagai_json=False):
+    if any(k in peran for k in ("penulis", "sutradara", "animator")):
+        peran += "\n\nIkuti panduan gaya ini:\n" + GAYA
     cfg = types.GenerateContentConfig(system_instruction=peran,
         response_mime_type="application/json" if sebagai_json else None)
     for percobaan in range(3):
@@ -39,7 +43,7 @@ arahan = agent("Kamu sutradara animasi 9:16. Beri arahan singkat emosi dan visua
 kalimat = [k.strip() for k in re.split(r"(?<=[.!?])\s+", re.sub(r"[*_#`>]", "", naskah).strip()) if k.strip()]
 visual = agent("Kamu animator. Balas array JSON, jumlah dan urutan sama dengan kalimat: "
     '{"label": "maks 3 kata", "pose": "diam|angkat|lemas|tunjuk|minum|senang|pikir|main_hp", "latar": "sinar|gym|otot|kamar|sekolah|kantor", '
-    '"benda": "kosong|baterai_habis|baterai_isi|powerbank|barbel|botol|tanya|hati|hp|buku|jam", "kamera": "masuk|keluar|diam", "teman": "kosong|teman|orangtua"}. '
+    '"benda": "kosong|baterai_habis|baterai_isi|powerbank|barbel|botol|tanya|hati|hp|buku|jam", "kamera": "masuk|keluar|diam", "teman": "kosong|teman|orangtua", "daftar": [maks 4 frasa pendek, kosongkan jika tidak perlu]}. '
     "Jangan ulang pose atau latar lebih dari 2 kalimat berturut-turut. "
     "Pose angkat serta latar gym/otot hanya untuk topik olahraga.",
     f"Kalimat: {json.dumps(kalimat, ensure_ascii=False)}\nArahan sutradara:\n{arahan}", True)

@@ -15,7 +15,7 @@ kalimat, visual = data["kalimat"], data["visual"]
 print("Render:", pilih, data["judul"])
 
 def buat_suara(teks, file):
-    subprocess.run(["edge-tts", "--voice", SUARA, "--rate=+8%",
+    subprocess.run(["edge-tts", "--voice", SUARA, "--rate=+12%",
                     "--text", teks, "--write-media", file + ".mentah.mp3"], check=True)
     # pangkas hening di awal dan akhir, sisakan jeda pendek
     potong = "silenceremove=start_periods=1:start_threshold=-40dB"
@@ -182,6 +182,15 @@ def gambar(t, durasi, teks, v, warna):
     im = Image.new("RGB", (W, H), warna)
     d = ImageDraw.Draw(im, "RGBA")
     latar(d, v.get("latar"), t, warna)
+    bayang = Image.new("L", (1, H), 0)   # gradasi gelap ke bawah
+    for y in range(H):
+        bayang.putpixel((0, y), int(130*(y/H)**2))
+    im.paste((15, 10, 30), (0, 0), bayang.resize((W, H)))
+    d = ImageDraw.Draw(im, "RGBA")
+    for yy in range(30, H, 56):          # titik-titik halus
+        for xx in range(30, W, 56):
+            d.ellipse([xx-3, yy-3, xx+3, yy+3], (255, 255, 255, 18))
+    d.ellipse([W/2-170, 965, W/2+170, 1005], (0, 0, 0, 70))
     lawan = {"teman": ("#3D7BE0", G, False), "orangtua": ("#8E5BB5", "#B9B9C6", True)}.get(v.get("teman"))
     def tempel(cx, skala, *arg):
         lapis = Image.new("RGBA", (W, H))
@@ -195,8 +204,17 @@ def gambar(t, durasi, teks, v, warna):
     else:
         karakter(d, t, v.get("pose"), int(t*8) % 2)
     d = ImageDraw.Draw(im, "RGBA")
-    benda(d, v.get("benda"), t)
-    z = {"masuk": 1+0.10*t/durasi, "keluar": 1.10-0.10*t/durasi}.get(v.get("kamera"), 1)
+    butir = [str(x) for x in v.get("daftar") or []][:4]
+    if butir:    # daftar muncul satu per satu
+        for i, isi in enumerate(butir):
+            muncul = (t - i*durasi*0.8/len(butir))*5
+            if muncul > 0:
+                geser = max(0, 1-muncul)*300
+                d.rounded_rectangle([110+geser, 240+i*78, 610+geser, 306+i*78], 18, "#20202C", "#FFD21F", 4)
+                d.text((360+geser, 273+i*78), isi[:28], font=font(30), fill="white", anchor="mm")
+    else:
+        benda(d, v.get("benda"), t)
+    z = {"keluar": 1.08-0.08*t/durasi}.get(v.get("kamera"), 1+0.08*t/durasi)
     if t < 0.2:
         z += (0.2-t)*0.8   # hentakan awal adegan
     if z > 1.001:
@@ -212,32 +230,26 @@ def gambar(t, durasi, teks, v, warna):
         turun = max(0, 1-t*5)*60
         d.rounded_rectangle([W/2-l, 110-turun, W/2+l, 210-turun], 30, "#FFE14D", G, 6)
         d.text((W/2, 160-turun), label, font=f, fill=G, anchor="mm")
-    # subtitle: ukuran tetap, maksimal 2 baris
-    kata, f = teks.split(), font(48)
-    hal, baris, isi = [], [], []
-    for i, k in enumerate(kata):
-        if isi and d.textlength(" ".join(kata[j] for j in isi+[i]), font=f) > W-100:
-            baris.append(isi)
-            isi = []
-            if len(baris) == 2:
-                hal.append(baris)
-                baris = []
-        isi.append(i)
-    hal.append(baris+[isi])
+    # subtitle: 3 kata sekali tampil, kata aktif disorot
+    kata = teks.split()
     bobot = [len(k)+2 for k in kata]
     posisi, jumlah, aktif = t/durasi*sum(bobot), 0, len(kata)-1
-    for i, b in enumerate(bobot):
-        jumlah += b
+    for i, x in enumerate(bobot):
+        jumlah += x
         if posisi < jumlah:
             aktif = i
             break
-    tampil = next(h for h in hal if aktif <= h[-1][-1])
-    for n, br in enumerate(tampil):
-        x = (W - d.textlength(" ".join(kata[i] for i in br), font=f))/2
-        for i in br:
-            d.text((x, 1110+n*70), kata[i], font=f, fill="#FFE14D" if i == aktif else "white",
-                   anchor="lm", stroke_width=7, stroke_fill=G)
-            x += d.textlength(kata[i]+" ", font=f)
+    mulai_kata = aktif//3*3
+    potong = kata[mulai_kata:mulai_kata+3]
+    f = font(60)
+    while d.textlength(" ".join(potong), font=f) > W-70:
+        f = font(f.size-2)
+    x = (W-d.textlength(" ".join(potong), font=f))/2
+    for i, k in enumerate(potong, mulai_kata):
+        d.text((x, 1110 - (8 if i == aktif else 0)), k, font=f, fill="#FFE14D" if i == aktif else "white",
+               anchor="lm", stroke_width=8, stroke_fill=G)
+        x += d.textlength(k+" ", font=f)
+    d.rectangle([0, 0, W*(v.get("_n", 0)+t/durasi)/v.get("_jml", 1), 10], "#FFD21F")
     return im
 
 daftar = []
@@ -250,6 +262,7 @@ for n, teks in enumerate(kalimat):
         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", mp3, "-c:v", "libx264",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "44100", "-shortest", mp4],
         stdin=subprocess.PIPE)
+    v["_n"], v["_jml"] = n, len(kalimat)
     for i in range(math.ceil(durasi*FPS)):
         p.stdin.write(gambar(i/FPS, durasi, teks, v, WARNA[n % len(WARNA)]).tobytes())
     p.stdin.close()
@@ -262,7 +275,7 @@ open("daftar.txt", "w").write("\n".join(daftar))
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0",
     "-i", "daftar.txt", "-c", "copy", "video_v2.mp4"], check=True)
 # musik latar lembut + bunyi "pop" tiap ganti adegan (dibuat sendiri, bebas hak cipta)
-import wave, array
+import wave, array, random
 LAJU = 44100
 mulai, total = [], 0.0
 for n in range(len(kalimat)):
@@ -281,6 +294,10 @@ for k in range(int(total/0.4)+1):
     nada(k*0.4, akor[(k//6) % 4][k % 3], 0.6, 0.05, 5)
 for t0 in mulai:
     nada(t0, 660, 0.12, 0.18, 30)
+    i0, halus = int(max(0, t0-0.15)*LAJU), 0.0     # whoosh
+    for i in range(min(int(0.3*LAJU), len(trek)-i0)):
+        halus += (random.uniform(-1, 1)-halus)*(0.03+0.25*i/(0.3*LAJU))
+        trek[i0+i] += halus*0.35*math.sin(math.pi*i/(0.3*LAJU))
 with wave.open("musik.wav", "wb") as w:
     w.setnchannels(1)
     w.setsampwidth(2)
