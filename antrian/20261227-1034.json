@@ -1,0 +1,275 @@
+{
+  "judul": "Kenapa Nulis To-Do List Malah Bikin Stres?",
+  "kalimat": [
+    "Pernah tidak kamu membuat daftar tugas yang sangat panjang tetapi justru berakhir dengan rasa pusing?",
+    "Pada pagi hari, kita biasanya merasa sangat bersemangat menuliskan rencana pekerjaan untuk seharian penuh.",
+    "Namun, ketika malam tiba, kamu malah merasa stres karena masih banyak rencana yang belum sempat dicoret dari catatan.",
+    "Bukannya menjadi produktif, otak kita sering kali malah menjadi kewalahan luar biasa.",
+    "Rasanya seperti mengalami kegagalan total, padahal kamu sudah bekerja sangat keras sepanjang hari.",
+    "Kenapa situasi seperti itu bisa terjadi, ya?",
+    "Fenomena tersebut sering kali dikaitkan dengan apa yang disebut sebagai Zeigarnik effect.",
+    "Kondisi ini membuat otak terus mengingat berbagai tugas yang belum beres dan bisa memicu munculnya kecemasan.",
+    "Padahal, membuat daftar tugas itu sebenarnya merupakan hal yang bagus, asalkan kamu mengetahui cara menggunakannya secara benar.",
+    "Nah, kamu bisa mencoba tiga langkah praktis ini agar tidak gampang merasa stres lagi dalam menjalani hari.",
+    "Langkah pertama, cobalah untuk membatasi hanya tiga tugas inti saja dalam sehari.",
+    "Jangan serakah memasukkan semua hal ke dalam catatan harianmu.",
+    "Langkah kedua, gunakan teknik time blocking agar kamu bisa lebih fokus.",
+    "Atur waktu khusus secara spesifik untuk mengerjakan setiap tugas tersebut.",
+    "Langkah ketiga, selalu berikan apresiasi setiap kali satu tugas berhasil diselesaikan.",
+    "Ucapkan terima kasih kepada diri sendiri atas kerja keras yang sudah dilakukan.",
+    "Daftar tugas yang terlalu panjang itu bisa jadi hanyalah jebakan produktivitas palsu.",
+    "Coba kurangi daftar tugasmu hari ini dan rasakan perbedaan suasananya.",
+    "Silakan tulis di kolom komentar, berapa banyak tugas yang biasanya kamu buat setiap hari?"
+  ],
+  "visual": [
+    {
+      "label": "Tugas Panjang",
+      "pose": "pikir",
+      "latar": "sinar",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Banyak tugas",
+        "Bikin pusing"
+      ]
+    },
+    {
+      "label": "Rencana Pagi",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Semangat pagi",
+        "Tulis rencana"
+      ]
+    },
+    {
+      "label": "Stres Malam",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Tugas menumpuk",
+        "Belum dicoret"
+      ]
+    },
+    {
+      "label": "Otak Kewalahan",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kaget",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Bukan produktif",
+        "Otak lelah"
+      ]
+    },
+    {
+      "label": "Kegagalan Total",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "marah",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Kerja keras",
+        "Merasa gagal"
+      ]
+    },
+    {
+      "label": "Penyebab Stres",
+      "pose": "tunjuk",
+      "latar": "sinar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Kenapa terjadi?",
+        "Cari tahu"
+      ]
+    },
+    {
+      "label": "Pusing Daftar Panjang",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Tugas menumpuk",
+        "Bikin pusing",
+        "Susah tidur"
+      ]
+    },
+    {
+      "label": "Semangat Pagi",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Rencana pagi",
+        "Semangat tinggi",
+        "Target banyak"
+      ]
+    },
+    {
+      "label": "Stres Malam Hari",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Tugas meleset",
+        "Gelisah",
+        "Capek sendiri"
+      ]
+    },
+    {
+      "label": "Otak Kewalahan",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kaget",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Overthinking",
+        "Pikiran penuh",
+        "Beban mental"
+      ]
+    },
+    {
+      "label": "Zeigarnik Effect",
+      "pose": "tunjuk",
+      "latar": "sinar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Ingat tugas",
+        "Belum beres",
+        "Bikin cemas"
+      ]
+    },
+    {
+      "label": "Tiga Langkah Praktis",
+      "pose": "senang",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Batasi tugas",
+        "Fokus inti",
+        "Lebih tenang"
+      ]
+    },
+    {
+      "label": "Tugas Panjang Pusing",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Semangat Rencana Pagi",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "botol",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Stres Tugas Menumpuk",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Kewalahan",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "marah",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kenapa Bisa Stres",
+      "pose": "pikir",
+      "latar": "sinar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tiga Langkah Praktis",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Batasi 3 Tugas",
+        "Time Blocking",
+        "Apresiasi"
+      ]
+    },
+    {
+      "label": "Tugas Panjang Pusing",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Cara Atasi Stres Akibat Daftar Tugas Terlalu Panjang",
+    "deskripsi": "Daftar tugas yang terlalu panjang sering kali justru membuat otak kewalahan dan stres. Kenali penyebabnya dan terapkan tiga langkah praktis untuk mengelola pekerjaan agar lebih produktif.",
+    "hashtag": [
+      "produktivitas",
+      "tips",
+      "manajemendiri"
+    ]
+  }
+}
