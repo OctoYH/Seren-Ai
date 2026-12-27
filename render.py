@@ -78,68 +78,106 @@ def anggota(d, titik, warna, tebal):
     x, y = titik[-1]
     d.ellipse([x-22, y-22, x+22, y+22], warna, G, 6)
 
-def karakter(d, t, pose, buka, baju="#FF6B4A", rambut=G, kacamata=False):
-    x, y = W//2, 610 + int(math.sin(t*4)*8)
+def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False):
+    if baju == "#FF6B4A":
+        baju = "#19B3A6"
+    gelap = tuple(int(int(baju[i:i+2], 16)*0.78) for i in (1, 3, 5))
+    kulit, celana = "#FFD9B3", "#2E3A5C"
+    x, y = W//2, 610 + int(math.sin(t*3)*6)
     if pose == "senang":
-        y -= int(abs(math.sin(t*6))*60)
+        y -= int(abs(math.sin(t*6))*45)
     if pose == "lemas":
-        y += 45
+        y += 35
+    u = min(1.0, t/0.45) - 1
+    u = 1 + 2.7*u**3 + 1.7*u**2          # gerak luwes dengan sedikit membal
+    kx = x + int(math.sin(t*2)*7)        # kepala bergoyang halus
+    for k in (-1, 1):                    # kaki dan sepatu
+        d.line([(x+k*38, y+225), (x+k*48, y+370)], fill=G, width=48)
+        d.line([(x+k*38, y+225), (x+k*48, y+370)], fill=celana, width=34)
+        d.rounded_rectangle([x+k*48-36+k*10, y+355, x+k*48+36+k*10, y+392], 18, G)
+        d.rounded_rectangle([x+k*48-32+k*10, y+378, x+k*48+32+k*10, y+388], 5, "white")
+    d.rectangle([kx-22, y+30, kx+22, y+65], kulit, G, 6)
+    d.rounded_rectangle([x-92, y+52, x+92, y+262], 48, gelap, G, 8)     # jaket + bayangan
+    d.rounded_rectangle([x-84, y+60, x+58, y+244], 42, baju)
+    d.arc([x-48, y+25, x+48, y+92], 0, 180, G, 8)
     for k in (-1, 1):
-        anggota(d, [(x+k*45, y+230), (x+k*60, y+300), (x+k*65, y+370)], "#38446B", 28)
-    d.rounded_rectangle([x-90, y+50, x+90, y+255], 45, baju, G, 7)
+        d.line([(x+k*20, y+88), (x+k*24, y+142)], fill="white", width=7)
+    d.rounded_rectangle([x-55, y+178, x+55, y+232], 20, gelap, G, 6)
     naik = int((math.sin(t*5)+1)*55)
     for k in (-1, 1):
-        bahu = (x+k*75, y+90)
-        siku, tangan = (x+k*140, y+150), (x+k*155, y+225)
+        bahu = (x+k*76, y+95)
+        siku, tangan = (x+k*128, y+160), (x+k*140, y+228)
+        tuju = None
         if pose == "angkat":
-            siku, tangan = (x+k*175, y+110-naik//2), (x+k*165, y+40-naik*2)
-        elif pose == "lemas":
-            siku, tangan = (x+k*105, y+185), (x+k*100, y+285)
+            tuju = ((x+k*175, y+110-naik//2), (x+k*165, y+40-naik*2))
         elif pose == "senang":
-            siku, tangan = (x+k*160, y+40), (x+k*190, y-60)
-        elif pose == "tunjuk" and k == 1:
-            siku, tangan = (x+165, y+90), (x+225, y+10+naik//4)
-        elif pose == "minum" and k == 1:
-            siku, tangan = (x+160, y+120), (x+95, y+20)
-        if pose == "pikir" and k == 1:
-            siku, tangan = (x+120, y+165), (x+35, y+55)
+            tuju = ((x+k*165, y+45), (x+k*195, y-50))
+        elif pose == "lemas":
+            tuju = ((x+k*100, y+190), (x+k*95, y+292))
         elif pose == "main_hp":
-            siku, tangan = (x+k*125, y+180), (x+k*40, y+140)
-        anggota(d, [bahu, siku, tangan], "#FFD9B3", 24)
-    if pose == "main_hp":
-        d.rounded_rectangle([x-42, y+80, x+42, y+200], 14, "#222639", "#9FE8FF", 6)
+            tuju = ((x+k*125, y+180), (x+k*42, y+140))
+        elif pose == "tunjuk" and k == 1:
+            tuju = ((x+168, y+95), (x+228, y+20+int(math.sin(t*6)*10)))
+        elif pose == "pikir" and k == 1:
+            tuju = ((x+122, y+168), (x+40, y+52))
+        elif pose == "minum" and k == 1:
+            tuju = ((x+160, y+125), (x+90, y+25))
+        elif pose == "diam":
+            tangan = (tangan[0]+int(math.sin(t*2.5+k)*14), tangan[1])
+        if tuju:
+            siku, tangan = [tuple(a+(b-a)*u for a, b in zip(p, q)) for p, q in zip((siku, tangan), tuju)]
+        d.line([bahu, siku, tangan], fill=G, width=44, joint="curve")
+        d.line([bahu, siku], fill=baju, width=30)
+        d.line([siku, tangan], fill=kulit, width=28)
+        d.ellipse([siku[0]-15, siku[1]-15, siku[0]+15, siku[1]+15], baju)
+        hx, hy = tangan
+        d.ellipse([hx-24, hy-24, hx+24, hy+24], kulit, G, 6)
     if pose == "angkat":
-        by = y+40-naik*2
+        by = tangan[1]
         d.line([(x-245, by), (x+245, by)], fill=G, width=18)
         for k in (-1, 1):
             d.rounded_rectangle([x+k*245-28, by-75, x+k*245+28, by+75], 16, "#555A7A", G, 7)
-    d.ellipse([x-120, y-180, x+120, y+60], "#FFD9B3", G, 7)
-    d.chord([x-122, y-188, x+122, y+20], 190, 350, rambut)
+    hy = y-62
+    for k in (-1, 1):                    # telinga
+        d.ellipse([kx+k*114-22, hy-18, kx+k*114+22, hy+32], kulit, G, 7)
+    d.rounded_rectangle([kx-116, hy-112, kx+116, hy+108], 100, kulit, G, 8)
+    d.chord([kx-124, hy-142, kx+124, hy+62], 180, 360, rambut, G, 7)     # rambut + jambul
+    d.polygon([(kx-118, hy-42), (kx-40, hy-72), (kx+70, hy-66), (kx+20, hy-42),
+               (kx+118, hy-40), (kx+100, hy-80), (kx-100, hy-80)], rambut)
+    d.polygon([(kx-10, hy-132), (kx+48, hy-178), (kx+40, hy-128)], rambut, G)
+    kedip = int(t*10) % 29 == 0
+    lirik = int(math.sin(t*1.7)*6)
+    for k in (-1, 1):
+        ex, ey = kx+k*46, hy+2
+        if pose == "senang":
+            d.arc([ex-26, ey-10, ex+26, ey+30], 195, 345, G, 10)
+        elif kedip or pose == "lemas":
+            d.line([(ex-24, ey+4), (ex+24, ey+4)], fill=G, width=9)
+        else:
+            d.ellipse([ex-29, ey-31, ex+29, ey+31], "white", G, 6)
+            d.ellipse([ex-15+lirik, ey-13, ex+15+lirik, ey+19], G)
+            d.ellipse([ex-7+lirik, ey-9, ex+3+lirik, ey+1], "white")
+        miring = {"lemas": -14, "pikir": 10*k, "senang": 0}.get(pose, 0)
+        d.line([(ex-26, ey-48+k*miring//2), (ex+26, ey-48-k*miring//2)], fill=rambut, width=10)
+        d.ellipse([ex+k*20-20, ey+38, ex+k*20+20, ey+56], (255, 120, 120, 90))
+    my = hy+66
+    if buka:
+        d.chord([kx-28, my-22, kx+28, my+26], 0, 180, "#7A2030", G, 6)
+    elif pose == "lemas":
+        d.arc([kx-30, my, kx+30, my+36], 200, 340, G, 8)
+    else:
+        d.arc([kx-34, my-28, kx+34, my+16], 25, 155, G, 8)
     if kacamata:
         for k in (-1, 1):
-            d.ellipse([x+k*45-32, y-97, x+k*45+32, y-33], outline=G, width=6)
-        d.line([(x-13, y-65), (x+13, y-65)], fill=G, width=6)
-    for k in (-1, 1):
-        ex, ey = x+k*45, y-65
-        if pose == "senang":
-            d.arc([ex-20, ey-10, ex+20, ey+25], 200, 340, G, 8)
-        elif pose == "lemas" or int(t*10) % 27 == 0:
-            d.line([(ex-18, ey), (ex+18, ey)], fill=G, width=8)
-        else:
-            d.ellipse([ex-15, ey-15, ex+15, ey+15], G)
-    if buka:
-        d.ellipse([x-25, y-18, x+25, y+22], "#7A2030", G, 5)
-    elif pose == "lemas":
-        d.arc([x-40, y-5, x+40, y+55], 200, 340, G, 8)
-    else:
-        d.arc([x-40, y-45, x+40, y+20], 20, 160, G, 8)
+            d.ellipse([kx+k*46-38, hy-37, kx+k*46+38, hy+41], outline=G, width=7)
     if pose == "lemas":
         for k in (-1, 1):
-            jy = y-90 + (t*120 + 60*k) % 130
-            d.ellipse([x+k*140-13, jy, x+k*140+13, jy+34], "#4FC3F7", G, 4)
+            jy = hy-40 + (t*120+60*k) % 130
+            d.ellipse([kx+k*140-13, jy, kx+k*140+13, jy+34], "#4FC3F7", G, 4)
+    if pose == "main_hp":
+        d.rounded_rectangle([x-42, y+80, x+42, y+200], 14, "#222639", "#9FE8FF", 6)
     if pose == "minum":
-        d.rounded_rectangle([x+45, y-30, x+105, y+80], 18, "white", G, 7)
-        d.rectangle([x+55, y-55, x+95, y-30], G)
+        d.rounded_rectangle([x+40, y-25, x+100, y+85], 18, "white", G, 7)
 
 def benda(d, nama, t):
     x, y = 590, 360 + int(math.sin(t*3)*14)
@@ -237,8 +275,14 @@ def gambar(t, durasi, teks, v, warna):
             f = font(f.size-2)
         l = d.textlength(label, font=f)/2 + 28
         turun = max(0, 1-t*5)*60
-        d.rounded_rectangle([W/2-l, 110-turun, W/2+l, 210-turun], 30, "#FFE14D", G, 6)
-        d.text((W/2, 160-turun), label, font=f, fill=G, anchor="mm")
+        stiker = Image.new("RGBA", (W, 130))
+        s2 = ImageDraw.Draw(stiker)
+        s2.rounded_rectangle([W/2-l+7, 22, W/2+l+7, 118], 22, G)
+        s2.rounded_rectangle([W/2-l, 14, W/2+l, 110], 22, "#FFE14D" if len(label) % 2 else "white", G, 6)
+        s2.text((W/2, 62), label, font=f, fill=G, anchor="mm")
+        stiker = stiker.rotate(3 if len(label) % 2 else -3, resample=Image.BICUBIC)
+        im.paste(stiker, (0, int(95-turun)), stiker)
+        d = ImageDraw.Draw(im)
     # subtitle: 3 kata sekali tampil, kata aktif disorot
     kata = teks.split()
     bobot = [len(k)+2 for k in kata]
@@ -254,6 +298,7 @@ def gambar(t, durasi, teks, v, warna):
     while d.textlength(" ".join(potong), font=f) > W-70:
         f = font(f.size-2)
     x = (W-d.textlength(" ".join(potong), font=f))/2
+    d.rounded_rectangle([x-26, 1064, W-x+26, 1158], 24, "#1C1726", "#FFD21F", 5)
     for i, k in enumerate(potong, mulai_kata):
         d.text((x, 1110 - (8 if i == aktif else 0)), k, font=f, fill="#FFE14D" if i == aktif else "white",
                anchor="lm", stroke_width=8, stroke_fill=G)
