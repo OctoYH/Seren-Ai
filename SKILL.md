@@ -6,6 +6,7 @@ description: Gaya video edukasi vertikal (kartun 2D) untuk menulis naskah dan me
 - Santai, akrab, pakai "kamu" dan "nggak". Satu kalimat satu gagasan, maksimal 14 kata.
 - Urutan: hook pertanyaan atau bantahan anggapan umum, contoh situasi nyata, penjelasan, sisi lain, langkah kecil, ajakan komentar/follow.
 - Pakai contoh konkret dan kutipan omongan sehari-hari. Jangan mengarang fakta.
+- Durasi minimal 1 - 2 menit
 # Visual
 - Satu adegan satu gagasan. Label stiker pendek di atas, karakter di tengah, subtitle di bawah.
 - Warna latar mengikuti emosi: oranye/kuning (pembuka, hangat), biru tua/ungu (masalah), hijau/biru muda (solusi).
