@@ -1,0 +1,121 @@
+{
+  "judul": "Kenapa Gagal Terus Padahal Sudah Niat Kuat?",
+  "kalimat": [
+    "Niat sudah kuat tapi sering gagal?",
+    "Sering kali kita menyalahkan diri sendiri, padahal masalahnya bisa jadi ada pada sistem otak yang cepat lelah.",
+    "Jika langsung mengambil beban berat, otak bisa langsung protes dan menolak.",
+    "Sebenarnya, otak sering kali hanya butuh jalur pintas yang disebut kebiasaan mini atau micro-habit.",
+    "Mulai hari ini, kurangi target hingga sekecil mungkin sampai mustahil gagal.",
+    "Mau coba sekarang?",
+    "Tulis satu hal sekecil apa pun yang ingin diubah dan lakukan dalam enam puluh detik ke depan di kolom komentar."
+  ],
+  "visual": [
+    {
+      "label": "NIHIL MOTIVASI?",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Niat kuat",
+        "Sering gagal",
+        "Bingung sendiri"
+      ]
+    },
+    {
+      "label": "SALAH SIAPA?",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Salah diri",
+        "Menyalahkan nasib"
+      ]
+    },
+    {
+      "label": "OTAK PROTES",
+      "pose": "lemas",
+      "latar": "sekolah",
+      "benda": "baterai_habis",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Otak lelah",
+        "Sistem drop",
+        "Energi habis"
+      ]
+    },
+    {
+      "label": "BEBAN BERAT",
+      "pose": "lemas",
+      "latar": "sekolah",
+      "benda": "barbel",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Target besar",
+        "Langsung berat",
+        "Otak menolak"
+      ]
+    },
+    {
+      "label": "JALUR PINTAS",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "buku",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Micro-habit",
+        "Jalur pintas",
+        "Solusi mudah"
+      ]
+    },
+    {
+      "label": "MUSTAHIL GAGAL",
+      "pose": "angkat",
+      "latar": "kantor",
+      "benda": "baterai_isi",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Target kecil",
+        "Anti gagal",
+        "Mulai sekarang"
+      ]
+    },
+    {
+      "label": "TULIS DI KOMENTAR!",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "hp",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Coba yuk",
+        "60 detik",
+        "Ketik komentar"
+      ]
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim tentang micro-habit dan cara kerja otak sudah umum dan aman secara psikologis.",
+      "Visual konsisten dan mendukung narasi."
+    ]
+  },
+  "youtube": {
+    "judul": "Atasi Gagal Mulai dengan Micro Habit",
+    "deskripsi": "Kurangi target sekecil mungkin agar otak tidak cepat lelah dan menolak. Mulailah perubahan kecil dalam waktu enam puluh detik saja.",
+    "hashtag": [
+      "kebiasaan",
+      "produktivitas",
+      "motivasi",
+      "penguasaandiri"
+    ]
+  }
+}
