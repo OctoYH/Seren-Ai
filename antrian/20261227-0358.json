@@ -1,0 +1,64 @@
+{
+  "judul": "Kenapa HP Terasa Berat Padahal Notif Kosong?",
+  "kalimat": [
+    "Pernah ngerasa HP tiba-tiba lemot?",
+    "Bisa jadi memori penyimpananmu hampir penuh.",
+    "Banyak file tersembunyi yang sering menumpuk di latar belakang, seperti cache aplikasi, foto buram, hingga data unduhan lama.",
+    "Hal itu sering membuat kinerja HP jadi berat.",
+    "Tenang, kamu bisa mulai dari langkah kecil.",
+    "Coba hapus cache dari aplikasi yang jarang dipakai, lalu pindahkan foto atau video penting ke cloud atau laptop.",
+    "Yuk, luangkan waktu lima menit sekarang untuk bersih-bersih HP agar kembali lancar!"
+  ],
+  "visual": [
+    {
+      "label": "HP Lemot",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "kamera": "masuk",
+      "teman": "kosong"
+    },
+    {
+      "label": "File Menumpuk",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "tanya",
+      "kamera": "diam",
+      "teman": "kosong"
+    },
+    {
+      "label": "Mulai Langkah Kecil",
+      "pose": "senang",
+      "latar": "sekolah",
+      "benda": "buku",
+      "kamera": "keluar",
+      "teman": "kosong"
+    },
+    {
+      "label": "Bersihkan HP Sekarang",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "hp",
+      "kamera": "masuk",
+      "teman": "kosong"
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim dan teks aman, memberikan tips umum yang masuk akal terkait pemeliharaan penyimpanan HP.",
+      "Visual konsisten dengan naskah dan tidak mengandung klaim berisiko."
+    ]
+  },
+  "youtube": {
+    "judul": "Cara Mudah Atasi HP Lemot karena Memori Penuh",
+    "deskripsi": "Ketahui cara membersihkan file sampah dan cache yang membuat kinerja HP menjadi berat. Lakukan langkah sederhana ini agar smartphone kembali lancar.",
+    "hashtag": [
+      "TipsHP",
+      "MemoriPenuh",
+      "HPLemot",
+      "TipsTeknologi",
+      "BersihkanHP"
+    ]
+  }
+}
