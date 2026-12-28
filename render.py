@@ -420,9 +420,9 @@ def gambar(t, durasi, teks, v, warna):
             d.text((x, 1110+n_b*68-(6 if i == aktif else 0)), k, font=f,
                    fill="#FFE14D" if i == aktif else "white", anchor="lm", stroke_width=5, stroke_fill=G)
             x += d.textlength(k+" ", font=f)
-    if t < 0.22:                          # transisi sapuan
-        tepi = W*mulus(t/0.22)
-        d.polygon([(tepi, 0), (W+200, 0), (W+200, H), (tepi-160, H)], "#FFD21F")
+    if 0.04 < t < 0.16:                   # sapuan tipis, tidak menutup layar
+        tepi = (W+400)*mulus((t-0.04)/0.12)-200
+        d.polygon([(tepi, 0), (tepi+170, 0), (tepi+10, H), (tepi-160, H)], "#FFD21F")
     d.rectangle([0, 0, W*(v.get("_n", 0)+t/durasi)/v.get("_jml", 1), 10], "#FFD21F")
     return im
 
