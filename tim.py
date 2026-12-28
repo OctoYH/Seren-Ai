@@ -52,7 +52,7 @@ for awal in range(0, len(kalimat), 6):     # per 6 kalimat supaya tidak ada yang
     potong = kalimat[awal:awal+6]
     for percobaan in range(3):
         hasil = agent("Kamu animator. Balas array JSON, jumlah dan urutan sama dengan kalimat: "
-        '{"label": "maks 3 kata", "pose": "diam|angkat|lemas|tunjuk|minum|senang|pikir|main_hp", "latar": "sinar|gym|otot|kamar|sekolah|kantor|kamar_mandi|halaman|otak_besar", '
+        '{"label": "maks 3 kata", "pose": "diam|angkat|lemas|tunjuk|minum|senang|pikir|main_hp", "latar": "sinar|gym|otot|kamar|sekolah|kantor|kamar_mandi|halaman|otak_besar|taman", '
         '"benda": "kosong|baterai_habis|baterai_isi|powerbank|barbel|botol|tanya|hati|hp|buku|jam|air|otak|petir|matahari", "rasa": "kosong|kaget|marah|bingung|ngantuk", "kamera": "masuk|keluar|diam", "teman": "kosong|teman|orangtua", "daftar": [maks 4 frasa pendek, kosongkan jika tidak perlu]}. '
         "Jangan ulang pose atau latar lebih dari 2 kalimat berturut-turut. "
         "Pilih latar dan benda yang benar-benar sesuai isi kalimat; sesekali pakai teman untuk adegan dialog. "

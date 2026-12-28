@@ -1,6 +1,7 @@
 # Agent Editor Video: naskah.md -> video_short.mp4 (9:16)
 import subprocess, sys, re, json, math, os
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageChops
+import random
 from matplotlib import font_manager
 
 W, H, FPS = 720, 1280, 24
@@ -80,10 +81,29 @@ def latar(d, nama, t, warna):
         d.rectangle([0, 0, W, H], "#2B2350")
         for dx, dy in ((-150, -30), (0, -110), (150, -30), (-110, 90), (110, 90), (0, 30)):
             d.ellipse([360+dx-130, 470+dy-115, 360+dx+130, 470+dy+115], "#E8779B", G, 8)
+        for dx, dy in ((-190, -20), (-80, -130), (50, -135), (170, -40), (-130, 90), (100, 100), (-20, -20)):
+            d.arc([360+dx-55, 470+dy-40, 360+dx+55, 470+dy+40], 200, 20, "#B8476C", 11)
+            d.arc([360+dx-20, 470+dy, 360+dx+70, 470+dy+65], 20, 190, "#B8476C", 11)
+        d.line([(360, 290), (345, 370), (372, 450), (352, 540), (362, 625)], fill=G, width=8, joint="curve")
         for i in range(7):
             a = i*0.9+t*1.5
             px, py = 360+310*math.cos(a), 470+250*math.sin(a)
             d.ellipse([px-18, py-18, px+18, py+18], "#FFE14D", G, 5)
+    elif nama == "taman":
+        d.rectangle([0, 0, W, H], "#8FD3F4")
+        d.ellipse([520, 270, 640, 390], "#FFE14D")
+        for x, y in ((90, 330), (330, 260)):
+            for dx in (0, 45, 90):
+                d.ellipse([x+dx, y-(25 if dx == 45 else 0), x+dx+75, y+55], "white")
+        d.ellipse([-200, 720, 480, 1200], "#7CC66B")
+        d.ellipse([300, 760, 1000, 1220], "#63B35A")
+        d.rectangle([0, 920, W, H], "#4E9A4A")
+        for x in (75, 650):
+            d.rectangle([x-18, 690, x+18, 930], "#7A5036", G, 5)
+            d.ellipse([x-90, 540, x+90, 730], "#3E8E4E", G, 6)
+        for i in range(60):
+            x, y = (i*131) % W, 945+(i*53) % 320
+            d.line([(x-8, y-14), (x, y), (x+8, y-14)], fill="#3B7F38", width=4)
     elif nama == "gym":
         d.rectangle([0, 0, W, H], "#34406B")
         for x in (40, 280, 520):
@@ -159,6 +179,9 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
             d.ellipse([px-24, py-24, px+24, py+24], G)
     d.rounded_rectangle([x-92, y+52, x+92, y+262], 48, gelap, G, 8)     # jaket + bayangan
     d.rounded_rectangle([x-80, y+60, x+80, y+240], 42, baju)
+    for j, yy in enumerate(range(y+74, y+228, 13)):
+        for xx in range(x-68+(j % 2)*6, x+70, 13):
+            d.line([(xx-3, yy-3), (xx, yy), (xx+3, yy-3)], fill=gelap, width=2)
     d.arc([x-48, y+25, x+48, y+92], 0, 180, G, 8)
     for k in (-1, 1):
         d.line([(x+k*20, y+88), (x+k*24, y+142)], fill="white", width=7)
@@ -313,6 +336,13 @@ for r in range(520, 0, -10):
 for i in range(60):
     _t.rectangle([i*4, i*6, W-i*4, H-i*6], outline=int(120*(1-i/60)**2), width=6)
 
+def buat_tekstur():
+    acak = random.Random(7)
+    halus = Image.frombytes("L", (W, H), bytes(128+acak.randint(-7, 7) for _ in range(W*H)))
+    kasar = Image.frombytes("L", (W//6, H//6), bytes(128+acak.randint(-5, 5) for _ in range((W//6)*(H//6))))
+    return ImageChops.add(halus, kasar.resize((W, H), Image.BICUBIC), 1, -128).convert("RGB")
+TEKSTUR = buat_tekstur()
+
 def mulus(x):
     x = max(0.0, min(1.0, x))
     return x*x*(3-2*x)
@@ -346,12 +376,22 @@ def gambar(t, durasi, teks, v, warna):
     masuk = 1-mulus(t/0.4)
     geser = masuk*(-420 if n % 2 else 420) if n % 3 != 2 else 0
     pipih = math.sin(min(1, max(0, t-0.3)/0.35)*math.pi)*0.05
+    rebah = bool(v.get("rebah"))
+    if rebah:
+        lawan = None
+        d = ImageDraw.Draw(im, "RGBA")
+        d.rounded_rectangle([40, 850, 690, 990], 30, "#6C8CD5", G, 8)
+        d.rounded_rectangle([60, 760, 230, 870], 40, "white", G, 8)
     def tempel(cx, skala, *arg, **kw):
         lapis = Image.new("RGBA", (W, H))
         karakter(ImageDraw.Draw(lapis), *arg, **kw)
         lw, lh = int(W*skala*(1+pipih)), int(H*skala*(1-pipih))
         kecil = lapis.resize((lw, lh), Image.BILINEAR)
-        im.paste(kecil, (int(cx-lw/2), int(1000-1000*lh/H)), kecil)
+        if rebah:
+            kecil = kecil.rotate(90, resample=Image.BICUBIC, expand=True)
+            im.paste(kecil, (int(360-kecil.width/2)+60, int(820-kecil.height/2)), kecil)
+        else:
+            im.paste(kecil, (int(cx-lw/2), int(1000-1000*lh/H)), kecil)
     if lawan:
         reaksi = {"senang": "senang", "lemas": "tunjuk", "tunjuk": "pikir", "minum": "senang"}.get(v.get("pose"), "diam")
         tempel(190-geser, 0.7, t+1.3, reaksi, False, *lawan)
@@ -368,7 +408,7 @@ def gambar(t, durasi, teks, v, warna):
     if mode == 1 and not v.get("daftar"):    # close-up
         z, fy = 1.22+0.05*p, 0.5
     elif mode == 2:
-        z, fx = 1.12, 0.2+0.6*p
+        z, fx = 1.07, 0.35+0.3*p
     elif mode == 3:
         z = 1.12-0.11*p
     if t < 0.25:
@@ -379,6 +419,7 @@ def gambar(t, durasi, teks, v, warna):
     y0 = (H-ch)*fy
     im = im.resize((W, H), Image.BILINEAR, box=(x0, y0, x0+cw, y0+ch))
     im.paste((12, 8, 28), (0, 0), TEPI)
+    im = ImageChops.add(im, TEKSTUR, 1, -128)
     d = ImageDraw.Draw(im)
     for i, isi in enumerate(butir):
         muncul = (t - i*durasi*0.8/len(butir))*5
@@ -416,12 +457,12 @@ def gambar(t, durasi, teks, v, warna):
     mulai_kata = aktif//3*3
     potong = kata[mulai_kata:mulai_kata+3]
     f = font(52)
-    if d.textlength(" ".join(potong), font=f) > W-110:
+    if d.textlength(" ".join(potong), font=f) > W-90:
         f = font(46)
     baris = [[]]
     for i, k in enumerate(potong, mulai_kata):
         calon = " ".join([w for _, w in baris[-1]]+[k])
-        if baris[-1] and d.textlength(calon, font=f) > W-110:
+        if baris[-1] and d.textlength(calon, font=f) > W-90:
             baris.append([])
         baris[-1].append((i, k))
     lebar = max(d.textlength(" ".join(w for _, w in b), font=f) for b in baris)
@@ -482,6 +523,21 @@ for teks, v in zip(kalimat, visual):
         v["pose"], v["benda"] = "main_hp", "kosong"
     if v.get("latar") in ("halaman", "otak_besar"):
         v["benda"], v["daftar"] = "kosong", []
+
+pikir = 0
+for teks, v in zip(kalimat, visual):
+    kecil = teks.lower()
+    v["rebah"] = any(k in kecil for k in ("rebahan", "berbaring", "tiduran"))
+    if v["rebah"]:
+        v.update(latar="kamar", pose="diam", benda="kosong", daftar=[])
+    elif any(k in kecil for k in ("jalan", "taman", "luar rumah", "udara segar")):
+        v.update(latar="taman", pose="senang", benda="kosong")
+    elif v.get("latar") == "halaman" and not any(k in kecil for k in ("baca", "buku", "halaman", "paragraf")):
+        v["latar"] = "sinar"
+    if v.get("pose") == "pikir":
+        pikir += 1
+        if pikir % 3 != 1:
+            v["pose"] = ("tunjuk", "diam")[pikir % 2]
 
 baca = otak = 0
 for n, v in enumerate(visual):
