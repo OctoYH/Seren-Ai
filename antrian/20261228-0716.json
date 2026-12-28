@@ -1,0 +1,265 @@
+{
+  "judul": "Kenapa Sering Lelah Padahal Cuma Rebahan Seharian?",
+  "kalimat": [
+    "Merasa lelah sepanjang hari padahal aktivitasmu hanya sekadar berbaring di atas kasur?",
+    "Apakah kamu pernah mengalami situasi yang sama dan merasa kebingungan?",
+    "Banyak orang mengira bahwa cara terbaik untuk mendapatkan kembali tenaga hanyalah dengan tidur yang cukup.",
+    "Padahal, tubuh dan otak kita sebenarnya memerlukan jenis pemulihan yang berbeda-beda agar bisa berfungsi secara optimal.",
+    "Pada kenyataannya, fenomena ini tidak selalu menjadi masalah fisik semata, lho.",
+    "Penyebab utamanya sering kali berakar dari kelelahan kognitif yang menumpuk.",
+    "Kamu mungkin sibuk menggulir layar media sosial tanpa henti selama berjam-jam.",
+    "Tubuhmu memang tidak bergerak ke mana-mana dan hanya diam di tempat.",
+    "Namun, otakmu tetap harus bekerja keras memproses berbagai informasi yang masuk secara terus-menerus.",
+    "Semua informasi tersebut bisa jadi membuat kondisi mentalmu terkuras habis tanpa kamu sadari.",
+    "Oleh karena itu, berbaring secara pasif sering kali tidak mampu menyegarkan kembali energi yang hilang.",
+    "Supaya kamu tidak gampang merasa teler, cobain tiga langkah sederhana ini.",
+    "Pertama, batasi waktu penggunaan layar gawai secara lebih bijak.",
+    "Kedua, lakukan peregangan ringan untuk melemaskan otot-otot yang kaku akibat terlalu lama diam.",
+    "Ketiga,istirahatkan mata dari paparan layar secara berkala.",
+    "Kamu bisa mengganti kebiasaan rebahan dengan melakukan jalan santai pada sore hari.",
+    "Atau, coba baca buku fisik sebagai pengantar sebelum tidur malam.",
+    "Cara-cara tersebut bisa jadi membuat kepala terasa jauh lebih enteng keesokan harinya.",
+    "Kira-kira, berapa jam waktu yang kamu habiskan untuk menggulir layar gawai setiap hari?",
+    "Coba tuliskan pengalamanmu di kolom komentar, ya!"
+  ],
+  "visual": [
+    {
+      "label": "REBAHAN TERUS?",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BINGUNG KAN?",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "MITOS TIDUR",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "baterai_isi",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BEDA JENIS",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BUKAN CUMA FISIK",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "OTAK CAPEK",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "petir",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "REBAHAN TERUS?",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BINGUNG KAN?",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "MITOS TIDUR",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BEDA JENIS",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BUKAN CUMA FISIK",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "OTAK CAPEK",
+      "pose": "lemas",
+      "latar": "otak_besar",
+      "benda": "petir",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BATASI LAYAR",
+      "pose": "main_hp",
+      "latar": "sekolah",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Batasi gawai",
+        "Atur waktu",
+        "Lebih bijak"
+      ]
+    },
+    {
+      "label": "PEREGANGAN",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Peregangan ringan",
+        "Otot lemas",
+        "Gerak badan"
+      ]
+    },
+    {
+      "label": "ISTIRAHAT MATA",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Istirahatkan mata",
+        "Jauhkan layar",
+        "Berkala"
+      ]
+    },
+    {
+      "label": "JALAN SORE",
+      "pose": "senang",
+      "latar": "halaman",
+      "benda": "kosong",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "teman",
+      "daftar": [
+        "Jalan santai",
+        "Sore hari",
+        "Ganti rebahan"
+      ]
+    },
+    {
+      "label": "BACA BUKU",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Baca buku fisik",
+        "Sebelum tidur",
+        "Kurangi gawai"
+      ]
+    },
+    {
+      "label": "KEPALA ENTENG",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "matahari",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Kepala enteng",
+        "Lebih segar",
+        "Besok pagi"
+      ]
+    },
+    {
+      "label": "REBAHAN TERUS",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BINGUNG KAN",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Sering Lelah Walau Hanya Rebahan? Ini Penyebabnya",
+    "deskripsi": "Rebahan seharian ternyata tidak membuat tubuh bugar karena otak tetap bekerja keras memproses informasi dari layar gawai. Kenali cara mengatasi kelelahan kognitif ini agar energi mentalmu kembali pulih secara optimal.",
+    "hashtag": [
+      "#KelelahanMental",
+      "#TipsSehat",
+      "#Rebahan"
+    ]
+  },
+  "musik": "tenang"
+}
