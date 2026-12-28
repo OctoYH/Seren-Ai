@@ -126,15 +126,10 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
         d.rounded_rectangle([x+k*48-36+k*10, y+355, x+k*48+36+k*10, y+392], 18, G)
         d.rounded_rectangle([x+k*48-32+k*10, y+378, x+k*48+32+k*10, y+388], 5, "white")
     d.rectangle([kx-22, y+30, kx+22, y+65], kulit, G, 6)
-    d.rounded_rectangle([x-92, y+52, x+92, y+262], 48, gelap, G, 8)     # jaket + bayangan
-    d.rounded_rectangle([x-84, y+60, x+58, y+244], 42, baju)
-    d.arc([x-48, y+25, x+48, y+92], 0, 180, G, 8)
-    for k in (-1, 1):
-        d.line([(x+k*20, y+88), (x+k*24, y+142)], fill="white", width=7)
-    d.rounded_rectangle([x-55, y+178, x+55, y+232], 20, gelap, G, 6)
     naik = int((math.sin(t*5)+1)*55)
+    lengan = []
     for k in (-1, 1):
-        bahu = (x+k*76, y+95)
+        bahu = (x+k*66, y+100)
         siku, tangan = (x+k*128, y+160), (x+k*140, y+228)
         tuju = None
         if pose == "angkat":
@@ -157,10 +152,23 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
             tangan = (tangan[0]+int(math.sin(t*2.5+k)*14), tangan[1])
         if tuju:
             siku, tangan = [tuple(a+(b-a)*u for a, b in zip(p, q)) for p, q in zip((siku, tangan), tuju)]
-        d.line([bahu, siku, tangan], fill=G, width=44, joint="curve")
-        d.line([bahu, siku], fill=baju, width=30)
+        lengan.append((bahu, siku, tangan))
+    for bahu, siku, tangan in lengan:        # garis luar lengan atas, di belakang badan
+        d.line([bahu, siku], fill=G, width=48)
+        for px, py in (bahu, siku):
+            d.ellipse([px-24, py-24, px+24, py+24], G)
+    d.rounded_rectangle([x-92, y+52, x+92, y+262], 48, gelap, G, 8)     # jaket + bayangan
+    d.rounded_rectangle([x-80, y+60, x+80, y+240], 42, baju)
+    d.arc([x-48, y+25, x+48, y+92], 0, 180, G, 8)
+    for k in (-1, 1):
+        d.line([(x+k*20, y+88), (x+k*24, y+142)], fill="white", width=7)
+    d.rounded_rectangle([x-55, y+178, x+55, y+232], 20, gelap, G, 6)
+    for bahu, siku, tangan in lengan:
+        d.line([siku, tangan], fill=G, width=42)
+        d.line([bahu, siku], fill=baju, width=34)
+        for px, py in (bahu, siku):
+            d.ellipse([px-17, py-17, px+17, py+17], baju)
         d.line([siku, tangan], fill=kulit, width=28)
-        d.ellipse([siku[0]-15, siku[1]-15, siku[0]+15, siku[1]+15], baju)
         hx, hy = tangan
         d.ellipse([hx-24, hy-24, hx+24, hy+24], kulit, G, 6)
     if pose == "angkat":
@@ -172,10 +180,14 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
     for k in (-1, 1):                    # telinga
         d.ellipse([kx+k*114-22, hy-18, kx+k*114+22, hy+32], kulit, G, 7)
     d.rounded_rectangle([kx-116, hy-112, kx+116, hy+108], 100, kulit, G, 8)
-    d.chord([kx-124, hy-142, kx+124, hy+62], 180, 360, rambut, G, 7)     # rambut + jambul
-    d.polygon([(kx-118, hy-42), (kx-40, hy-72), (kx+70, hy-66), (kx+20, hy-42),
-               (kx+118, hy-40), (kx+100, hy-80), (kx-100, hy-80)], rambut)
-    d.polygon([(kx-10, hy-132), (kx+48, hy-178), (kx+40, hy-128)], rambut, G)
+    if baju == "#19B3A6":     # Anggik: rambut keriting
+        for dx, dy, q in ((-108,-48,34),(-88,-98,44),(-42,-128,50),(18,-134,52),(74,-116,48),(108,-72,42),
+                          (114,-30,30),(-56,-84,34),(-8,-94,34),(44,-86,32)):
+            d.ellipse([kx+dx-q, hy+dy-q, kx+dx+q, hy+dy+q], rambut, G, 5)
+        for dx, dy in ((-62,-108),(-10,-116),(46,-110),(84,-84)):
+            d.ellipse([kx+dx-34, hy+dy-26, kx+dx+34, hy+dy+26], rambut)
+    else:                     # teman dan orang tua: rambut pendek
+        d.chord([kx-124, hy-142, kx+124, hy+62], 180, 360, rambut, G, 7)
     kedip = int(t*10) % 29 == 0
     lirik = int(math.sin(t*1.7)*6)
     for k in (-1, 1):

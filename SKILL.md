@@ -19,3 +19,4 @@ description: Gaya video edukasi vertikal (kartun 2D) untuk menulis naskah dan me
 - Whoosh dan pop saat ganti adegan, musik latar pelan di bawah suara.
 # Karakter
 - Kartun buatan sendiri: mata besar berkilau, alis ekspresif, jaket toska bershading, garis tebal. Jangan meniru karakter kreator lain.
+- Nama karakter utama: Anggik (rambut keriting, jaket toska). Selalu pakai nama ini untuk tokoh utama; jangan meniru karakter kreator lain.
