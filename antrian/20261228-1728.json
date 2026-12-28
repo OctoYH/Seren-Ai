@@ -1,0 +1,242 @@
+{
+  "judul": "Kenapa Ngetik Catatan di HP Bikin Gampang Lupa?",
+  "kalimat": [
+    "Pernahkah kamu mengetik catatan penting di ponsel pintar, tetapi beberapa waktu kemudian ingatanmu justru kosong total?",
+    "Kemarin aku baru saja mengetik ide cemerlang di aplikasi Notes, namun saat benar-benar membutuhkannya, kepalaku malah tidak bisa mengingat apa pun.",
+    "Kenapa fenomena yang membingungkan itu bisa terjadi, ya?",
+    "Berbagai pengamatan menunjukkan bahwa otak kita kerap menganggap layar digital itu sekadar lalu dan bukan sesuatu yang perlu disimpan dalam memori jangka panjang.",
+    "Kondisi tersebut bisa jadi sangat berbeda ceritanya apabila kamu membiasakan diri menulis secara manual menggunakan tangan di atas kertas.",
+    "Ketika menulis secara fisik, area sensorik di dalam otak sering langsung aktif bekerja keras.",
+    "Aktivitas motorik ini membuat memori baru tersebut jadi jauh lebih menempel di kepala kita.",
+    "Mengetik cepat di gawai memang sangat praktis untuk urusan pekerjaan kantor yang serba cepat.",
+    "Akan tetapi, kebiasaan ini sering dinilai kurang efektif dan bisa jadi buruk buat proses belajar hal baru.",
+    "Yuk, coba praktikkan tiga langkah sederhana ini untuk mengasah daya ingatmu!",
+    "Pertama, biasakan selalu menyediakan buku catatan saku di dalam tas.",
+    "Kedua, cobalah menulis poin-poin penting menggunakan tanganmu sendiri secara langsung.",
+    "Ketiga, baru pindahkan ringkasan catatan tersebut ke ponsel jika memang diperlukan.",
+    "Aktivitas menulis secara manual terbukti membuat otak bekerja lebih keras dan terstruktur.",
+    "Otomatis, kamu bisa jadi ingat berbagai informasi penting itu jauh lebih lama dalam ingatan.",
+    "Coba tuliskan ide pertamamu hari ini di selembar kertas, ya!"
+  ],
+  "visual": [
+    {
+      "label": "INGATAN HILANG",
+      "pose": "pikir",
+      "latar": "sinar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Pernah ngetik di HP",
+        "Ingatan kosong total",
+        "Lupa catatan penting"
+      ]
+    },
+    {
+      "label": "IDE HILANG",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kaget",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Tulis ide bagus",
+        "Aplikasi Notes",
+        "Dicari malah kosong"
+      ]
+    },
+    {
+      "label": "KENAPA YA",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Fenomena membingungkan",
+        "Sulit diingat"
+      ]
+    },
+    {
+      "label": "OTAK GADGET",
+      "pose": "tunjuk",
+      "latar": "otak_besar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Layar digital",
+        "Memori jangka panjang"
+      ]
+    },
+    {
+      "label": "TULIS MANUAL",
+      "pose": "senang",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Tulis pakai tangan",
+        "Buku catatan fisik"
+      ]
+    },
+    {
+      "label": "OTAK AKTIF",
+      "pose": "senang",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "senang",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Area sensorik",
+        "Otak kerja keras"
+      ]
+    },
+    {
+      "label": "MEMORI MENEMPEL",
+      "pose": "senang",
+      "latar": "otak_besar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "PRAKTIS KERJA",
+      "pose": "main_hp",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "KURANG EFEKTIF",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "TIGA LANGKAH",
+      "pose": "tunjuk",
+      "latar": "taman",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Sediakan buku",
+        "Tulis poin",
+        "Pindahkan ke HP"
+      ]
+    },
+    {
+      "label": "BUKU CATATAN",
+      "pose": "angkat",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "TULIS TANGAN",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "PINDAH KE HP",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Siapkan catatan",
+        "Buka aplikasi",
+        "Pindahkan ringkasan",
+        "Selesai"
+      ]
+    },
+    {
+      "label": "OTAK KUAT",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Kerja keras",
+        "Terstruktur",
+        "Ingatan tajam",
+        "Fokus"
+      ]
+    },
+    {
+      "label": "INGATAN TAJAM",
+      "pose": "senang",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "senang",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": [
+        "Informasi penting",
+        "Ingat lama",
+        "Paham materi",
+        "Juara kelas"
+      ]
+    },
+    {
+      "label": "AYO MENULIS",
+      "pose": "tunjuk",
+      "latar": "taman",
+      "benda": "matahari",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Ambil kertas",
+        "Tulis ide",
+        "Mulai sekarang",
+        "Rasakan bedanya"
+      ]
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Kenapa Menulis di Kertas Bikin Lebih Cepat Ingat?",
+    "deskripsi": "Mengetik di ponsel sering membuat kita cepat lupa karena otak menganggapnya bukan informasi penting. Sebaliknya, menulis secara manual di atas kertas dapat mengaktifkan area sensorik otak agar memori lebih tahan lama.",
+    "hashtag": [
+      "dayaingat",
+      "menulistangan",
+      "tipsbelajar",
+      "produktivitas"
+    ]
+  },
+  "musik": "semangat"
+}
