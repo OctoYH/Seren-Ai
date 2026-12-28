@@ -1,0 +1,346 @@
+{
+  "judul": "Kenapa Suka Nunda Tugas Padahal Tenggat Dekat?",
+  "kalimat": [
+    "Pernahkah kamu berada dalam situasi harus mengerjakan tugas saat waktu pengumpulan sudah sangat mepet?",
+    "Padahal, sejak awal kamu tahu betul risikonya adalah stres yang luar biasa.",
+    "Banyak orang langsung melabeli perilaku itu sebagai tanda kemalasan.",
+    "Padahal, pada kenyataannya, alasan di baliknya tidak selalu sesederhana itu, lho.",
+    "Coba bayangkan skenario ini malam ini.",
+    "Besok pagi, laporan kantor yang penting harus sudah diserahkan di atas meja bos.",
+    "Namun, alih-alih mulai mengetik, kamu justru asyik menggulir layar media sosial tanpa henti.",
+    "Mengapa otak kita sering kali memilih untuk melakukan hal yang kontraproduktif ini?",
+    "Akar masalahnya bisa jadi terletak pada cara kerja alami otak kita.",
+    "Bagian tertentu di dalam otak lebih menyukai kesenangan instan yang bisa dirasakan hari ini, alih-alih merencanakan hasil kerja jangka panjang.",
+    "Ketika tenggat waktu semakin dekat, panik pun melanda.",
+    "Rasa panik tersebut justru bisa memblokir fokusmu.",
+    "Hasilnya?",
+    "Kamu malah semakin kesulitan untuk sekadar memulai pekerjaan.",
+    "Namun, ada sisi psikologis lain yang sangat jarang disadari banyak orang.",
+    "Menunda-nunda tugas sering kali bukan soal malas, melainkan bentuk pertahanan diri bawah sadar dari rasa cemas yang berlebihan.",
+    "Kamu mungkin takut hasil akhirnya nanti jelek atau dinilai tidak sempurna.",
+    "Tenang saja, ada tiga langkah kecil yang bisa kamu coba untuk mengatasinya.",
+    "Pertama, pecah tugas besar menjadi bagian-bagian yang jauh lebih kecil.",
+    "Kedua, tetapkan waktu kerja hanya selama lima menit saja untuk memulai.",
+    "Ketiga, jauhkan ponsel pintar dari jangkauan tanganmu selama proses itu.",
+    "Intinya, prokrastinasi bisa menjadi pelarian dari rasa cemas, bukan semata karena kamu kurang kerja keras.",
+    "Memulai dari langkah-langkah kecil sering kali bisa membuat beban terasa lebih ringan.",
+    "Tugas apa nih yang sedang kamu tunda sekarang?"
+  ],
+  "visual": [
+    {
+      "label": "TUGAS MEPET",
+      "pose": "pikir",
+      "latar": "sinar",
+      "benda": "tanya",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "KATA ORANG",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "malas",
+        "suka menunda"
+      ]
+    },
+    {
+      "label": "ALASAN RUMIT",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BESOK KUMPUL",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "TAKUT GAGAL",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "LAPORAN KANTOR",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "ASIK MAIN HP",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "gulir layar",
+        "media sosial",
+        "tanpa henti"
+      ]
+    },
+    {
+      "label": "KENAPA KONTRA",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "otak memilih",
+        "hal kontra",
+        "produktif"
+      ]
+    },
+    {
+      "label": "CARA KERJA OTAK",
+      "pose": "diam",
+      "latar": "otak_besar",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "akar masalah",
+        "cara kerja",
+        "alami"
+      ]
+    },
+    {
+      "label": "KESENANGAN INSTAN",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "baterai_habis",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "kesenangan instan",
+        "hari ini",
+        "jangka panjang"
+      ]
+    },
+    {
+      "label": "PANIK MELANDA",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kaget",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "tenggat waktu",
+        "semakin dekat",
+        "panik melanda"
+      ]
+    },
+    {
+      "label": "MEMBLOKIR FOKUS",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "petir",
+      "rasa": "marah",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "rasa panik",
+        "memblokir",
+        "fokusmu"
+      ]
+    },
+    {
+      "label": "Hasilnya?",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Makin Sulit",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sisi Psikologis",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pertahanan Diri",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "hati",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Takut Jelek",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "3 Langkah",
+      "pose": "senang",
+      "latar": "sekolah",
+      "benda": "petir",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Pecah tugas",
+        "Fokus lima menit",
+        "Jauhkan ponsel"
+      ]
+    },
+    {
+      "label": "Pecah Tugas",
+      "pose": "pikir",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "tulis judul",
+        "buat kerangka",
+        "cari referensi",
+        "mulai ngetik"
+      ]
+    },
+    {
+      "label": "5 Menit Saja",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "siap",
+        "fokus",
+        "mulai",
+        "selesai"
+      ]
+    },
+    {
+      "label": "Jauhkan HP",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "matikan notif",
+        "taruh laci",
+        "abaikan",
+        "fokus kerja"
+      ]
+    },
+    {
+      "label": "Bukan Malas",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "tenangkan diri",
+        "pahami cemas",
+        "tarik napas",
+        "maafkan"
+      ]
+    },
+    {
+      "label": "Langkah Kecil",
+      "pose": "diam",
+      "latar": "sekolah",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "pelan pelan",
+        "pasti bisa",
+        "tanpa beban",
+        "terus jalan"
+      ]
+    },
+    {
+      "label": "Tulis di Komen",
+      "pose": "tunjuk",
+      "latar": "sinar",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": [
+        "tugas kuliah",
+        "laporan kantor",
+        "bersih rumah",
+        "lainnya"
+      ]
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Alasan Psikologis di Balik Kebiasaan Menunda Tugas",
+    "deskripsi": "Kebiasaan menunda tugas sering kali bukan sekadar malas, melainkan pelarian dari rasa cemas dan takut gagal. Pelajari tiga langkah kecil untuk mengatasi prokrastinasi agar pekerjaan lebih mudah dimulai.",
+    "hashtag": [
+      "prokrastinasi",
+      "produktivitas",
+      "kesehatanmental"
+    ]
+  },
+  "musik": "serius"
+}
