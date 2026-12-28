@@ -1,0 +1,315 @@
+{
+  "judul": "Kenapa Susah Tidur Padahal Badan Capek Banget?",
+  "kalimat": [
+    "Pernah nggak, badan udah capek tapi mata tetap melek?",
+    "Padahal seharian kerjaan numpuk dan fisik butuh istirahat.",
+    "Sensasi itu bisa jadi rasanya sangat jengkel pas mau tidur di malam hari.",
+    "Contohnya kayak Anggik, si rambut keriting berjaket toska.",
+    "Tadi dia habis lari pagi dan lembur seharian penuh di kantor.",
+    "Pas rebahan di kasur, dia malah sibuk mikirin deadline pekerjaan besok.",
+    "Atau asyik scroll HP sampai jam dua pagi.",
+    "Kenapa hal tersebut bisa kejadian?",
+    "Jawabannya karena kelelahan fisik biasanya berbeda sama kelelahan mental.",
+    "Badan emang pegal, tapi otak kita sering kali masih siaga penuh.",
+    "Apalagi kalau hormon stres kita sedang tinggi banget.",
+    "Cahaya biru dari layar HP juga bisa bikin otak bingung.",
+    "Otak mengira hari masih siang dan waktunya beraktivitas.",
+    "Tapi ada sisi lain yang perlu kamu tahu.",
+    "Tidur malam yang kurang sering bikin imun tubuh gampang drop.",
+    "Besoknya, mood kamu bisa jadi berantakan seharian penuh.",
+    "Tenang, ada tiga langkah kecil buat mengatasinya.",
+    "Pertama, matikan HP satu jam sebelum tidur.",
+    "Kedua, matikan lampu kamar atau pakai lampu tidur redup.",
+    "Ketiga, tarik napas dalam-dalam buat nenangin pikiran.",
+    "Intinya, biar gampang tidur, otak juga harus diajak istirahat.",
+    "Jangan cuma badan aja yang disuruh rebahan di kasur.",
+    "Coba tulis di komentar, kebiasaan apa yang sering bikin kamu susah tidur?",
+    "Jangan lupa ikuti akun ini buat tips santai lainnya, ya!"
+  ],
+  "visual": [
+    {
+      "label": "Mata Tetap Melek",
+      "pose": "bingung",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kerjaan Numpuk",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sangat Jengkel",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "marah",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Si Rambut Keriting",
+      "pose": "senang",
+      "latar": "halaman",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Lembur Seharian",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "jam",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Scroll HP",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Scroll HP",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Penyebab Lelah",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Fisik vs Mental",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Siaga",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "baterai_isi",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Hormon Stres",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "petir",
+      "rasa": "marah",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Cahaya Biru",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Siang",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "matahari",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sisi Lain",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Imun Drop",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "baterai_habis",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Mood Berantakan",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "petir",
+      "rasa": "marah",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tiga Langkah",
+      "pose": "tunjuk",
+      "latar": "taman",
+      "benda": "tanya",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Matikan HP",
+        "Lampu redup",
+        "Tarik napas"
+      ]
+    },
+    {
+      "label": "Matikan HP",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Satu jam sebelum tidur"
+      ]
+    },
+    {
+      "label": "Matikan Lampu",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Mati lampu",
+        "Lampu redup",
+        "Suasana tenang"
+      ]
+    },
+    {
+      "label": "Tarik Napas",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Tarik napas",
+        "Tenangkan pikiran",
+        "Rileks"
+      ]
+    },
+    {
+      "label": "Istirahatkan Otak",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Rebahan",
+        "Otak istirahat",
+        "Tidur nyenyak"
+      ]
+    },
+    {
+      "label": "Jangan Cuma Badan",
+      "pose": "bingung",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Fisik rebahan",
+        "Pikiran aktif",
+        "Susah tidur"
+      ]
+    },
+    {
+      "label": "Tulis Komentar",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Kebiasaan buruk",
+        "Susah tidur",
+        "Yuk cerita"
+      ]
+    },
+    {
+      "label": "Ikuti Akun",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Tips santai",
+        "Follow akun",
+        "Info sehat"
+      ]
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Badan Capek tapi Susah Tidur? Ini Alasannya",
+    "deskripsi": "Kelelahan fisik dan mental sering membuat kita susah tidur meski badan sudah lelah. Simak tiga langkah mudah untuk menenangkan pikiran sebelum tidur.",
+    "hashtag": [
+      "tipsistirahat",
+      "susahtidur",
+      "kesehatanmental"
+    ]
+  },
+  "musik": "tenang"
+}
