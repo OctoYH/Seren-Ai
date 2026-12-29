@@ -14,7 +14,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install pillow matplotlib edge-tts
+          pip install pillow matplotlib edge-tts faster-whisper
       - run: python render.py
         env:
           FILE_NASKAH: ${{ inputs.file }}
