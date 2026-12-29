@@ -1,0 +1,253 @@
+{
+  "judul": "Kenapa Belajar Malam Hari Sering Sia-Sia?",
+  "kalimat": [
+    "Pernahkah kamu merasa sudah begadang semalaman untuk belajar, tetapi saat ujian tiba, lembar jawaban terasa kosong semua?",
+    "Pengalaman kurang menyenangkan tersebut juga sering dialami oleh Anggik.",
+    "Biasanya, ia mulai membuka buku pelajarannya yang tebal tepat pukul sebelas malam.",
+    "Sambil menahan rasa mengantuk dan menguap, ia membaca kalimat yang sama berulang kali sampai lima kali.",
+    "Namun, apa yang terjadi pada keesokan paginya?",
+    "Semua hafalan yang susah payah dipelajari semalam sering kali buyar begitu saja tanpa sisa.",
+    "Kenapa peristiwa semacam itu bisa terjadi?",
+    "Perlu dipahami bahwa otak manusia memiliki batas kapasitas kerja harian.",
+    "Kalau otak dipaksa terus bekerja secara maksimal saat kondisi tubuh sudah sangat lelah, informasi baru sering kali gagal masuk dan disimpan ke dalam memori jangka panjang.",
+    "Hasil akhirnya, materi yang dipelajari cuma numpang lewat di kepala.",
+    "Meski demikian, bukan berarti kebiasaan belajar pada malam hari itu selalu salah, lho.",
+    "Sebagian orang justru bisa berkonsentrasi lebih baik karena suasana malam hari jauh lebih tenang.",
+    "Kuncinya sebenarnya terletak pada kondisi tubuhmu sendiri.",
+    "Kalau mata sudah terasa berat dan lengket, lebih baik segera tidur cepat.",
+    "Supaya waktu belajarmu tidak berakhir sia-sia, coba terapkan tiga langkah praktis berikut ini.",
+    "Pertama, batasi durasi belajar secara wajar maksimal satu jam saja dalam satu sesi.",
+    "Kedua, matikan ponsel di dekatmu agar tidak gampang terdistraksi oleh berbagai notifikasi.",
+    "Ketiga, buatlah rangkuman singkat menggunakan gaya bahasamu sendiri agar lebih mudah dipahami.",
+    "Otak yang mendapatkan waktu istirahat cukup sering kali jauh lebih mudah menyerap ilmu baru.",
+    "Jadi, apakah kamu memilih tidur nyenyak sekarang atau lanjut begadang tapi hasilnya nihil?",
+    "Tulis pendapatmu di kolom komentar ya!"
+  ],
+  "visual": [
+    {
+      "label": "Ujian Kosong",
+      "pose": "pikir",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jam 11 Malam",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Baca Ulang",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Lupa Semua",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "petir",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Capek",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Batas Otak",
+      "pose": "diam",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ujian Kosong",
+      "pose": "pikir",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jam 11 Malam",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Baca Ulang",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Lupa Semua",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "petir",
+      "rasa": "marah",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Capek",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Batas Otak",
+      "pose": "tunjuk",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ujian Kosong",
+      "pose": "pikir",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jam 11 Malam",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Baca Ulang",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Lupa Semua",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "petir",
+      "rasa": "marah",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Capek",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Batas Otak",
+      "pose": "diam",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ujian Kosong",
+      "pose": "pikir",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jam 11 Malam",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Baca Ulang",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Kenapa Belajar Semalaman Malah Bikin Otak Kosong?",
+    "deskripsi": "Begadang semalaman untuk belajar sering kali membuat materi ujian buyar karena otak kelelahan. Simak tips belajar efektif agar waktu istirahat tetap tercukupi.",
+    "hashtag": [
+      "tipsbelajar",
+      "belajarefektif",
+      "manajemenwaktu",
+      "produktivitas"
+    ]
+  },
+  "musik": "tenang"
+}
