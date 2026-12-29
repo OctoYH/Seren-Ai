@@ -1,0 +1,243 @@
+{
+  "judul": "Kenapa Baca Buku Banyak Tapi Cepat Lupa?",
+  "kalimat": [
+    "Pernah nggak, kamu sudah baca buku tebal, tapi isinya langsung menguap begitu saja?",
+    "Padahal, kamu bacanya serius banget sampai malam dan berharap besoknya bisa ingat semua.",
+    "Tapi pas mau cerita ke teman, kepala malah kosong melompong.",
+    "Rasanya sebal banget, ya?",
+    "Ternyata, otak kita sering kali bukan lemari arsip otomatis yang bisa menyimpan semua bacaan secara instan.",
+    "Membaca pasif biasanya cuma bikin informasi mampir sebentar di ingatan jangka pendek.",
+    "Contohnya seperti saat kamu membaca buku \"Atomic Habits\" karya James Clear.",
+    "Kamu paham teorinya saat itu juga, tapi begitu bukunya ditutup, isinya bisa jadi hilang begitu saja tanpa bekas.",
+    "Padahal kuncinya bukan di jumlah halaman, tapi di cara kita mencerna setiap kalimat.",
+    "Coba pakai tiga langkah gampang ini biar pemahamanmu nempel terus.",
+    "Pertama, berhenti tiap selesai satu bab.",
+    "Kedua, coba tulis ulang inti bacaan pakai bahasamu sendiri di buku catatan.",
+    "Ketiga, ceritain isinya ke orang lain dengan bahasa santai.",
+    "Dengan cara itu, otak kamu dipaksa bekerja aktif, bukan cuma numpang lewat saat membaca.",
+    "Jadi, mending baca sedikit tapi paham, daripada ngebut tapi kepala tetap kosong.",
+    "Riset dari Universitas Purdue juga menunjukkan bahwa teknik mengingat kembali jauh lebih efektif daripada sekadar membaca ulang teks berkali-kali.",
+    "Gimana, buku apa yang mau kamu coba terapkan teknik ini nanti malam?",
+    "Apakah buku favoritmu di meja belajar itu?",
+    "Tulis di kolom komentar, ya!"
+  ],
+  "visual": [
+    {
+      "label": "BACA = LUPA?",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "KOSONG!",
+      "pose": "bingung",
+      "latar": "sekolah",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "MAMPIR DOANG",
+      "pose": "tunjuk",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "ATOMIC HABITS",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "TIPS PRAKTIS",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "3 LANGKAH",
+      "pose": "tunjuk",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Berhenti",
+        "Tulis",
+        "Cerita"
+      ]
+    },
+    {
+      "label": "Atomic Habits",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Isi Hilang",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Cara Mencerna",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Langkah Gampang",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Berhenti",
+        "Tulis",
+        "Cerita"
+      ]
+    },
+    {
+      "label": "Satu Bab",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tulis Ulang",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Cerita Santai",
+      "pose": "tunjuk",
+      "latar": "taman",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Kerja Aktif",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Paham Sedikit",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Riset Purdue",
+      "pose": "tunjuk",
+      "latar": "sekolah",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pilih Buku",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Buku Favorit",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tulis Komentar",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Tips Mudah Agar Bacaan Buku Tidak Cepat Lupa",
+    "deskripsi": "Pelajari tiga langkah sederhana agar isi buku yang kamu baca bisa menempel terus di ingatan. Mulai terapkan teknik ini agar waktu membaca jadi lebih bermanfaat dan tidak mudah menguap.",
+    "hashtag": [
+      "tipsmembaca",
+      "belajarefektif",
+      "produktivitas",
+      "minatbaca"
+    ]
+  },
+  "musik": "semangat"
+}
