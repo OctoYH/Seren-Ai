@@ -43,7 +43,7 @@ def lama(file):
 SUARA_GEMINI = "Puck"
 MODEL_TTS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
 GAYA_SUARA = ("Bacakan teks berikut dalam bahasa Indonesia dengan gaya ceria, santai, dan alami, "
-              "seperti bercerita ke teman. Beri jeda jelas di setiap akhir kalimat.")
+              "seperti bercerita ke teman. Jeda antar kalimat singkat. Baca persis sesuai teks.")
 
 def minta_suara(teks):
     import urllib.request, urllib.error, base64, time, wave
@@ -82,32 +82,71 @@ def minta_suara(teks):
             time.sleep(25)
     return False
 
+WAKTU_KATA = {}   # nomor kalimat -> detik mulai tiap kata
+
+def dengar_kata(file):
+    from faster_whisper import WhisperModel
+    model = WhisperModel("small", device="cpu", compute_type="int8")
+    segmen, _ = model.transcribe(file, language="id", word_timestamps=True,
+                                 condition_on_previous_text=False)
+    return [(w.word, w.start, w.end) for s_ in segmen for w in s_.words]
+
+def cocokkan(daftar_teks, dengar):
+    """Cocokkan kata naskah dengan kata yang terdengar -> (mulai, selesai) tiap kata naskah."""
+    from difflib import SequenceMatcher
+    bersih = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
+    kata = [(i, bersih(k)) for i, t_ in enumerate(daftar_teks) for k in t_.split()]
+    huruf_n = "".join(k for _, k in kata)
+    huruf_d, waktu_d = "", []
+    for w, m, a_ in dengar:
+        w = bersih(w)
+        for j in range(len(w)):
+            huruf_d += w[j]
+            waktu_d.append((m+(a_-m)*j/len(w), m+(a_-m)*(j+1)/len(w)))
+    peta = [None]*len(huruf_n)
+    for blok in SequenceMatcher(None, huruf_n, huruf_d, autojunk=False).get_matching_blocks():
+        for j in range(blok.size):
+            if blok.size >= 3:
+                peta[blok.a+j] = waktu_d[blok.b+j]
+    cocok = sum(x is not None for x in peta)/max(1, len(peta))
+    hasil, pos = [], 0
+    for i, k in kata:
+        ada = [x for x in peta[pos:pos+len(k)] if x]
+        hasil.append([i, ada[0][0] if ada else None, ada[-1][1] if ada else None])
+        pos += len(k)
+    for n_, h in enumerate(hasil):      # isi kata yang tidak dikenali dari tetangganya
+        if h[1] is None:
+            kiri = hasil[n_-1][2] if n_ else 0.0
+            kanan = next((x[1] for x in hasil[n_+1:] if x[1] is not None), kiri+0.3)
+            sisa = next((j for j, x in enumerate(hasil[n_:]) if x[1] is not None), len(hasil)-n_)
+            h[1], h[2] = kiri, kiri+max(0.0, kanan-kiri)/max(1, sisa)
+    return hasil, cocok
+
 def potong_narasi(daftar_teks):
     if not minta_suara("\n\n".join(daftar_teks)):
         return False
-    total = lama("narasi.wav")
-    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", "narasi.wav", "-af",
-        "silencedetect=n=-38dB:d=0.18", "-f", "null", "-"], capture_output=True, text=True).stderr
-    awal = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
-    akhir = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
-    jeda = [((a+b)/2, b-a) for a, b in zip(awal, akhir) if a > 0.3 and b < total-0.3]
-    n = len(daftar_teks)
-    if len(jeda) < n-1:
-        print("Jeda antar kalimat kurang, tidak bisa dipotong rapi", flush=True)
+    try:
+        hasil, cocok = cocokkan(daftar_teks, dengar_kata("narasi.wav"))
+    except Exception as e:
+        print("Penyelarasan gagal:", type(e).__name__, str(e)[:200], flush=True)
         return False
-    huruf = [len(x) for x in daftar_teks]
-    batas, sebelum = [0.0], -1
-    for i in range(n-1):     # pilih jeda panjang yang dekat dengan perkiraan posisi
-        kira = batas[-1] + (total-batas[-1])*huruf[i]/sum(huruf[i:])
-        calon = range(sebelum+1, len(jeda)-(n-2-i))
-        sebelum = min(calon, key=lambda j: abs(jeda[j][0]-kira) - 2.0*min(jeda[j][1], 0.8))
-        batas.append(jeda[sebelum][0])
-    batas.append(total)
-    potong = "silenceremove=start_periods=1:start_threshold=-40dB"
-    for i in range(n):
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(batas[i]), "-t", str(batas[i+1]-batas[i]),
-            "-i", "narasi.wav", "-af", f"{potong},areverse,{potong},areverse,apad=pad_dur=0.15",
-            "-ar", "44100", f"suara{i}.mp3"], check=True)
+    print(f"Kecocokan suara dengan naskah: {cocok:.0%}", flush=True)
+    if cocok < 0.7:
+        return False
+    total = lama("narasi.wav")
+    per = [[h for h in hasil if h[0] == i] for i in range(len(daftar_teks))]
+    for i, ks in enumerate(per):
+        awal_, akhir_ = ks[0][1], ks[-1][2]
+        kiri = (per[i-1][-1][2]+awal_)/2 if i else 0.0
+        kanan = (akhir_+per[i+1][0][1])/2 if i+1 < len(per) else total
+        a_ = max(kiri, awal_-0.12)
+        b_ = min(kanan, akhir_+0.28)
+        if b_-a_ < 0.3:
+            print("Potongan kalimat", i+1, "terlalu pendek", flush=True)
+            return False
+        WAKTU_KATA[i] = [max(0.0, k[1]-a_) for k in ks]
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a_:.3f}", "-t", f"{b_-a_:.3f}",
+            "-i", "narasi.wav", "-ar", "44100", f"suara{i}.mp3"], check=True)
     return True
 
 def font(n):
@@ -719,6 +758,8 @@ def gambar(t, durasi, teks, v, warna):
         if posisi < jumlah:
             aktif = i
             break
+    if v.get("waktu") and len(v["waktu"]) == len(kata):     # sorot kata tepat saat diucapkan
+        aktif = max([j for j, w_ in enumerate(v["waktu"]) if w_ <= t+0.05] or [0])
     mulai_kata = aktif//3*3
     potong = kata[mulai_kata:mulai_kata+3]
     f = font(52)
@@ -936,6 +977,7 @@ for n, teks in enumerate(kalimat):
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "44100", "-shortest", mp4],
         stdin=subprocess.PIPE)
     v["_n"], v["_jml"] = n, len(kalimat)
+    v["waktu"] = WAKTU_KATA.get(n) if pakai_puck else None
     for i in range(math.ceil(durasi*FPS)):
         p.stdin.write(gambar(i/FPS, durasi, teks, v, WARNA[n % len(WARNA)]).tobytes())
     p.stdin.close()
