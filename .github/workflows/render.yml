@@ -18,6 +18,7 @@ jobs:
       - run: python render.py
         env:
           FILE_NASKAH: ${{ inputs.file }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - uses: actions/upload-artifact@v4
         with:
           name: video
