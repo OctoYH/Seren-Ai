@@ -374,7 +374,7 @@ def gambar(t, durasi, teks, v, warna):
     lawan = {"teman": ("#3D7BE0", G, False), "orangtua": ("#8E5BB5", "#B9B9C6", True)}.get(v.get("teman"))
     n = v.get("_n", 0)
     masuk = 1-mulus(t/0.4)
-    geser = masuk*(-420 if n % 2 else 420) if n % 3 != 2 else 0
+    geser = masuk*(-200 if n % 2 else 200) if n % 3 != 2 else 0
     pipih = math.sin(min(1, max(0, t-0.3)/0.35)*math.pi)*0.05
     rebah = bool(v.get("rebah"))
     if rebah:
@@ -388,8 +388,10 @@ def gambar(t, durasi, teks, v, warna):
         lw, lh = int(W*skala*(1+pipih)), int(H*skala*(1-pipih))
         kecil = lapis.resize((lw, lh), Image.BILINEAR)
         if rebah:
-            kecil = kecil.rotate(90, resample=Image.BICUBIC, expand=True)
-            im.paste(kecil, (int(360-kecil.width/2)+60, int(820-kecil.height/2)), kecil)
+            badan = lapis.crop(lapis.getbbox()).rotate(90, resample=Image.BICUBIC, expand=True)
+            s = min(1.0, 600/badan.width)
+            badan = badan.resize((int(badan.width*s), int(badan.height*s)), Image.BILINEAR)
+            im.paste(badan, ((W-badan.width)//2, 920-badan.height), badan)
         else:
             im.paste(kecil, (int(cx-lw/2), int(1000-1000*lh/H)), kecil)
     if lawan:
@@ -405,6 +407,8 @@ def gambar(t, durasi, teks, v, warna):
     p = mulus(t/durasi)
     mode = v.get("_n", 0) % 4
     z, fx, fy = 1+0.09*p, 0.5, 0.45
+    if rebah:
+        mode = 0
     if mode == 1 and not v.get("daftar"):    # close-up
         z, fy = 1.22+0.05*p, 0.5
     elif mode == 2:
@@ -530,7 +534,7 @@ for teks, v in zip(kalimat, visual):
     v["rebah"] = any(k in kecil for k in ("rebahan", "berbaring", "tiduran"))
     if v["rebah"]:
         v.update(latar="kamar", pose="diam", benda="kosong", daftar=[])
-    elif any(k in kecil for k in ("jalan", "taman", "luar rumah", "udara segar")):
+    elif re.search(r"\b(jalan kaki|jalan-jalan|jalan santai|jalan sore|jalan pagi|taman|luar rumah|udara segar)\b", kecil):
         v.update(latar="taman", pose="senang", benda="kosong")
     elif v.get("latar") == "halaman" and not any(k in kecil for k in ("baca", "buku", "halaman", "paragraf")):
         v["latar"] = "sinar"
@@ -553,6 +557,31 @@ for n, v in enumerate(visual):
         v["latar"] = next(x for x in ("sinar", "kantor", "sekolah") if x != v.get("latar"))
     if v.get("rasa") == "ngantuk" and not any(k in kalimat[n].lower() for k in ("ngantuk", "lelah", "capek", "tidur")):
         v["rasa"] = ""
+
+# pemeriksaan akhir: pose, latar, benda, label, dan daftar harus cocok dengan kalimat
+label_lama = set()
+for teks, v in zip(kalimat, visual):
+    kecil = teks.lower()
+    malam = re.search(r"\b(malam|tidur|begadang|rebahan)", kecil)
+    luar = re.search(r"\b(jalan kaki|jalan-jalan|jalan santai|jalan sore|jalan pagi|taman|luar rumah|udara segar)\b", kecil)
+    if v.get("latar") == "taman" and not luar:
+        v["latar"] = "kamar" if malam else "sinar"
+    if malam and v.get("benda") == "matahari":
+        v["benda"] = "kosong"
+    if not olahraga and v.get("benda") == "barbel":
+        v["benda"] = "kosong"
+    masalah = re.search(r"berantakan|stres|lelah|capek|susah|jengkel|buruk|drop|cemas|pusing", kecil)
+    solusi = re.search(r"\b(biar|supaya|agar|nggak|tidak)\b", kecil)
+    if masalah and not solusi and v.get("pose") in ("senang", "angkat"):
+        v["pose"] = "lemas"
+    if re.search(r"\b(komentar|follow|ikuti|subscribe)\b", kecil):
+        v["daftar"] = []
+    label = str(v.get("label", "")).strip().lower()
+    if label in label_lama or "keriting" in label or "rambut" in label:
+        # pengganti: dua kata penting dari kalimatnya sendiri
+        abai = set("yang dengan untuk kamu sudah tetapi saat juga sering kali bisa jadi itu ini akan pada dari karena kalau maka namun apa apakah kenapa semacam tersebut pernahkah merasa biasanya sambil supaya agar lebih sangat saja harus perlu dalam secara berikut jangan tidak nggak adalah bahwa meski demikian bukan berarti coba mulai pertama kedua ketiga semua pernah rambut keriting".split())
+        v["label"] = " ".join([w for w in re.findall(r"[a-z]+", kecil) if len(w) > 3 and w not in abai][:2])
+    label_lama.add(label)
 
 daftar = []
 for n, teks in enumerate(kalimat):
@@ -633,3 +662,9 @@ subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", "tanpa_musik.mp4", "-i", "m
     "-filter_complex", "[0:a][1:a]amix=inputs=2:duration=first:normalize=0[a]",
     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "video_v2.mp4"], check=True)
 print("Selesai: video_v2.mp4")
+
+# judul, deskripsi, dan hashtag tampil di halaman run GitHub
+yt = data.get("youtube") or {}
+if yt and os.environ.get("GITHUB_STEP_SUMMARY"):
+    with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+        f.write(f"## {yt.get('judul', '')}\n\n{yt.get('deskripsi', '')}\n\n{' '.join(yt.get('hashtag', []))}\n")

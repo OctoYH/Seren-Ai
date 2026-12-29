@@ -11,7 +11,7 @@ client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
 GAYA = open("SKILL.md", encoding="utf-8").read() if os.path.exists("SKILL.md") else ""
 
 def agent(peran, tugas, sebagai_json=False):
-    if any(k in peran for k in ("penulis", "sutradara", "animator")):
+    if any(k in peran for k in ("penulis", "editor", "sutradara", "animator")):
         peran += "\n\nIkuti panduan gaya ini:\n" + GAYA
     cfg = types.GenerateContentConfig(system_instruction=peran,
         response_mime_type="application/json" if sebagai_json else None)
@@ -43,6 +43,21 @@ for percobaan in range(2):   # pastikan durasinya minimal sekitar 1 menit
         break
     naskah = agent("Kamu penulis. Panjangkan naskah menjadi 230 sampai 260 kata dengan contoh nyata, "
         "tanpa mengarang fakta. Balas narasi saja.", naskah)
+
+def periksa_naskah(teks):
+    return agent("Kamu pemeriksa fakta. Cek HANYA narasi: klaim meragukan atau terlalu mutlak, angka tanpa dasar, saran berisiko. "
+        'Balas JSON {"layak": true/false, "catatan": ["..."]}', teks, True)
+
+cek_naskah = periksa_naskah(naskah)
+for putaran in range(2):   # naskah direvisi sesuai catatan, lalu diperiksa lagi
+    if cek_naskah.get("layak", True):
+        break
+    naskah = agent("Kamu editor. Perbaiki HANYA bagian yang disebut di catatan (lunakkan atau hapus klaimnya). "
+        "Panjang tetap 230 sampai 260 kata. Balas narasi final saja, tanpa markdown.",
+        json.dumps({"naskah": naskah, "catatan": cek_naskah.get("catatan")}, ensure_ascii=False))
+    cek_naskah = periksa_naskah(naskah)
+if not cek_naskah.get("layak", True):
+    print("PERINGATAN: naskah masih perlu dicek manual:", cek_naskah.get("catatan"), flush=True)
 print("Jumlah kata:", len(naskah.split()), flush=True)
 arahan = agent("Kamu sutradara animasi 9:16. Beri arahan singkat emosi dan visual per kalimat.", naskah)
 
@@ -56,8 +71,11 @@ for awal in range(0, len(kalimat), 6):     # per 6 kalimat supaya tidak ada yang
         '"benda": "kosong|baterai_habis|baterai_isi|powerbank|barbel|botol|tanya|hati|hp|buku|jam|air|otak|petir|matahari", "rasa": "kosong|kaget|marah|bingung|ngantuk", "kamera": "masuk|keluar|diam", "teman": "kosong|teman|orangtua", "daftar": [maks 4 frasa pendek, kosongkan jika tidak perlu]}. '
         "Jangan ulang pose atau latar lebih dari 2 kalimat berturut-turut. "
         "Pilih latar dan benda yang benar-benar sesuai isi kalimat; sesekali pakai teman untuk adegan dialog. "
-        "Pose angkat serta latar gym/otot hanya untuk topik olahraga.",
-        f"Kalimat: {json.dumps(potong, ensure_ascii=False)}\nArahan sutradara:\n{arahan}", True)
+        "Pose angkat, benda barbel, serta latar gym/otot hanya untuk topik olahraga. "
+        "Pose harus sesuai emosi: kalimat berisi masalah jangan pakai senang. Adegan malam atau tidur jangan pakai matahari atau taman. "
+        "Label merangkum isi kalimat, bukan ciri fisik tokoh, dan tidak mengulang label sebelumnya. "
+        "Daftar hanya untuk kalimat yang menyebut beberapa hal, bukan untuk ajakan komentar atau follow.",
+        f"Kalimat: {json.dumps(potong, ensure_ascii=False)}\nArahan sutradara:\n{arahan}\nLabel sudah dipakai: {[v.get('label') for v in visual if isinstance(v, dict)]}", True)
         if len(hasil) == len(potong):
             break
         print("Animator kurang lengkap, ulang...", flush=True)
@@ -68,8 +86,10 @@ cek = agent("Kamu pemeriksa. Cek klaim meragukan, hal berisiko, dan visual yang 
     json.dumps({"kalimat": kalimat, "visual": visual}, ensure_ascii=False), True)
 
 if not cek.get("layak", True):   # satu kali revisi visual
-    visual = agent("Perbaiki visual sesuai catatan. Balas array JSON saja, format dan jumlah item sama.",
+    perbaikan = agent("Perbaiki visual sesuai catatan. Balas array JSON saja, format dan jumlah item sama.",
         json.dumps({"kalimat": kalimat, "visual": visual, "catatan": cek.get("catatan")}, ensure_ascii=False), True)
+    if isinstance(perbaikan, list) and len(perbaikan) == len(kalimat):
+        visual = perbaikan
 
 try:
     youtube = agent("Buat metadata unggahan yang jujur, tanpa clickbait berlebihan. "
@@ -82,6 +102,6 @@ musik = agent("Pilih suasana musik latar yang cocok. Balas satu kata saja: ceria
 
 os.makedirs("antrian", exist_ok=True)
 nama = datetime.datetime.now(datetime.timezone.utc).strftime("antrian/%Y%m%d-%H%M")
-data = {"judul": ide["judul"], "kalimat": kalimat, "visual": visual, "pemeriksa": cek, "youtube": youtube, "musik": musik}
+data = {"judul": ide["judul"], "kalimat": kalimat, "visual": visual, "pemeriksa": cek, "pemeriksa_naskah": cek_naskah, "youtube": youtube, "musik": musik}
 json.dump(data, open(nama + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(json.dumps(data, ensure_ascii=False, indent=2))
