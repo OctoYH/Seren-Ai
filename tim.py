@@ -30,6 +30,14 @@ def agent(peran, tugas, sebagai_json=False):
         time.sleep(60)
     raise SystemExit("Semua model gagal. Coba lagi nanti.")
 
+def rata(daftar_visual):   # model kadang membungkus: {"kalimat": ..., "visual": {...}}
+    hasil = []
+    for x in daftar_visual:
+        if isinstance(x, dict) and isinstance(x.get("visual"), dict):
+            x = x["visual"]
+        hasil.append(x if isinstance(x, dict) else {})
+    return hasil
+
 lama = [json.load(open(f, encoding="utf-8"))["judul"] for f in glob.glob("antrian/*.json")]
 ide = agent("Kamu perencana YouTube Shorts. Pilih SATU ide baru yang aman dan bukan berita/politik. "
     'Hook maksimal 8 kata berupa situasi sehari-hari yang bikin penasaran. '
@@ -58,6 +66,10 @@ for putaran in range(2):   # naskah direvisi sesuai catatan, lalu diperiksa lagi
     cek_naskah = periksa_naskah(naskah)
 if not cek_naskah.get("layak", True):
     print("PERINGATAN: naskah masih perlu dicek manual:", cek_naskah.get("catatan"), flush=True)
+if len(naskah.split()) < 200:   # revisi bisa memendekkan naskah
+    naskah = agent("Kamu penulis. Panjangkan naskah menjadi 230 sampai 260 kata dengan contoh nyata, "
+        "tanpa mengarang fakta atau klaim baru. Balas narasi saja.", naskah)
+    cek_naskah = periksa_naskah(naskah)
 print("Jumlah kata:", len(naskah.split()), flush=True)
 arahan = agent("Kamu sutradara animasi 9:16. Beri arahan singkat emosi dan visual per kalimat.", naskah)
 
@@ -79,7 +91,7 @@ for awal in range(0, len(kalimat), 6):     # per 6 kalimat supaya tidak ada yang
         if len(hasil) == len(potong):
             break
         print("Animator kurang lengkap, ulang...", flush=True)
-    visual += (list(hasil) + [{}]*len(potong))[:len(potong)]
+    visual += rata((list(hasil) + [{}]*len(potong))[:len(potong)])
 
 cek = agent("Kamu pemeriksa. Cek klaim meragukan, hal berisiko, dan visual yang tidak cocok. "
     'Balas JSON {"layak": true/false, "catatan": ["..."]}',
@@ -89,7 +101,7 @@ if not cek.get("layak", True):   # satu kali revisi visual
     perbaikan = agent("Perbaiki visual sesuai catatan. Balas array JSON saja, format dan jumlah item sama.",
         json.dumps({"kalimat": kalimat, "visual": visual, "catatan": cek.get("catatan")}, ensure_ascii=False), True)
     if isinstance(perbaikan, list) and len(perbaikan) == len(kalimat):
-        visual = perbaikan
+        visual = rata(perbaikan)
 
 try:
     youtube = agent("Buat metadata unggahan yang jujur, tanpa clickbait berlebihan. "

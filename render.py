@@ -13,6 +13,10 @@ import glob
 pilih = os.environ.get("FILE_NASKAH") or sorted(glob.glob("antrian/*.json"))[-1]
 data = json.load(open(pilih, encoding="utf-8"))
 kalimat, visual = data["kalimat"], data["visual"]
+visual = [x["visual"] if isinstance(x, dict) and isinstance(x.get("visual"), dict) else x for x in visual]
+for x in visual:
+    if isinstance(x, dict) and x.get("latar") == "otak":
+        x["latar"] = "otak_besar"
 print("Render:", pilih, data["judul"])
 
 def buat_suara(teks, file):
@@ -104,6 +108,64 @@ def latar(d, nama, t, warna):
         for i in range(60):
             x, y = (i*131) % W, 945+(i*53) % 320
             d.line([(x-8, y-14), (x, y), (x+8, y-14)], fill="#3B7F38", width=4)
+    elif nama == "dapur":
+        d.rectangle([0, 0, W, H], "#F6D7A7")
+        for x in range(30, 660, 220):
+            d.rounded_rectangle([x, 240, x+200, 430], 14, "#C9855A", G, 7)
+            d.ellipse([x+165, 325, x+185, 345], "#FFF1A8", G, 3)
+        d.rectangle([0, 760, W, 920], "#8FB9A8", G, 7)
+        d.rectangle([0, 920, W, H], "#A86F4C")
+    elif nama == "kafe":
+        d.rectangle([0, 0, W, H], "#7B4B3A")
+        for i in range(8):
+            d.pieslice([i*90, 200, i*90+90, 300], 0, 180, "#F25F5C" if i % 2 else "#FFF3E0")
+        d.rounded_rectangle([70, 360, 650, 700], 20, "#BFE3F0", G, 10)
+        d.line([(360, 360), (360, 700)], fill=G, width=8)
+        for x in (150, 570):
+            d.line([(x, 0), (x, 170)], fill=G, width=5)
+            d.pieslice([x-45, 140, x+45, 230], 180, 360, "#FFE14D", G, 5)
+        d.rectangle([0, 920, W, H], "#4E2F27")
+    elif nama == "perpustakaan":
+        d.rectangle([0, 0, W, H], "#5A3A2E")
+        warna_buku = ("#E4572E", "#17BEBB", "#FFC914", "#76B041", "#8E5BB5")
+        for baris in range(4):
+            y = 330+baris*170
+            for i in range(17):
+                t_buku = 100+(i*29+baris*17) % 45
+                d.rectangle([20+i*40, y-t_buku, 52+i*40, y], warna_buku[(i+baris) % 5], G, 4)
+            d.rectangle([0, y, W, y+18], "#C9975F", G, 4)
+        d.rectangle([0, 920, W, H], "#3B2A25")
+    elif nama == "ruang_tamu":
+        d.rectangle([0, 0, W, H], "#8FBCBB")
+        d.rounded_rectangle([90, 300, 300, 500], 10, "#FFF8E7", "#8A5A3B", 14)
+        d.polygon([(110, 480), (180, 370), (240, 440), (265, 400), (285, 480)], "#76B041")
+        d.line([(580, 420), (580, 920)], fill=G, width=12)
+        d.polygon([(520, 430), (550, 320), (610, 320), (640, 430)], "#FFE14D", G)
+        d.rounded_rectangle([40, 700, 680, 930], 50, "#E4785A", G, 9)
+        d.rectangle([0, 920, W, H], "#B98B62")
+    elif nama == "kota":
+        d.rectangle([0, 0, W, H], "#1D2B53")
+        for i, x in enumerate(range(-20, W, 125)):
+            atas = 380+(i*137) % 260
+            d.rectangle([x, atas, x+110, 920], "#38426B" if i % 2 else "#2A3358", G, 5)
+            for wy in range(atas+25, 880, 55):
+                for wx in (x+18, x+66):
+                    nyala = (wx+wy+int(t*1.5)) % 7 > 2
+                    d.rectangle([wx, wy, wx+24, wy+28], "#FFE14D" if nyala else "#121a36")
+        d.rectangle([0, 920, W, H], "#22252F")
+        for x in range(-100, W, 180):
+            x2 = x+(t*90) % 180
+            d.rectangle([x2, 1040, x2+90, 1058], "#FFF8E7")
+    elif nama == "bintang":
+        d.rectangle([0, 0, W, H], "#141B41")
+        for i in range(70):
+            px, py = (i*173) % W, (i*97) % 700
+            rr = 2+(i+int(t*4)) % 4
+            d.ellipse([px-rr, py-rr, px+rr, py+rr], "white")
+        d.ellipse([500, 250, 640, 390], "#FFF1A8")
+        d.ellipse([470, 230, 600, 360], "#141B41")
+        d.ellipse([-250, 850, 620, 1400], "#27385F")
+        d.ellipse([200, 890, 1100, 1450], "#1F2D4D")
     elif nama == "gym":
         d.rectangle([0, 0, W, H], "#34406B")
         for x in (40, 280, 520):
@@ -137,14 +199,22 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
         y -= int(abs(math.sin(t*6))*45)
     if pose == "lemas":
         y += 35
+    if pose == "lompat":
+        y -= int(abs(math.sin(t*5))*85)
+    if pose == "jalan":
+        x += int(math.sin(t*1.8)*55)
+        y -= int(abs(math.sin(t*7))*14)
     u = min(1.0, t/0.45) - 1
     u = 1 + 2.7*u**3 + 1.7*u**2          # gerak luwes dengan sedikit membal
     kx = x + int(math.sin(t*2)*7)        # kepala bergoyang halus
     for k in (-1, 1):                    # kaki dan sepatu
+        langkah = max(0, math.sin(t*7+(k > 0)*math.pi))*34 if pose == "jalan" else 0
+        y -= int(langkah)
         d.line([(x+k*38, y+225), (x+k*48, y+370)], fill=G, width=48)
         d.line([(x+k*38, y+225), (x+k*48, y+370)], fill=celana, width=34)
         d.rounded_rectangle([x+k*48-36+k*10, y+355, x+k*48+36+k*10, y+392], 18, G)
         d.rounded_rectangle([x+k*48-32+k*10, y+378, x+k*48+32+k*10, y+388], 5, "white")
+        y += int(langkah)
     d.rectangle([kx-22, y+30, kx+22, y+65], kulit, G, 6)
     naik = int((math.sin(t*5)+1)*55)
     lengan = []
@@ -156,6 +226,18 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
             tuju = ((x+k*175, y+110-naik//2), (x+k*165, y+40-naik*2))
         elif pose == "senang":
             tuju = ((x+k*165, y+45), (x+k*195, y-50))
+        elif pose == "lambai" and k == 1:
+            tuju = ((x+168, y+70), (x+180+int(math.sin(t*9)*45), y-45))
+        elif pose == "pinggang":
+            tuju = ((x+k*155, y+150), (x+k*82, y+200))
+        elif pose == "bahu":
+            tuju = ((x+k*130, y+175), (x+k*195, y+95+int(math.sin(t*4)*14)))
+        elif pose == "rentang":
+            tuju = ((x+k*165, y+105), (x+k*232, y+80+int(math.sin(t*4+k)*30)))
+        elif pose == "lompat":
+            tuju = ((x+k*165, y+30), (x+k*165, y-75))
+        elif pose == "jalan":
+            tuju = ((x+k*120, y+165), (x+k*135+int(math.sin(t*7)*40), y+220))
         elif pose == "lemas":
             tuju = ((x+k*100, y+190), (x+k*95, y+292))
         elif pose == "baca":
@@ -215,7 +297,7 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
     lirik = int(math.sin(t*1.7)*6)
     for k in (-1, 1):
         ex, ey = kx+k*46, hy+2
-        if pose == "senang":
+        if pose in ("senang", "lompat"):
             d.arc([ex-26, ey-10, ex+26, ey+30], 195, 345, G, 10)
         elif kedip or pose == "lemas":
             d.line([(ex-24, ey+4), (ex+24, ey+4)], fill=G, width=9)
@@ -225,7 +307,7 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
             d.ellipse([ex-7+lirik, ey-9, ex+3+lirik, ey+1], "white")
         miring = {"lemas": -14, "pikir": 10*k, "senang": 0}.get(pose, 0)
         d.line([(ex-26, ey-48+k*miring//2), (ex+26, ey-48-k*miring//2)], fill=rambut, width=10)
-        d.ellipse([ex+k*20-20, ey+38, ex+k*20+20, ey+56], (255, 120, 120, 90))
+        d.ellipse([ex+k*20-20, ey+38, ex+k*20+20, ey+56], (250, 176, 160, 255))
     for k in (-1, 1):
         ex = kx+k*46
         if rasa == "marah":
@@ -267,8 +349,8 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
     if pose == "minum":
         d.rounded_rectangle([x+40, y-25, x+100, y+85], 18, "white", G, 7)
 
-def benda(d, nama, t):
-    x, y = 590, 360 + int(math.sin(t*3)*14)
+def benda(d, nama, t, px=590):
+    x, y = px, 360 + int(math.sin(t*3)*14)
     r = min(1.0, t*4)
     r = r + math.sin(r*math.pi)*0.2   # muncul memantul
     def kotak(a, b, c, e, isi):
@@ -320,6 +402,57 @@ def benda(d, nama, t):
             d.line([(x+68*r*math.cos(a), y+68*r*math.sin(a)), (x+105*r*math.cos(a), y+105*r*math.sin(a))],
                    fill="#FFB800", width=12)
         d.ellipse([x-55*r, y-55*r, x+55*r, y+55*r], "#FFE14D", G, 7)
+    elif nama == "robot":
+        d.line([(x, y-75*r), (x, y-108*r)], fill=G, width=8)
+        d.ellipse([x-12*r, y-124*r, x+12*r, y-100*r], "#FF4F6D", G, 5)
+        kotak(-70, -75, 70, 25, "#B9C6D9")
+        for k in (-1, 1):
+            d.ellipse([x+(k*30-17)*r, y-48*r, x+(k*30+17)*r, y-14*r], "#4FC3F7", G, 5)
+        kotak(-45, 35, 45, 100, "#8A97A8")
+    elif nama == "balon":
+        kotak(-95, -75, 95, 45, "white")
+        d.polygon([(x-50*r, y+40*r), (x-70*r, y+100*r), (x-5*r, y+40*r)], "white", G)
+        for i in (-1, 0, 1):
+            naik = abs(math.sin(t*5+i))*12
+            d.ellipse([x+i*45*r-13, y-28-naik, x+i*45*r+13, y-2-naik], "#6C4AB6")
+    elif nama == "lampu":
+        for i in range(7):
+            a = math.pi+i*math.pi/6
+            d.line([(x+80*r*math.cos(a), y+80*r*math.sin(a)), (x+112*r*math.cos(a), y+112*r*math.sin(a))], fill="#FFE14D", width=10)
+        d.ellipse([x-62*r, y-70*r, x+62*r, y+54*r], "#FFE14D", G, 7)
+        kotak(-28, 45, 28, 95, "#8A97A8")
+    elif nama == "kopi":
+        d.arc([x+30*r, y-30*r, x+100*r, y+40*r], 270, 90, G, 14)
+        kotak(-60, -45, 55, 75, "#FFF8E7")
+        for i in (-28, 12):
+            d.line([(x+i+math.sin(t*4+j+i)*9, y-60-j*22) for j in range(4)], fill="white", width=8, joint="curve")
+    elif nama == "headphone":
+        d.arc([x-80*r, y-85*r, x+80*r, y+75*r], 180, 360, G, 18)
+        kotak(-100, -15, -55, 75, "#F25F5C")
+        kotak(55, -15, 100, 75, "#F25F5C")
+        d.text((x+math.sin(t*3)*20, y-int(t*30) % 50), "\u266a", font=font(60), fill="#FFE14D", stroke_width=4, stroke_fill=G)
+    elif nama == "piala":
+        d.arc([x-95*r, y-70*r, x-25*r, y+10*r], 90, 270, "#FFB800", 14)
+        d.arc([x+25*r, y-70*r, x+95*r, y+10*r], 270, 90, "#FFB800", 14)
+        d.chord([x-62*r, y-135*r, x+62*r, y+40*r], 0, 180, "#FFD21F", G, 7)
+        kotak(-14, 38, 14, 75, "#FFB800")
+        kotak(-50, 72, 50, 102, "#8A5A3B")
+    elif nama == "catatan":
+        kotak(-75, -100, 75, 100, "#FFF8E7")
+        for i in range(3):
+            yy = y+(-55+i*52)*r
+            d.line([(x-5*r, yy), (x+55*r, yy)], fill="#7A7A8C", width=9)
+            if t > 0.4+i*0.45:
+                d.line([(x-55*r, yy), (x-42*r, yy+13), (x-20*r, yy-15)], fill="#2E9E5B", width=11)
+    elif nama == "target":
+        for rr, isi in ((95, "#F25F5C"), (68, "white"), (42, "#F25F5C"), (16, "white")):
+            d.ellipse([x-rr*r, y-rr*r, x+rr*r, y+rr*r], isi, G, 4)
+        maju = max(0, 1-t*1.5)*140
+        d.line([(x+maju, y-maju), (x+85+maju, y-85-maju)], fill=G, width=11)
+    elif nama == "bintang_emas":
+        titik = [(x+(100 if i % 2 == 0 else 45)*r*math.sin(i*math.pi/5+math.sin(t*2)*0.3),
+                  y-(100 if i % 2 == 0 else 45)*r*math.cos(i*math.pi/5+math.sin(t*2)*0.3)) for i in range(10)]
+        d.polygon(titik, "#FFE14D", G)
     elif nama == "hati":
         d.ellipse([x-70*r, y-60*r, x+5*r, y+15*r], "#FF4F6D")
         d.ellipse([x-5*r, y-60*r, x+70*r, y+15*r], "#FF4F6D")
@@ -399,17 +532,20 @@ def gambar(t, durasi, teks, v, warna):
         tempel(190-geser, 0.7, t+1.3, reaksi, False, *lawan)
         tempel(500+geser, 0.8, t, v.get("pose"), int(t*8) % 2, rasa=v.get("rasa", ""))
     else:
-        tempel(360+geser, 1.0, t, v.get("pose"), int(t*8) % 2, rasa=v.get("rasa", ""))
+        posisi_x = (360, 455, 360, 265)[n % 4] if not v.get("daftar") else 360
+        besar = 1.0 if n % 3 != 2 else 0.65+0.35*(mulus(t/0.35)+math.sin(mulus(t/0.35)*math.pi)*0.15)
+        tempel(posisi_x+geser, besar, t, v.get("pose"), int(t*8) % 2, rasa=v.get("rasa", ""))
     d = ImageDraw.Draw(im, "RGBA")
     butir = [str(x) for x in v.get("daftar") or []][:3]
     if not butir:
-        benda(d, v.get("benda"), t)
+        # properti di sisi berlawanan dari karakter
+        benda(d, v.get("benda"), t, 130 if n % 4 == 1 and not v.get("angka") else 590)
     p = mulus(t/durasi)
     mode = v.get("_n", 0) % 4
     z, fx, fy = 1+0.09*p, 0.5, 0.45
     if rebah:
         mode = 0
-    if mode == 1 and not v.get("daftar"):    # close-up
+    if mode == 1 and not v.get("daftar") and v.get("benda") in (None, "kosong"):    # close-up
         z, fy = 1.22+0.05*p, 0.5
     elif mode == 2:
         z, fx = 1.07, 0.35+0.3*p
@@ -582,6 +718,50 @@ for teks, v in zip(kalimat, visual):
         abai = set("yang dengan untuk kamu sudah tetapi saat juga sering kali bisa jadi itu ini akan pada dari karena kalau maka namun apa apakah kenapa semacam tersebut pernahkah merasa biasanya sambil supaya agar lebih sangat saja harus perlu dalam secara berikut jangan tidak nggak adalah bahwa meski demikian bukan berarti coba mulai pertama kedua ketiga semua pernah rambut keriting".split())
         v["label"] = " ".join([w for w in re.findall(r"[a-z]+", kecil) if len(w) > 3 and w not in abai][:2])
     label_lama.add(label)
+
+# variasi: latar, gerak, dan properti tidak diulang berdekatan
+def pilih_baru(calon, riwayat, jarak):
+    for c in calon:
+        if c not in riwayat[-jarak:]:
+            return c
+    return min(calon, key=lambda c: max((i for i, r in enumerate(riwayat) if r == c), default=-1))
+
+def putar(isi, n):
+    k = n % max(1, len(isi))
+    return isi[k:] + isi[:k]
+
+LATAR_UMUM = ["kamar", "ruang_tamu", "kafe", "perpustakaan", "dapur", "sinar", "kota", "bintang", "kantor", "sekolah"]
+LATAR_KATA = ((r"rumah|kamar", ["kamar", "ruang_tamu", "dapur"]), (r"malam|tidur|begadang", ["kamar", "bintang", "kota"]),
+              (r"kerja|kantor|tugas|rencana", ["kantor", "kafe"]), (r"belajar|buku|sekolah|cerdas|pintar", ["perpustakaan", "sekolah"]),
+              (r"makan|minum|masak", ["dapur", "kafe"]), (r"umum|orang lain", ["kafe", "kota"]))
+BENDA_KATA = ((r"ngomong|bicara|suara|cerita|komentar", "balon"), (r"cerdas|pintar|ide|solusi", "lampu"),
+              (r"rencana|langkah|tips|catat", "catatan"), (r"tujuan|fokus|target", "target"), (r"dengar|audio", "headphone"),
+              (r"santai|pagi|kopi", "kopi"), (r"berhasil|hebat|juara", "piala"), (r"robot|mainan", "robot"), (r"otak|pikir", "otak"))
+GERAK = ["tunjuk", "pinggang", "rentang", "diam", "jalan", "pikir", "bahu", "lambai"]
+BENDA_UMUM = ["lampu", "bintang_emas", "kopi", "catatan", "target", "headphone", "balon"]
+r_latar, r_pose, r_benda = [], [], []
+for n, (teks, v) in enumerate(zip(kalimat, visual)):
+    kecil = teks.lower()
+    if not v.get("rebah") and v.get("latar") not in ("halaman", "otak_besar", "taman", "kamar_mandi", "gym", "otot"):
+        cocok = next((c for k, c in LATAR_KATA if re.search(k, kecil)), [])
+        v["latar"] = pilih_baru(putar(cocok, n) + putar(LATAR_UMUM, n), r_latar, 4)
+    r_latar.append(v.get("latar"))
+    if not v.get("rebah") and v.get("pose") not in ("baca", "main_hp", "lemas", "minum", "angkat"):
+        if re.search(r"komentar|follow|ikuti", kecil):
+            v["pose"] = "lambai"
+        elif v.get("pose") == "senang" and "lompat" not in r_pose[-4:]:
+            v["pose"] = "lompat"
+        elif v.get("pose") in r_pose[-3:]:
+            v["pose"] = pilih_baru(putar(GERAK, n), r_pose, 3)
+    r_pose.append(v.get("pose"))
+    v["benda_2"] = ""
+    if v.get("latar") not in ("halaman", "otak_besar") and not v.get("daftar") and not v.get("rebah"):
+        cocok = [b for k, b in BENDA_KATA if re.search(k, kecil)]
+        asal = [v["benda"]] if v.get("benda") not in (None, "", "kosong", "tanya") else []
+        v["benda"] = pilih_baru(cocok + asal + putar(BENDA_UMUM, n), r_benda, 3)
+        r_benda.append(v["benda"])
+    if v.get("angka"):
+        v["daftar"] = []      # angka besar dan daftar tidak saling menimpa
 
 daftar = []
 for n, teks in enumerate(kalimat):
