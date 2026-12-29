@@ -1,0 +1,319 @@
+{
+  "judul": "Kenapa Ngobrol Sendiri Bikin Otak Lebih Pintar?",
+  "kalimat": [
+    "Pernah dibilang aneh pas ngomong sendirian di kamar?",
+    "Padahal ini kebiasaan yang bisa jadi tanda kecerdasan.",
+    "Banyak orang sering anggap itu tanda orang lagi stres berat.",
+    "Padahal suara luar sering membantu otak menyaring informasi jauh lebih cepat.",
+    "Proses ini jauh lebih cepat dibanding cuma dipendam di dalam kepala saja.",
+    "Contohnya, saat Anggik sedang merakit mainan robot, dia sering menyebut langkahnya dengan suara keras.",
+    "Otak manusia sering butuh validasi audio untuk merapikan kekacauan pikiran.",
+    "Supaya kita bisa berpikir lebih jernih dalam menjalani hari.",
+    "Tapi ingat sisi lainnya yang perlu kamu perhatikan juga.",
+    "Terlalu sering ngomong sendiri di tempat umum bisa bikin orang salah paham.",
+    "Makanya, coba tiga langkah praktis ini saat di rumah.",
+    "Pertama, suarakan rencana harian saat lagi sendirian di kamar.",
+    "Kedua, evaluasi masalah rumit dengan bicara pelan pada diri sendiri.",
+    "Ketiga, jaga volume suara agar tetap nyaman didengar orang lain.",
+    "Intinya, bicara pada diri sendiri itu sangat wajar dilakukan.",
+    "Ini sering menjadi cara alami otak melakukan pemulihan secara mandiri.",
+    "Coba praktikkan tips ini hari ini juga dan rasakan bedanya.",
+    "Jangan lupa tetap kendalikan diri saat melakukannya di luar rumah.",
+    "Gimana pengalamanmu selama ini saat ngomong sendirian di kamar?",
+    "Yuk, tulis cerita seru kamu di kolom komentar sekarang juga!"
+  ],
+  "visual": [
+    {
+      "kalimat": "Pernah dibilang aneh pas ngomong sendirian di kamar?",
+      "visual": {
+        "label": "Kebiasaan Aneh",
+        "pose": "pikir",
+        "latar": "kamar",
+        "benda": "tanya",
+        "rasa": "bingung",
+        "kamera": "masuk",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Padahal ini kebiasaan yang bisa jadi tanda kecerdasan.",
+      "visual": {
+        "label": "Tanda Cerdas",
+        "pose": "senang",
+        "latar": "sinar",
+        "benda": "otak",
+        "rasa": "kosong",
+        "kamera": "diam",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Banyak orang sering anggap itu tanda orang lagi stres berat.",
+      "visual": {
+        "label": "Stres Berat",
+        "pose": "lemas",
+        "latar": "kamar",
+        "benda": "kosong",
+        "rasa": "ngantuk",
+        "kamera": "keluar",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Padahal suara luar sering membantu otak menyaring informasi jauh lebih cepat.",
+      "visual": {
+        "label": "Saring Informasi",
+        "pose": "tunjuk",
+        "latar": "otak_besar",
+        "benda": "petir",
+        "rasa": "kosong",
+        "kamera": "diam",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Proses ini jauh lebih cepat dibanding cuma dipendam di dalam kepala saja.",
+      "visual": {
+        "label": "Proses Cepat",
+        "pose": "diam",
+        "latar": "otak_besar",
+        "benda": "matahari",
+        "rasa": "kosong",
+        "kamera": "masuk",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Contohnya, saat Anggik sedang merakit mainan robot, dia sering menyebut langkahnya dengan suara keras.",
+      "visual": {
+        "label": "Merakit Robot",
+        "pose": "senang",
+        "latar": "kamar",
+        "benda": "robot",
+        "rasa": "senang",
+        "kamera": "diam",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Otak manusia sering butuh validasi audio untuk merapikan kekacauan pikiran.",
+      "visual": {
+        "label": "Validasi Audio",
+        "pose": "pikir",
+        "latar": "otak_besar",
+        "benda": "otak",
+        "rasa": "kosong",
+        "kamera": "masuk",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Supaya kita bisa berpikir lebih jernih dalam menjalani hari.",
+      "visual": {
+        "label": "Berpikir Jernih",
+        "pose": "senang",
+        "latar": "taman",
+        "benda": "matahari",
+        "rasa": "kosong",
+        "kamera": "keluar",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Tapi ingat sisi lainnya yang perlu kamu perhatikan juga.",
+      "visual": {
+        "label": "Sisi Lain",
+        "pose": "pikir",
+        "latar": "kamar",
+        "benda": "kosong",
+        "rasa": "bingung",
+        "kamera": "diam",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Terlalu sering ngomong sendiri di tempat umum bisa bikin orang salah paham.",
+      "visual": {
+        "label": "Tempat Umum",
+        "pose": "lemas",
+        "latar": "halaman",
+        "benda": "kosong",
+        "rasa": "marah",
+        "kamera": "masuk",
+        "teman": "teman",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Makanya, coba tiga langkah praktis ini saat di rumah.",
+      "visual": {
+        "label": "Langkah Praktis",
+        "pose": "tunjuk",
+        "latar": "kamar",
+        "benda": "buku",
+        "rasa": "kosong",
+        "kamera": "keluar",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Pertama, suarakan rencana harian saat lagi sendirian di kamar.",
+      "visual": {
+        "label": "Rencana Harian",
+        "pose": "diam",
+        "latar": "kamar",
+        "benda": "hp",
+        "rasa": "kosong",
+        "kamera": "diam",
+        "teman": "kosong",
+        "daftar": [
+          "Suarakan rencana harian",
+          "Fokus pada tujuan",
+          "Kerjakan sendiri"
+        ]
+      }
+    },
+    {
+      "kalimat": "Kedua, evaluasi masalah rumit dengan bicara pelan pada diri sendiri.",
+      "visual": {
+        "label": "Evaluasi Masalah",
+        "pose": "pikir",
+        "latar": "kamar",
+        "benda": "tanya",
+        "rasa": "bingung",
+        "kamera": "masuk",
+        "teman": "kosong",
+        "daftar": [
+          "Suarakan rencana harian",
+          "Evaluasi masalah",
+          "Jaga volume suara"
+        ]
+      }
+    },
+    {
+      "kalimat": "Ketiga, jaga volume suara agar tetap nyaman didengar orang lain.",
+      "visual": {
+        "label": "Volume Suara",
+        "pose": "senang",
+        "latar": "taman",
+        "benda": "kosong",
+        "rasa": "kosong",
+        "kamera": "keluar",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Intinya, bicara pada diri sendiri itu sangat wajar dilakukan.",
+      "visual": {
+        "label": "Wajar Dilakukan",
+        "pose": "diam",
+        "latar": "kamar",
+        "benda": "hati",
+        "rasa": "kosong",
+        "kamera": "diam",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Ini sering menjadi cara alami otak melakukan pemulihan secara mandiri.",
+      "visual": {
+        "label": "Pemulihan Otak",
+        "pose": "pikir",
+        "latar": "otak_besar",
+        "benda": "otak",
+        "rasa": "kosong",
+        "kamera": "masuk",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Coba praktikkan tips ini hari ini juga dan rasakan bedanya.",
+      "visual": {
+        "label": "Praktikkan Tips",
+        "pose": "tunjuk",
+        "latar": "sinar",
+        "benda": "hp",
+        "rasa": "senang",
+        "kamera": "keluar",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Jangan lupa tetap kendalikan diri saat melakukannya di luar rumah.",
+      "visual": {
+        "label": "Kendalikan Diri",
+        "pose": "diam",
+        "latar": "sekolah",
+        "benda": "kosong",
+        "rasa": "ngantuk",
+        "kamera": "diam",
+        "teman": "orangtua",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Gimana pengalamanmu selama ini saat ngomong sendirian di kamar?",
+      "visual": {
+        "label": "Kebiasaan Aneh",
+        "pose": "pikir",
+        "latar": "kamar",
+        "benda": "kosong",
+        "rasa": "bingung",
+        "kamera": "masuk",
+        "teman": "kosong",
+        "daftar": []
+      }
+    },
+    {
+      "kalimat": "Yuk, tulis cerita seru kamu di kolom komentar sekarang juga!",
+      "visual": {
+        "label": "Tanda Cerdas",
+        "pose": "senang",
+        "latar": "otak",
+        "benda": "otak",
+        "rasa": "kosong",
+        "kamera": "diam",
+        "teman": "kosong",
+        "daftar": []
+      }
+    }
+  ],
+  "pemeriksa": {
+    "layak": false,
+    "catatan": [
+      "Terdapat ketidakcocokan visual pada kalimat ke-6 di mana teks menyebutkan 'merakit mainan robot', namun visual menunjukkan pose 'main_hp' dengan benda 'hp'."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Narasi tidak mengandung klaim medis yang berbahaya atau angka tanpa dasar yang fatal.",
+      "Pembahasan mengenai berbicara pada diri sendiri (self-talk) umumnya didukung oleh literatur psikologi sebagai metode kognitif yang wajar untuk pengaturan diri."
+    ]
+  },
+  "youtube": {
+    "judul": "Manfaat Sering Ngomong Sendirian di Kamar",
+    "deskripsi": "Kebiasaan berbicara sendiri di kamar ternyata bisa membantu otak merapikan pikiran dan memproses informasi lebih cepat. Simak penjelasan lengkap beserta tips praktisnya agar tetap nyaman bagi diri sendiri dan orang lain.",
+    "hashtag": [
+      "ngomongsendiri",
+      "psikologi",
+      "tipssehatmental",
+      "produktivitas"
+    ]
+  },
+  "musik": "ceria"
+}
