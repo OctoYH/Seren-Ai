@@ -1,0 +1,300 @@
+{
+  "judul": "Kenapa Minum Air Putih Bisa Bikin Ide Lancar?",
+  "kalimat": [
+    "Pernah nggak otak mendadak kosong pas lagi ngerjain tugas?",
+    "Pasti bikin kamu stres sendiri ya.",
+    "Kemarin Anggik mau nulis artikel tapi layarnya kosong terus.",
+    "Mau ngetik satu kalimat aja rasanya susah banget.",
+    "Padahal deadline tugas udah mepet banget di depan mata.",
+    "Ternyata itu bisa jadi tanda dehidrasi ringan yang sering diabaikan.",
+    "Kamu mungkin mikir kurang tidur jadi penyebab utamanya.",
+    "Padahal otak kita butuh cairan supaya selnya bisa bekerja maksimal.",
+    "Waktu kurang minum, volume darah bisa turun drastis.",
+    "Pasokan oksigen ke otak jadi ikut berkurang signifikan.",
+    "Makanya kamu gampang lelah dan susah mikir jernih.",
+    "Kebanyakan orang malah ambil cemilan manis buat balikin energi.",
+    "Padahal gula berlebih bikin gula darah naik turun.",
+    "Fokus kamu bisa makin hancur berantakan karenanya.",
+    "Gampang banget kok balikin konsentrasi kamu sekarang juga.",
+    "Ikuti tiga langkah praktis ini setiap hari ya:\nPertama, minum segelas air putih pas bangun tidur.",
+    "Kedua, selalu taruh botol minum di meja kerja.",
+    "Ketiga, pasang alarm pengingat tiap satu jam sekali.",
+    "Intinya, hidrasi cukup jadi kunci utama kerja otak yang tokcer.",
+    "Badan segar, ide kreatif bisa ngalir terus tanpa hambatan berarti.",
+    "Yuk, sekarang berdiri terus ambil segelas air putih dulu!",
+    "Biar tugas kamu cepat kelar hari ini tanpa beban pikiran berlebih.",
+    "Apa minuman favoritmu saat kerja?",
+    "Tulis di kolom komentar ya!"
+  ],
+  "visual": [
+    {
+      "label": "Otak Kosong",
+      "pose": "pikir",
+      "latar": "sinar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Stres Tugas",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Layar Kosong",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Susah Ketik",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "marah",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Deadline Mepet",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Dehidrasi Ringan",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kurang Tidur",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "bantal",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sel Otak",
+      "pose": "angkat",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Volume Darah",
+      "pose": "lemas",
+      "latar": "sinar",
+      "benda": "air",
+      "rasa": "kaget",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Oksigen Otak",
+      "pose": "pikir",
+      "latar": "sinar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Gampang Lelah",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Cemilan Manis",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "botol",
+      "rasa": "marah",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Lonjakan Gula",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "baterai_habis",
+      "rasa": "marah",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Fokus Hancur",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Balik Konsentrasi",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tiga Langkah",
+      "pose": "tunjuk",
+      "latar": "sekolah",
+      "benda": "air",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Minum air putih",
+        "Taruh botol minum",
+        "Pasang alarm"
+      ]
+    },
+    {
+      "label": "Sedia Botol",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "botol",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Alarm Minum",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Hidrasi Otak",
+      "pose": "senang",
+      "latar": "otak_besar",
+      "benda": "air",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ide Kreatif",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ambil Air",
+      "pose": "angkat",
+      "latar": "taman",
+      "benda": "botol",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tugas Kelar",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Minuman Favorit",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kolom Komentar",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim mengenai dehidrasi ringan yang menyebabkan penurunan volume darah dan pasokan oksigen ke otak sehingga menurunkan konsentrasi sudah sesuai secara medis.",
+      "Visual konsisten dan relevan dengan narasi setiap kalimat."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Klaim bahwa dehidrasi ringan dapat menyebabkan penurunan volume darah yang drastis dan pasokan oksigen ke otak berkurang signifikan agak berlebihan secara medis untuk konteks dehidrasi ringan sehari-hari, namun secara umum dehidrasi memang dapat menurunkan konsentrasi dan fungsi kognitif."
+    ]
+  },
+  "youtube": {
+    "judul": "Otak Kosong Saat Ngerjain Tugas? Bisa Jadi Karena Dehidrasi",
+    "deskripsi": "Otak susah berpikir jernih dan mendadak kosong saat mengerjakan tugas ternyata bisa disebabkan oleh dehidrasi ringan. Kenali penyebabnya dan terapkan langkah praktis untuk mengembalikan konsentrasi.",
+    "hashtag": [
+      "dehidrasi",
+      "tipsfokus",
+      "produktivitas",
+      "kesehatanotak",
+      "jagakesehatan"
+    ]
+  },
+  "musik": "semangat"
+}
