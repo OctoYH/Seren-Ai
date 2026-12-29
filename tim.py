@@ -10,7 +10,14 @@ client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
 
 GAYA = open("SKILL.md", encoding="utf-8").read() if os.path.exists("SKILL.md") else ""
 
+from lapor import lapor, data as status
+
 def agent(peran, tugas, sebagai_json=False):
+    awal = peran[:60].lower()
+    siapa = next((n for k, n in (("perencana", "perencana"), ("penulis", "penulis"), ("editor", "editor"),
+        ("sutradara", "sutradara"), ("animator", "animator"), ("visual", "animator"), ("pemeriksa", "pemeriksa"),
+        ("metadata", "editor"), ("musik", "sutradara")) if k in awal), "editor")
+    lapor("naskah", siapa, "sedang bekerja")
     if any(k in peran for k in ("penulis", "editor", "sutradara", "animator")):
         peran += "\n\nIkuti panduan gaya ini:\n" + GAYA
     cfg = types.GenerateContentConfig(system_instruction=peran,
@@ -28,6 +35,7 @@ def agent(peran, tugas, sebagai_json=False):
             except Exception as e:   # jaringan, batas waktu, balasan rusak
                 print(model, "bermasalah:", type(e).__name__, str(e)[:200], flush=True)
         time.sleep(60)
+    status["rusak"] = True
     raise SystemExit("Semua model gagal. Coba lagi nanti.")
 
 def rata(daftar_visual):   # model kadang membungkus: {"kalimat": ..., "visual": {...}}

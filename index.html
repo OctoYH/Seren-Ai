@@ -1,0 +1,57 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kantor Tim Shorts</title>
+<style>
+body{margin:0;background:#12162b;color:#eef;font:15px system-ui,sans-serif}
+header,main{max-width:900px;margin:auto;padding:12px}
+button,input{font:inherit;padding:8px 12px;border-radius:8px;border:0;margin:3px}
+button{background:#2ee6a6;color:#082;font-weight:700;cursor:pointer}
+svg{width:100%;height:auto}text{font:600 13px system-ui;fill:#fff;text-anchor:middle}
+.kerja .org{animation:n .5s infinite alternate}.kerja .lantai{animation:k 1s infinite alternate}
+@keyframes n{to{transform:translateY(-7px)}}@keyframes k{to{filter:brightness(1.7)}}
+#log{background:#0b0e1e;padding:10px;border-radius:8px;white-space:pre-wrap;font:12px monospace}
+</style>
+<header><h2>🏢 Kantor Tim Shorts</h2>
+<button onclick="jalan('buat.yml')">✍️ Buat Naskah</button><button onclick="jalan('render.yml')">🎬 Render Video</button>
+<button onclick="kunci()">🔑 Token</button><div id="info">Memuat…</div></header>
+<main><svg id="k" viewBox="0 0 900 640"></svg><div id="log"></div></main>
+<script>
+const REPO="OctoYH/tim-shorts",AG=[["perencana","Perencana","#ff7a59"],["penulis","Penulis","#4fc3f7"],["editor","Editor","#b388ff"],["sutradara","Sutradara","#ffd21f"],["animator","Animator","#ff6fae"],["pemeriksa","Pemeriksa","#7ed957"],["studio","Studio Render","#19b3a6"]];
+const POS=[[450,110],[610,200],[770,290],[290,200],[450,290],[610,380],[290,400]];
+const poli=(p,w,c,x="")=>`<polygon points="${p}" fill="${c}" ${x}/>`;
+function kotak(x,y,w,t,a,b,c){const h=w/2;return poli(`${x},${y-h-t} ${x+w},${y-t} ${x},${y+h-t} ${x-w},${y-t}`,0,a)+poli(`${x-w},${y-t} ${x},${y+h-t} ${x},${y+h} ${x-w},${y}`,0,b)+poli(`${x+w},${y-t} ${x},${y+h-t} ${x},${y+h} ${x+w},${y}`,0,c)}
+function gambar(s){
+ let o="";
+ AG.map((a,i)=>[a,POS[i]]).sort((p,q)=>p[1][1]-q[1][1]).forEach(([[id,nama,w],[x,y]])=>{
+  const aktif=s.keadaan=="jalan"&&s.aktif==id, beres=(s.selesai||[]).includes(id);
+  const teks=aktif?(s.pesan||"bekerja"):s.keadaan=="gagal"&&s.aktif==id?"⚠ gagal":beres?"✓ selesai":"menunggu";
+  o+=`<g class="${aktif?"kerja":""}">`+`<g class="lantai">`+kotak(x,y+40,150,12,"#d9b98c","#8a6a48","#a98560")+`</g>`
+  +poli(`${x-150},${y+28} ${x},${y-47} ${x},${y-115} ${x-150},${y-40}`,0,"#e9e4d8")
+  +poli(`${x},${y-47} ${x+150},${y+28} ${x+150},${y-40} ${x},${y-115}`,0,"#cfc8b8")
+  +poli(`${x+35},${y-78} ${x+95},${y-48} ${x+95},${y-18} ${x+35},${y-48}`,0,aktif?"#8ee7ff":"#56627f")
+  +`<g class="org"><rect x="${x-18}" y="${y-18}" width="36" height="46" rx="14" fill="${w}"/><circle cx="${x}" cy="${y-32}" r="18" fill="#f6c9a0"/><path d="M${x-19} ${y-35}q19 -34 38 0q-19 -10 -38 0" fill="#3a2418"/><circle cx="${x-6}" cy="${y-30}" r="2.5"/><circle cx="${x+6}" cy="${y-30}" r="2.5"/></g>`
+  +kotak(x+20,y+40,48,24,"#b9793f","#6e4524","#8a582f")+kotak(x+22,y+10,16,20,"#333a55","#1b1f33",aktif?"#2ee6a6":"#272d47")
+  +`<rect x="${x-82}" y="${y-132}" width="164" height="38" rx="9" fill="${aktif?"#127a5a":"#232946"}" stroke="${w}" stroke-width="2"/><text x="${x}" y="${y-117}">${nama}</text><text x="${x}" y="${y-101}" style="font-weight:400;font-size:11px">${teks.replace(/[<&]/g,"")}</text></g>`;
+ });
+ if(s.kerja=="render")o+=`<rect x="200" y="600" width="500" height="14" rx="7" fill="#2a3050"/><rect x="200" y="600" width="${5*(s.progres||0)}" height="14" rx="7" fill="#2ee6a6"/>`;
+ k.innerHTML=o;
+}
+const tok=()=>{try{return localStorage.getItem("tok")||""}catch(e){return""}};
+function kunci(){const t=prompt("Tempel token GitHub (kosongkan untuk menghapus). Disimpan hanya di browser ini.");if(t!==null){try{localStorage.setItem("tok",t.trim())}catch(e){}muat()}}
+const gh=(p,o={})=>fetch(`https://api.github.com/repos/${REPO}/${p}`,{...o,cache:"no-store",headers:{Accept:o.raw?"application/vnd.github.raw+json":"application/vnd.github+json",...(tok()&&{Authorization:"Bearer "+tok()})}});
+async function jalan(f){
+ if(!tok()){open(`https://github.com/${REPO}/actions/workflows/${f}`);return}
+ const r=await gh(`actions/workflows/${f}/dispatches`,{method:"POST",body:'{"ref":"main"}'});
+ info.textContent=r.ok?"Workflow dikirim. Tunggu sekitar 1 menit.":"Gagal ("+r.status+"), cek izin token.";
+}
+let jeda;
+async function muat(){
+ clearTimeout(jeda);let s={};
+ try{const r=await gh("contents/status.json?ref=status",{raw:1});
+  if(r.ok){s=await r.json();info.textContent=(s.kerja=="render"?"Render video":"Buat naskah")+" · "+s.keadaan+" · "+new Date(s.waktu*1000).toLocaleTimeString("id")}
+  else info.textContent=r.status==404?"Belum ada status. Jalankan workflow dulu.":"GitHub menolak ("+r.status+"). Tunggu atau isi token."}
+ catch(e){info.textContent="Tidak bisa terhubung."}
+ gambar(s);log.textContent=(s.log||[]).slice().reverse().join("\n")||"Belum ada aktivitas.";
+ jeda=setTimeout(muat,tok()?6000:65000);
+}
+gambar({});muat();
+</script></html>

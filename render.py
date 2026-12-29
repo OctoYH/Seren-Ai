@@ -958,6 +958,8 @@ for n, (teks, v) in enumerate(zip(kalimat, visual)):
         v.update(pose="minum", benda="botol" if "botol" in kecil else "jam" if "alarm" in kecil else "gelas")
     riwayat.append(v.get("pose"))
 
+from lapor import lapor
+lapor("render", "studio", "merekam suara Puck", 2)
 pakai_puck = potong_narasi(kalimat)
 if not pakai_puck:
     print("PERINGATAN: memakai suara cadangan edge-tts", flush=True)
@@ -967,6 +969,8 @@ if os.environ.get("GITHUB_STEP_SUMMARY"):
 
 daftar = []
 for n, teks in enumerate(kalimat):
+    if n % 2 == 0:
+        lapor("render", "studio", f"menggambar adegan {n+1}/{len(kalimat)}", int(n*90/len(kalimat)))
     v = visual[n] if n < len(visual) and isinstance(visual[n], dict) else {}
     mp3, mp4 = f"suara{n}.mp3", f"adegan{n}.mp4"
     if not pakai_puck:
