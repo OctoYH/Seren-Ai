@@ -16,6 +16,7 @@ jobs:
       - run: python -u tim.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |
           git config user.name bot
           git config user.email bot@users.noreply.github.com
