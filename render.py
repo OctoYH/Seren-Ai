@@ -250,6 +250,8 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
             tuju = ((x+122, y+168), (x+40, y+52))
         elif pose == "minum" and k == 1:
             tuju = ((x+160, y+125), (x+90, y+25))
+        elif pose == "belajar":
+            tuju = ((x+k*135, y+178), (x+k*75+(int(math.sin(t*11)*14) if k == 1 else 0), y+212))
         elif pose == "diam":
             tangan = (tangan[0]+int(math.sin(t*2.5+k)*14), tangan[1])
         if tuju:
@@ -339,7 +341,19 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
             jy = hy-40 + (t*120+60*k) % 130
             d.ellipse([kx+k*140-13, jy, kx+k*140+13, jy+34], "#4FC3F7", G, 4)
     if pose == "main_hp":
-        d.rounded_rectangle([x-42, y+80, x+42, y+200], 14, "#222639", "#9FE8FF", 6)
+        d.rounded_rectangle([x-48, y+78, x+48, y+202], 18, "#3A4058", G, 7)
+        d.rounded_rectangle([x-38, y+88, x+4, y+130], 10, "#262A3D", G, 3)     # modul kamera
+        for cx_, cy_ in ((x-26, y+100), (x-8, y+118)):
+            d.ellipse([cx_-8, cy_-8, cx_+8, cy_+8], "#0D0F18", "#8A93AE", 3)
+        d.ellipse([x-8, y+150, x+8, y+166], "#8A93AE")
+        for k in (-1, 1):      # jari memegang sisi HP
+            for j in range(3):
+                d.ellipse([x+k*48-13, y+128+j*17, x+k*48+13, y+146+j*17], kulit, G, 4)
+    if rasa.startswith("hp:") or pose == "dengar":
+        d.arc([kx-142, hy-178, kx+142, hy+70], 180, 360, G, 26)
+        d.arc([kx-139, hy-175, kx+139, hy+67], 182, 358, "#FF6B6B", 14)
+        for k in (-1, 1):
+            d.rounded_rectangle([kx+k*128-28, hy-30, kx+k*128+28, hy+58], 24, "#FF6B6B", G, 7)
     if pose == "baca":
         for k in (-1, 1):
             d.polygon([(x, y+120), (x+k*100, y+95), (x+k*100, y+200), (x, y+222)], "#FFF8E7", G)
@@ -530,12 +544,39 @@ def gambar(t, durasi, teks, v, warna):
     if lawan:
         reaksi = {"senang": "senang", "lemas": "tunjuk", "tunjuk": "pikir", "minum": "senang"}.get(v.get("pose"), "diam")
         tempel(190-geser, 0.7, t+1.3, reaksi, False, *lawan)
-        tempel(500+geser, 0.8, t, v.get("pose"), int(t*8) % 2, rasa=v.get("rasa", ""))
+        tempel(500+geser, 0.8, t, v.get("pose"), int(t*8) % 2, rasa=v.get("rasa_", v.get("rasa", "")))
     else:
         posisi_x = (360, 455, 360, 265)[n % 4] if not v.get("daftar") else 360
         besar = 1.0 if n % 3 != 2 else 0.65+0.35*(mulus(t/0.35)+math.sin(mulus(t/0.35)*math.pi)*0.15)
-        tempel(posisi_x+geser, besar, t, v.get("pose"), int(t*8) % 2, rasa=v.get("rasa", ""))
+        if v.get("pose") in ("belajar", "dengar"):
+            posisi_x, besar, geser, pipih = 360, 1.0, 0, 0
+        tempel(posisi_x+geser, besar, t, v.get("pose"), int(t*8) % 2 if v.get("pose") != "dengar" else 0,
+               rasa=v.get("rasa_", v.get("rasa", "")))
     d = ImageDraw.Draw(im, "RGBA")
+    if v.get("pose") == "belajar":
+        for x_ in (80, 610):
+            d.rectangle([x_, 850, x_+30, 1010], "#6E452C", G, 5)
+        d.rectangle([90, 850, 630, 1012], "#8F5A36", G, 7)       # panel depan, kaki tertutup
+        d.line([(360, 870), (360, 995)], fill="#6E452C", width=6)
+        for x_ in (315, 405):
+            d.ellipse([x_-9, 925, x_+9, 943], "#FFD21F", G, 3)
+        d.rounded_rectangle([40, 815, 680, 868], 16, "#B9794B", G, 7)
+        d.polygon([(285, 790), (425, 784), (438, 826), (272, 830)], "#FFF8E7", G)
+        for j in range(3):
+            d.line([(300, 798+j*9), (408, 795+j*9)], fill="#9A9AA8", width=3)
+        px_ = 435+int(math.sin(t*11)*14)
+        d.line([(px_, 815), (px_+42, 755)], fill=G, width=16)
+        d.line([(px_, 815), (px_+42, 755)], fill="#FFD21F", width=9)
+        d.rounded_rectangle([95, 760, 150, 818], 10, "#4FC3F7", G, 6)      # gelas
+        d.arc([135, 772, 175, 806], 270, 90, G, 7)
+    if v.get("musik_on"):
+        for i in range(5):
+            naik = (t*90+i*120) % 420
+            nx = (150, 575)[i % 2]+math.sin(t*3+i)*24
+            ny = 700-naik
+            warna_ = ("#FFE14D", "#FF8FB1", "#9FE8FF")[i % 3]
+            d.ellipse([nx-16, ny, nx+12, ny+22], warna_, G, 4)
+            d.line([(nx+10, ny+10), (nx+10, ny-42), (nx+32, ny-32)], fill=warna_, width=7)
     butir = [str(x) for x in v.get("daftar") or []][:3]
     if not butir:
         # properti di sisi berlawanan dari karakter
@@ -763,6 +804,29 @@ for n, (teks, v) in enumerate(zip(kalimat, visual)):
     if v.get("angka"):
         v["daftar"] = []      # angka besar dan daftar tidak saling menimpa
 
+riwayat, hp_akhir = [], -9
+for n, (teks, v) in enumerate(zip(kalimat, visual)):
+    kecil = teks.lower()
+    musik_ = bool(re.search(r"musik|lagu|playlist|headphone|dengar|spotify", kecil)) and not re.search(r"matikan|tanpa musik|hening", kecil)
+    duduk = bool(re.search(r"belajar|materi|tugas|ujian|catat|tulis|hafal", kecil)) and not re.search(r"komentar|follow", kecil)
+    if duduk and riwayat[-2:] != ["belajar", "belajar"] and not v.get("rebah"):
+        v.update(pose="belajar", latar=v.get("latar") if v.get("latar") in ("kamar", "perpustakaan", "kafe") else "kamar", teman="")
+    elif musik_ and riwayat[-1:] != ["dengar"] and not v.get("rebah"):
+        v.update(pose="dengar", teman="")
+    if v.get("pose") == "main_hp":
+        if n-hp_akhir < 4:
+            v["pose"] = ("tunjuk", "pikir", "diam")[n % 3]
+        else:
+            hp_akhir = n
+    v["musik_on"] = musik_
+    v["rasa_"] = ("hp:" if musik_ and v.get("pose") == "belajar" else "") or v.get("rasa", "")
+    # hiasan hanya kalau memang disebut di kalimat
+    v["benda"] = next((b for k, b in BENDA_KATA if re.search(k, kecil)), "kosong")
+    v["benda_2"] = ""
+    if v.get("pose") in ("belajar", "dengar"):
+        v["benda"] = "kosong"
+    riwayat.append(v.get("pose"))
+
 daftar = []
 for n, teks in enumerate(kalimat):
     v = visual[n] if n < len(visual) and isinstance(visual[n], dict) else {}
@@ -839,8 +903,8 @@ with wave.open("musik.wav", "wb") as w:
     w.writeframes(array.array("h", [int(max(-1, min(1, x))*32767) for x in trek]).tobytes())
 os.replace("video_v2.mp4", "tanpa_musik.mp4")
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", "tanpa_musik.mp4", "-i", "musik.wav",
-    "-filter_complex", "[0:a][1:a]amix=inputs=2:duration=first:normalize=0[a]",
-    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "video_v2.mp4"], check=True)
+    "-filter_complex", "[0:a][1:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-ar", "44100", "video_v2.mp4"], check=True)
 print("Selesai: video_v2.mp4")
 
 # judul, deskripsi, dan hashtag tampil di halaman run GitHub
