@@ -1,0 +1,289 @@
+{
+  "judul": "Kenapa Menyusun Kasur Pagi Hari Bikin Hidup Lebih Berantakan?",
+  "kalimat": [
+    "Pernah nggak, buru-buru merapikan kasur tiap bangun tidur?",
+    "Padahal, kata para ahli, kebiasaan ini bisa jadi malah bikin hidupmu makin berantakan.",
+    "Coba bayangkan pagi hari kamu.",
+    "Alarm bunyi, kamu langsung melompat, lalu menarik seprai dan menata bantal dengan rapi.",
+    "Biar kamar kelihatan bersih dan siap ditinggal kerja.",
+    "Tapi tunggu dulu.",
+    "Saat kamu tidur, tubuhmu melepaskan kelembapan dan jutaan sel kulit mati.",
+    "Kasur yang hangat dan lembap itu sering jadi tempat favorit tungau debu untuk berkembang biak.",
+    "Kalau kamu langsung merapikannya, kamu justru menjebak panas dan kelembapan di dalam kasur.",
+    "Tungau-tungau itu sering pesta pora di balik seprai rapi kamu.",
+    "Sisi lainnya, membiarkan kasur terbuka justru bisa bikin sirkulasi udara lancar.",
+    "Kasur jadi kering dan sering tidak sehat untuk tungau.",
+    "Estetika sering kalah jauh dibanding kesehatan, kan?",
+    "Tenang, bukan berarti kamu jorok.",
+    "Cukup lakukan tiga langkah kecil ini setiap hari.",
+    "Pertama, biarkan kasur terbuka selama satu jam setelah bangun.",
+    "Kedua, buka jendela lebar-lebar biar sinar matahari masuk.",
+    "Ketiga, baru rapikan tempat tidur saat kamu pulang ke rumah sore hari.",
+    "Kamar tetap rapi, kasur juga sering bebas dari kuman.",
+    "Hidup jadi lebih seimbang tanpa bikin stres.",
+    "Coba cek kasurmu sekarang.",
+    "Apakah kamu tipe yang langsung merapikan, atau memilih membiarkannya bernapas?",
+    "Tulis di kolom komentar, ya!"
+  ],
+  "visual": [
+    {
+      "label": "Mitos Pagi",
+      "pose": "bingung",
+      "latar": "sinar",
+      "benda": "jam",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Bahaya Tersembunyi",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kaget",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Rutinitas",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Fakta Kasur",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "marah",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sarang Tungau",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "petir",
+      "rasa": "kaget",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jebakan Panas",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Mitos Pagi",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Bahaya Tersembunyi",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "marah",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Rutinitas",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Fakta Kasur",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sarang Tungau",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "kaget",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jebakan Panas",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Mitos Pagi",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Bukan Jorok",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tiga Langkah",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Buka kasur",
+        "Buka jendela",
+        "Rapikan sore"
+      ]
+    },
+    {
+      "label": "Biarkan Terbuka",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sinar Matahari",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Rapikan Sore",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kamar Bersih",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Hidup Seimbang",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Cek Kasur",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Gaya Tidur",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tulis Komentar",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim mengenai kebiasaan tidak langsung merapikan tempat tidur untuk mengurangi tungau debu didukung oleh penelitian (seperti dari Kingston University).",
+      "Tidak ada klaim medis yang berbahaya atau berisiko tinggi.",
+      "Visual konsisten dengan isi kalimat."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Klaim mengenai tungau debu yang berkembang biak karena kelembapan kasur yang langsung dirapikan adalah fakta ilmiah yang umum didukung oleh ahli kesehatan dan kebersihan tidur."
+    ]
+  },
+  "youtube": {
+    "judul": "Jangan Langsung Merapikan Kasur, Ini Alasannya",
+    "deskripsi": "Merapikan kasur langsung setelah bangun tidur ternyata bisa menjebak kelembapan dan menjadi sarang tungau. Biarkan kasur bernapas sejenak agar kamar tetap rapi dan kesehatan terjaga.",
+    "hashtag": [
+      "tipssehat",
+      "kamartidur",
+      "kebiasaanpagi",
+      "infokesehatan"
+    ]
+  },
+  "musik": "ceria"
+}
