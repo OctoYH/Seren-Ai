@@ -1,0 +1,334 @@
+{
+  "judul": "Kenapa Mandi Air Hangat Bikin Ide Cemerlang Muncul?",
+  "kalimat": [
+    "Pernah dapet ide bagus pas lagi mandi?",
+    "Banyak orang ngalamin hal ini lho.",
+    "Padahal kamu cuma mau bersih-bersih badan.",
+    "Kenapa hal itu bisa terjadi ya?",
+    "Saat tubuh rileks di bawah air hangat, otak melepas dopamin secara alami.",
+    "Senyawa ini bikin pikiran kita jadi lebih tenang.",
+    "Penjelasannya ada pada mode default otak kita.",
+    "Otak aktif bekerja saat nggak fokus satu hal spesifik.",
+    "Ide liar pun gampang banget muncul tiba-tiba.",
+    "Contoh nyata terjadi pada penulis J.K.",
+    "Rowling.",
+    "Dia dapet ide kisah Harry Potter saat naik kereta yang santai.",
+    "Tapi masalahnya, kita sering mengabaikan ide ini begitu saja.",
+    "Kita anggap itu cuma angin lalu yang nggak penting.",
+    "Padahal kalau diseriusin, bisa jadi karya hebat.",
+    "Eits, jangan mandi terlalu lama juga ya.",
+    "Mandi terlalu lama bisa bikin kulit kering dan boros air.",
+    "Cukup beberapa menit saja untuk dapatkan inspirasimu.",
+    "Ada tiga langkah praktis buat mengamankan ide mandimu.",
+    "Pertama, taruh papan tulis anti air di kamar mandi.",
+    "Kedua, catat segera setelah selesai mandi.",
+    "Ketiga, lanjutkan eksekusi saat sampai di meja kerja.",
+    "Ringkasannya, rileks adalah kunci utama kreativitas.",
+    "Tubuh santai bikin otak lebih gampang berpikir kreatif.",
+    "Coba catat ide mandimu hari ini dan buktikan hasilnya!",
+    "Pernah ngalamin ide brilian waktu mandi juga nggak?",
+    "Coba tulis pengalamanmu di kolom komentar ya."
+  ],
+  "visual": [
+    {
+      "label": "Ide Mandi",
+      "pose": "senang",
+      "latar": "kamar_mandi",
+      "benda": "air",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Banyak Orang",
+      "pose": "angkat",
+      "latar": "kamar_mandi",
+      "benda": "air",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Bersih Badan",
+      "pose": "pikir",
+      "latar": "kamar_mandi",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Penyebab Ide",
+      "pose": "pikir",
+      "latar": "kamar_mandi",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Dopamin Otak",
+      "pose": "senang",
+      "latar": "kamar_mandi",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pikiran Tenang",
+      "pose": "diam",
+      "latar": "kamar_mandi",
+      "benda": "air",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Mode Default Otak",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Aktif",
+      "pose": "diam",
+      "latar": "otak_besar",
+      "benda": "petir",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ide Liar",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "matahari",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kisah Nyata",
+      "pose": "diam",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Penulis Terkenal",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kereta Santai",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "jam",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Ide Terbuang",
+      "pose": "lemas",
+      "latar": "kamar_mandi",
+      "benda": "buih",
+      "rasa": "marah",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Angin Lalu",
+      "pose": "pikir",
+      "latar": "kamar_mandi",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Karya Hebat",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Waktu Mandi",
+      "pose": "tunjuk",
+      "latar": "kamar_mandi",
+      "benda": "air",
+      "rasa": "marah",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kulit Kering",
+      "pose": "lemas",
+      "latar": "kamar_mandi",
+      "benda": "botol",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Inspirasi Mandi",
+      "pose": "senang",
+      "latar": "kamar_mandi",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tiga Langkah Praktis",
+      "pose": "senang",
+      "latar": "halaman",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "papan tulis",
+        "catat segera",
+        "eksekusi meja"
+      ]
+    },
+    {
+      "label": "Papan Mandi",
+      "pose": "tunjuk",
+      "latar": "kamar_mandi",
+      "benda": "air",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Catat Mandi",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Eksekusi Kerja",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kunci Kreatif",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tubuh Santai",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Buktikan Hasilnya",
+      "pose": "senang",
+      "latar": "kuning hangat",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pengalaman Mandi",
+      "pose": "pikir",
+      "latar": "kamar_mandi",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kolom Komentar",
+      "pose": "tunjuk",
+      "latar": "oranye ceria",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": false,
+    "catatan": [
+      "Klaim biologis mengenai air hangat secara langsung memicu pelepasan dopamin di otak saat mandi agak meragukan secara ilmiah (relaksasi lebih sering dikaitkan dengan penurunan kortisol atau peningkatan endorfin/serotonin tergantung konteksnya).",
+      "Ada pemisahan kalimat yang kurang tepat pada nama tokoh, yaitu pada 'J.K.' dan 'Rowling.', yang sebaiknya digabung dalam satu kalimat agar konteks visual dan narasi tidak terpecah."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Klaim mengenai pelepasan dopamin saat mandi air hangat dan kaitannya dengan mode default otak secara umum selaras dengan neurosains, meskipun bersifat kasual.",
+      "Contoh J.K. Rowling mendapatkan ide di kereta (bukan di kamar mandi) hanya sebagai ilustrasi kreativitas saat santai dan tidak menyesatkan secara faktual.",
+      "Saran medis mengenai risiko mandi terlalu lama (kulit kering) dan tips praktis adalah valid dan tidak berisiko."
+    ]
+  },
+  "youtube": {
+    "judul": "Kenapa Ide Bagus Sering Muncul Saat Mandi?",
+    "deskripsi": "Air hangat dan tubuh yang rileks memicu dopamin sehingga otak lebih mudah memunculkan ide kreatif. Catat idemu segera agar tidak lupa.",
+    "hashtag": [
+      "idekreatif",
+      "tips",
+      "inspirasi",
+      "psikologi"
+    ]
+  },
+  "musik": "ceria"
+}
