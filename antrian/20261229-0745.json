@@ -1,0 +1,251 @@
+{
+  "judul": "Kenapa Dengerin Musik Sambil Belajar Malah Bikin Gagal Paham?",
+  "kalimat": [
+    "Pernah nggak, kamu hafal semua lirik lagu tapi materi belajar malah buyar?",
+    "Kata Anggik, rasanya pas banget dengerin playlist favorit buat nemenin tugas.",
+    "Tapi begitu ditanya isinya, kepala bisa jadi mendadak kosong melompong.",
+    "Masalahnya, otak kita itu sering kesulitan untuk multitasking verbal secara penuh.",
+    "Musik dengan lirik dan bacaan tuh sering saling rebutan tempat di memori kerja.",
+    "Contohnya waktu kamu baca bab sejarah sambil dengerin lagu pop favorit di Spotify.",
+    "Informasi lagu dan teks pelajaran sering masuk lewat jalur otak yang sama.",
+    "Makanya, otak bisa jadi cepat lelah dan gagal paham.",
+    "Tapi tenang, bukan berarti kamu nggak boleh dengerin apa-apa kok.",
+    "Musik instrumental atau white noise sering kali aman buat bantu fokus.",
+    "Karena jenis suara itu sering nggak membebani area bahasa di otak kita.",
+    "Biar belajarmu nggak sia-sia, coba tiga langkah praktis ini ya.",
+    "Pertama, matikan musik pas kamu lagi membaca materi baru.",
+    "Kedua, pakai musik tanpa lirik hanya saat latihan soal.",
+    "Ketiga, ambil istirahat hening total tiap 25 menit waktu belajar.",
+    "Intinya, musik ber-lirik itu bisa jadi saingan berat sama materi pelajaran.",
+    "Yuk, coba belajar tanpa lirik hari ini dan rasakan bedanya!",
+    "Kira-kira, lagu apa sih yang sering bikin kamu gagal fokus?",
+    "Tulis di kolom komentar ya biar kita tahu!"
+  ],
+  "visual": [
+    {
+      "label": "Hafal Lirik?",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Curhat",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kosong!",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Sibuk",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Rebutan!",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Spotify",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jalur Sama",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Lelah",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Boleh Dengerin",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "White Noise",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Area Bahasa",
+      "pose": "diam",
+      "latar": "otak_besar",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tiga Langkah",
+      "pose": "angkat",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Hening",
+        "Instrumental",
+        "Istirahat"
+      ]
+    },
+    {
+      "label": "Aturan Pertama",
+      "pose": "diam",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "matikan musik",
+        "saat membaca",
+        "materi baru"
+      ]
+    },
+    {
+      "label": "Aturan Kedua",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "pakai instrumen",
+        "tanpa lirik",
+        "latihan soal"
+      ]
+    },
+    {
+      "label": "Aturan Ketiga",
+      "pose": "diam",
+      "latar": "taman",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "istirahat hening",
+        "tiap 25 menit",
+        "waktu belajar"
+      ]
+    },
+    {
+      "label": "Saingan Berat",
+      "pose": "tunjuk",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Yuk Coba",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tanya Lagu",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tulis Pendapatmu",
+      "pose": "tunjuk",
+      "latar": "taman",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Kenapa Dengerin Musik Ber-lirik Bikin Susah Fokus Belajar?",
+    "deskripsi": "Musik dengan lirik sering berebut tempat di memori kerja otak dengan materi bacaan yang sedang dipelajari. Simak tips praktis agar belajarmu lebih efektif tanpa gangguan.",
+    "hashtag": [
+      "tipsbelajar",
+      "fokus",
+      "produktivitas",
+      "belajarefektif"
+    ]
+  },
+  "musik": "tenang"
+}
