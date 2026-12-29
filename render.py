@@ -40,6 +40,76 @@ def lama(file):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
         "format=duration", "-of", "csv=p=0", file]))
 
+SUARA_GEMINI = "Puck"
+MODEL_TTS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
+GAYA_SUARA = ("Bacakan teks berikut dalam bahasa Indonesia dengan gaya ceria, santai, dan alami, "
+              "seperti bercerita ke teman. Beri jeda jelas di setiap akhir kalimat.")
+
+def minta_suara(teks):
+    import urllib.request, urllib.error, base64, time, wave
+    kunci = os.environ.get("GEMINI_API_KEY")
+    if not kunci:
+        print("GEMINI_API_KEY tidak ada di render.yml", flush=True)
+        return False
+    isi = json.dumps({"contents": [{"parts": [{"text": GAYA_SUARA + "\n\n" + teks}]}],
+        "generationConfig": {"responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": SUARA_GEMINI}}}}}).encode()
+    for model in MODEL_TTS:
+        for ke in range(2):
+            try:
+                r = urllib.request.Request(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                    data=isi, headers={"Content-Type": "application/json", "x-goog-api-key": kunci})
+                d = json.load(urllib.request.urlopen(r, timeout=300))
+                bagian = d["candidates"][0]["content"]["parts"][0]["inlineData"]
+                suara = base64.b64decode(bagian["data"])
+                if suara[:4] == b"RIFF":
+                    open("narasi.wav", "wb").write(suara)
+                else:       # PCM 16-bit mono
+                    laju = re.search(r"rate=(\d+)", bagian.get("mimeType", ""))
+                    with wave.open("narasi.wav", "wb") as w:
+                        w.setnchannels(1); w.setsampwidth(2)
+                        w.setframerate(int(laju.group(1)) if laju else 24000)
+                        w.writeframes(suara)
+                print("Suara:", SUARA_GEMINI, "dari", model, flush=True)
+                return True
+            except urllib.error.HTTPError as e:
+                print(model, "gagal:", e.code, e.read()[:300].decode(errors="ignore"), flush=True)
+                if e.code in (400, 403, 404, 429):
+                    break
+            except Exception as e:
+                print(model, "bermasalah:", type(e).__name__, str(e)[:200], flush=True)
+            time.sleep(25)
+    return False
+
+def potong_narasi(daftar_teks):
+    if not minta_suara("\n\n".join(daftar_teks)):
+        return False
+    total = lama("narasi.wav")
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", "narasi.wav", "-af",
+        "silencedetect=n=-38dB:d=0.18", "-f", "null", "-"], capture_output=True, text=True).stderr
+    awal = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
+    akhir = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
+    jeda = [((a+b)/2, b-a) for a, b in zip(awal, akhir) if a > 0.3 and b < total-0.3]
+    n = len(daftar_teks)
+    if len(jeda) < n-1:
+        print("Jeda antar kalimat kurang, tidak bisa dipotong rapi", flush=True)
+        return False
+    huruf = [len(x) for x in daftar_teks]
+    batas, sebelum = [0.0], -1
+    for i in range(n-1):     # pilih jeda panjang yang dekat dengan perkiraan posisi
+        kira = batas[-1] + (total-batas[-1])*huruf[i]/sum(huruf[i:])
+        calon = range(sebelum+1, len(jeda)-(n-2-i))
+        sebelum = min(calon, key=lambda j: abs(jeda[j][0]-kira) - 2.0*min(jeda[j][1], 0.8))
+        batas.append(jeda[sebelum][0])
+    batas.append(total)
+    potong = "silenceremove=start_periods=1:start_threshold=-40dB"
+    for i in range(n):
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(batas[i]), "-t", str(batas[i+1]-batas[i]),
+            "-i", "narasi.wav", "-af", f"{potong},areverse,{potong},areverse,apad=pad_dur=0.15",
+            "-ar", "44100", f"suara{i}.mp3"], check=True)
+    return True
+
 def font(n):
     return ImageFont.truetype(FONT, n)
 
@@ -391,6 +461,20 @@ def benda(d, nama, t, px=590):
         kotak(-25, -110, 25, -70, G)
         kotak(-60, -75, 60, 100, "white")
         kotak(-42, -10, 42, 45, "#FF6B4A")
+    elif nama == "gelas":
+        d.polygon([(x-62*r, y-90*r), (x+62*r, y-90*r), (x+45*r, y+95*r), (x-45*r, y+95*r)], "#FFFFFF", G)
+        d.polygon([(x-52*r, y-35*r), (x+52*r, y-35*r), (x+40*r, y+85*r), (x-40*r, y+85*r)], "#4FC3F7")
+        d.line([(x-62*r, y-90*r), (x-45*r, y+95*r), (x+45*r, y+95*r), (x+62*r, y-90*r)], fill=G, width=8)
+    elif nama == "kue":
+        d.pieslice([x-85*r, y-50*r, x+85*r, y+110*r], 180, 360, "#F4A261", G, 7)
+        d.chord([x-85*r, y-50*r, x+85*r, y+110*r], 215, 325, "#F25F9C", G, 5)
+        d.ellipse([x-18*r, y-85*r, x+18*r, y-49*r], "#E63946", G, 5)
+    elif nama == "laptop":
+        kotak(-85, -80, 85, 40, "#222639")
+        kotak(-68, -64, 68, 24, "#F7FBFF")
+        if int(t*2) % 2:
+            d.line([(x-50*r, y-45*r), (x-50*r, y-15*r)], fill=G, width=6)
+        kotak(-105, 45, 105, 75, "#B9C6D9")
     elif nama == "hp":
         kotak(-55, -100, 55, 100, "#222639")
         kotak(-40, -75, 40, 65, "#9FE8FF")
@@ -775,7 +859,9 @@ LATAR_UMUM = ["kamar", "ruang_tamu", "kafe", "perpustakaan", "dapur", "sinar", "
 LATAR_KATA = ((r"rumah|kamar", ["kamar", "ruang_tamu", "dapur"]), (r"malam|tidur|begadang", ["kamar", "bintang", "kota"]),
               (r"kerja|kantor|tugas|rencana", ["kantor", "kafe"]), (r"belajar|buku|sekolah|cerdas|pintar", ["perpustakaan", "sekolah"]),
               (r"makan|minum|masak", ["dapur", "kafe"]), (r"umum|orang lain", ["kafe", "kota"]))
-BENDA_KATA = ((r"ngomong|bicara|suara|cerita|komentar", "balon"), (r"cerdas|pintar|ide|solusi", "lampu"),
+BENDA_KATA = ((r"botol", "botol"), (r"\bair\b|segelas|minum|dehidrasi|hidrasi|cairan", "gelas"),
+              (r"alarm|\bjam\b|deadline", "jam"), (r"cemilan|camilan|gula|manis", "kue"),
+              (r"laptop|layar|ngetik|artikel", "laptop"), (r"ngomong|bicara|suara|cerita|komentar", "balon"), (r"cerdas|pintar|ide|solusi", "lampu"),
               (r"rencana|langkah|tips|catat", "catatan"), (r"tujuan|fokus|target", "target"), (r"dengar|audio", "headphone"),
               (r"santai|pagi|kopi", "kopi"), (r"berhasil|hebat|juara", "piala"), (r"robot|mainan", "robot"), (r"otak|pikir", "otak"))
 GERAK = ["tunjuk", "pinggang", "rentang", "diam", "jalan", "pikir", "bahu", "lambai"]
@@ -825,13 +911,25 @@ for n, (teks, v) in enumerate(zip(kalimat, visual)):
     v["benda_2"] = ""
     if v.get("pose") in ("belajar", "dengar"):
         v["benda"] = "kosong"
+    if v.get("latar") == "otak_besar" and v["benda"] == "otak":
+        v["benda"] = "kosong"
+    if re.search(r"\b(minum|segelas)\b", kecil) and not v.get("rebah") and not re.search(r"komentar|favorit", kecil):
+        v.update(pose="minum", benda="botol" if "botol" in kecil else "jam" if "alarm" in kecil else "gelas")
     riwayat.append(v.get("pose"))
+
+pakai_puck = potong_narasi(kalimat)
+if not pakai_puck:
+    print("PERINGATAN: memakai suara cadangan edge-tts", flush=True)
+if os.environ.get("GITHUB_STEP_SUMMARY"):
+    with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+        f.write(f"Suara: {'Puck (Gemini)' if pakai_puck else 'CADANGAN edge-tts'}\n\n")
 
 daftar = []
 for n, teks in enumerate(kalimat):
     v = visual[n] if n < len(visual) and isinstance(visual[n], dict) else {}
     mp3, mp4 = f"suara{n}.mp3", f"adegan{n}.mp4"
-    buat_suara(teks, mp3)
+    if not pakai_puck:
+        buat_suara(teks, mp3)
     durasi = lama(mp3)
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", mp3, "-c:v", "libx264",
