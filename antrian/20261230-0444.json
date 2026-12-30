@@ -1,0 +1,331 @@
+{
+  "judul": "Kenapa Nulis di Kertas Bikin Cepat Pintar?",
+  "kalimat": [
+    "Pernah ngerasa nulis di kertas bikin otak makin encer?",
+    "Coba lihat Andi pas kuliah dulu.",
+    "Dia selalu pakai laptop buat mencatat materinya.",
+    "Tapi dia sering banget lupa semua isinya.",
+    "Giliran dia beralih pakai buku tulis, materinya langsung nyantol di kepala.",
+    "Kok bisa begitu ya?",
+    "Mengetik di gadget itu terlalu cepat.",
+    "Otak jadi malas memproses informasi secara mendalam.",
+    "Padahal, gerakan tangan saat menulis itu beda banget.",
+    "Aktivitas ini bisa mengaktifkan area sensorik motorik di otak kita.",
+    "Hasilnya?",
+    "Pemicu retensi memori bisa jadi jauh lebih kuat.",
+    "Emang sih, mengetik itu terasa jauh lebih cepat.",
+    "Kamu bisa simpan banyak teks dalam waktu singkat.",
+    "Tapi jujur saja, cara itu sering kurang efektif buat pemahaman jangka panjang.",
+    "Kalau mau paham, kamu bisa coba balik ke cara manual.",
+    "Gampang kok mulai kebiasaan bagus ini.",
+    "Pertama, sediakan buku catatan khusus untuk ide pentingmu.",
+    "Kedua, gunakan teknik mencatat peta pikiran atau mind map.",
+    "Ketiga, hindari gadget saat sesi belajar aktifmu.",
+    "Intinya, menulis manual dengan tangan itu bisa sangat membantu.",
+    "Cara ini memaksa otak bekerja lebih aktif lagi.",
+    "Kamu bisa lebih gampang menyerap dan mengingat informasi penting.",
+    "Sekarang giliran kamu nih di rumah.",
+    "Ambil buku dan pulpenmu sekarang juga ya.",
+    "Tulis satu target utamamu hari ini di kolom komentar!"
+  ],
+  "visual": [
+    {
+      "label": "Otak Encer",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Andi Kuliah",
+      "pose": "main_hp",
+      "latar": "sekolah",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Catat Materi",
+      "pose": "angkat",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Lupa Isinya",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Buku Tulis",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kok Bisa",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "kaget",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Gadget Ngebut",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Malas Mikir",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Gerak Tangan",
+      "pose": "tunjuk",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "senang",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sensorik Aktif",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "petir",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Hasil Nyata",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "baterai_isi",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Memori Kuat",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "hati",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Retensi kuat",
+        "Ingatan tajam",
+        "Fokus total"
+      ]
+    },
+    {
+      "label": "Ketik Cepat",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Simpan Teks",
+      "pose": "pikir",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kurang Efektif",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "tanya",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Cara Manual",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kebiasaan Bagus",
+      "pose": "tunjuk",
+      "latar": "sinar",
+      "benda": "hati",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Buku Catatan",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Buku catatan",
+        "Ide penting",
+        "Mulai sekarang",
+        "Lebih paham"
+      ]
+    },
+    {
+      "label": "Peta Pikiran",
+      "pose": "pikir",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Catat ide",
+        "Buat cabang",
+        "Gunakan warna",
+        "Hubungkan konsep"
+      ]
+    },
+    {
+      "label": "Jauhkan HP",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tulis Manual",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Aktif",
+      "pose": "tunjuk",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Mudah Ingat",
+      "pose": "diam",
+      "latar": "sinar",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Giliranmu",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Siapkan Alat",
+      "pose": "angkat",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ketik Target",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim tentang menulis tangan yang meningkatkan retensi memori dan mengaktifkan area sensorik motorik didukung oleh berbagai penelitian neurosains kognitif.",
+      "Visual secara umum konsisten dengan naskah, menggambarkan aktivitas menulis manual vs mengetik dengan baik."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Klaim bahwa menulis tangan lebih baik untuk retensi memori dan pemahaman dibandingkan mengetik didukung oleh berbagai penelitian neurosains kognitif.",
+      "Narasi bersifat persuasif namun tidak mengandung klaim medis yang berbahaya atau angka statistik palsu yang menyesatkan."
+    ]
+  },
+  "youtube": {
+    "judul": "Menulis di Buku Bikin Ingatan Lebih Kuat",
+    "deskripsi": "Menulis dengan tangan terbukti membantu otak menyerap informasi lebih baik daripada mengetik di gadget. Pelajari cara mudah kembali mencatat secara manual agar pemahaman belajarmu meningkat.",
+    "hashtag": [
+      "#catatanmanual",
+      "#tipsbelajar",
+      "#retensimemori"
+    ]
+  },
+  "musik": "semangat"
+}
