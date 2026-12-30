@@ -1,7 +1,5 @@
 name: Buat naskah
 on:
-  schedule:
-    - cron: "0 0 * * *"   # tiap hari 07.00 WIB (waktu cron = UTC)
   workflow_dispatch:
 permissions:
   contents: write
