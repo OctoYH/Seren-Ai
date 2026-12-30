@@ -1,0 +1,36 @@
+name: Konten otomatis
+on:
+  schedule:
+    - cron: "0 0,5,10,15 * * *"   # 07.00, 12.00, 17.00, 22.00 WIB
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: konten
+jobs:
+  konten:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install google-genai pillow matplotlib edge-tts faster-whisper
+      - name: Buat naskah
+        run: python -u tim.py
+      - name: Render
+        run: python -u render.py
+      - name: Simpan ke siap_upload
+        run: bash simpan.sh
+      - name: Rapat evaluasi
+        run: python -u evaluasi.py
+      - name: Simpan naskah dan catatan rapat
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add antrian catatan_rapat.json
+          git commit -m "konten otomatis"
+          git pull --rebase && git push
