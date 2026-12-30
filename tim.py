@@ -12,12 +12,16 @@ GAYA = open("SKILL.md", encoding="utf-8").read() if os.path.exists("SKILL.md") e
 
 from lapor import lapor, data as status
 
+CATATAN = json.load(open("catatan_rapat.json", encoding="utf-8"))["pelajaran"] if os.path.exists("catatan_rapat.json") else []
+
 def agent(peran, tugas, sebagai_json=False):
     awal = peran[:60].lower()
     siapa = next((n for k, n in (("perencana", "perencana"), ("penulis", "penulis"), ("editor", "editor"),
         ("sutradara", "sutradara"), ("animator", "animator"), ("visual", "animator"), ("pemeriksa", "pemeriksa"),
         ("metadata", "editor"), ("musik", "sutradara")) if k in awal), "editor")
     lapor("naskah", siapa, "sedang bekerja")
+    if CATATAN and siapa != "pemeriksa":
+        peran += "\nPelajaran dari rapat evaluasi (terapkan yang relevan): " + "; ".join(CATATAN)
     if any(k in peran for k in ("penulis", "editor", "sutradara", "animator")):
         peran += "\n\nIkuti panduan gaya ini:\n" + GAYA
     cfg = types.GenerateContentConfig(system_instruction=peran,
