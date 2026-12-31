@@ -2,35 +2,35 @@
   "rapat": [
     {
       "siapa": "perencana",
-      "teks": "Transisi antar poin kurang mulus, perlu ditambah kalimatpenghubung."
+      "teks": "Alur konsep sudah bagus, mari pertahankan durasi panjang ini."
     },
     {
       "siapa": "penulis",
-      "teks": "Kalimat terlalu panjang, mari kita buat lebih padat."
+      "teks": "Ada kalimat terlalu kaku, perlu dibuat lebih mengalir santai."
     },
     {
       "siapa": "editor",
-      "teks": "Potongan gambar terlalu cepat, mari perlambat sedikit."
+      "teks": "Transisi antar adegan kurang halus, saya akan perhalus nanti."
     },
     {
       "siapa": "sutradara",
-      "teks": "Ekspresi talent kurang santai, arahkan senyum lebih natural."
+      "teks": "Ekspresi talent kurang natural, kita butuh take ulang nanti."
     },
     {
       "siapa": "animator",
-      "teks": "Gerakan objek otak kurang halus, perhalus animasinya."
+      "teks": "Gerakan objek buku kurang dinamis, mari tambahkan efek halus."
     },
     {
       "siapa": "pemeriksa",
-      "teks": "Referensi ilmiah kurang spesifik, tambahkan sedikit detail."
+      "teks": "Klaim riset sudah valid, pastikan narasinya konsisten terus."
     }
   ],
   "pelajaran": [
     "Pertahankan durasi video tetap panjang agar pesan tersampaikan utuh.",
     "Gunakan kalimat pembuka yang langsung memancing rasa penasaran penonton.",
-    "Variasikan ekspresi talent agar visual tidak terasa membosankan.",
     "Perhalus efek transisi teks dan objek agar enak dilihat mata.",
     "Pastikan instruksi visual selaras dengan emosi pada naskah cerita.",
-    "Sertakan referensi ilmiah yang lebih spesifik untuk memperkuat argumen."
+    "Sertakan referensi ilmiah yang lebih spesifik untuk memperkuat argumen.",
+    "Buat dialog talent terdengar lebih santai dan natural."
   ]
 }

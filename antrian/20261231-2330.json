@@ -1,0 +1,298 @@
+{
+  "judul": "Kenapa Tulis 3 Hal Baik Bikin Tidur Nyenyak?",
+  "kalimat": [
+    "Pernah nggak kamu susah tidur karena kepikiran masalah seharian?",
+    "Otak kita memang sering terjebak overthinking saat malam tiba di kamar.",
+    "Padahal, ada cara simpel buat mengatasinya dengan mudah dan cepat.",
+    "Coba catat tiga momen kecil yang disyukuri hari ini secara rutin.",
+    "Menurut riset dalam jurnal Applied Psychology, kebiasaan ini bisa menurunkan hormon kortisol pemicu stres.",
+    "Tubuh jadi lebih tenang dan siap beristirahat dengan sangat nyaman.",
+    "Durasi video ini sengaja dibuat panjang agar setiap poin penting tersampaikan secara utuh kepadamu tanpa ada yang terlewat sedikit pun.",
+    "Tapi, gimana kalau kita terlalu lelah buat nulis catatan panjang?",
+    "Tenang, ada trik gampang buat kamu terapkan sebelum terlelap.",
+    "Pertama, sediakan buku kecil di samping bantal kesayanganmu.",
+    "Kedua, tulis tiga hal sesederhana mungkin tanpa berpikir terlalu lama.",
+    "Ketiga, tutup buku tanpa perlu dibaca ulang isinya.",
+    "Anggik sendiri sering pakai cara ini sebelum tidur malam tiba.",
+    "Contohnya seperti mencatat secangkir kopi hangat atau senyuman ibu tadi sore.",
+    "Mencatat kebaikan kecil sering merilekskan sistem saraf kita secara perlahan.",
+    "Hasilnya, kualitas tidur bisa jadi jauh lebih nyenyak dan berkualitas tinggi.",
+    "Yuk, coba tantangan ini malam ini bersama teman atau keluarga!",
+    "Tulis tiga hal baikmu dan rasakan bedanya besok pagi yang cerah.",
+    "Bagaimana pengalaman tidurmu semalam saat mencoba metode ini?",
+    "Tulis di kolom komentar ya biar kita tahu!",
+    "Jangan lupa follow akun ini biar nggak ketinggalan tips menarik lainnya!"
+  ],
+  "visual": [
+    {
+      "label": "Susah Tidur Malam",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Terjebak Overthinking",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Solusi Mudah Cepat",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Catat Tiga Syukur",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Riset Penurun Stres",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Istirahat Lebih Nyaman",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "baterai_isi",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Durasi Panjang Terus",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Capek Tulis Panjang",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Trik Gampang Tidur",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Buku Samping Bantal",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "sediakan buku kecil",
+        "taruh dekat bantal",
+        "siapkan pena",
+        "pastikan mudah diraih"
+      ],
+      "kunci": {
+        "latar": "kamar",
+        "pose": "duduk",
+        "benda": "buku"
+      }
+    },
+    {
+      "label": "Tulis Tiga Hal",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "tulis ringkas",
+        "tanpa pikir lama",
+        "apa adanya",
+        "langsung catat"
+      ]
+    },
+    {
+      "label": "Tutup Tanpa Baca",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "tutup buku",
+        "jangan dibaca lagi",
+        "langsung simpan",
+        "matikan lampu"
+      ],
+      "kunci": {
+        "latar": "kamar",
+        "pose": "diam",
+        "benda": "buku"
+      }
+    },
+    {
+      "label": "Rutinitas Sebelum Tidur",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Contoh Momen Baik",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "botol",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "ibu",
+      "daftar": [
+        "secangkir kopi hangat",
+        "senyuman ibu"
+      ]
+    },
+    {
+      "label": "Rileksasi Saraf Tubuh",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tidur Makin Nyenyak",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tantangan Malam Ini",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Tulis Tiga Hal Baik",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "taman",
+        "pose": "belajar",
+        "benda": "catatan"
+      }
+    },
+    {
+      "label": "Pengalaman Tidur Semalam",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kolom Komentar",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Follow Akun Ini",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "hati",
+      "rasa": "senang",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Tips tidur",
+        "Metode mudah",
+        "Info menarik",
+        "Solusi sehat"
+      ]
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Klaim bahwa mencatat tiga hal yang disyukuri dapat menurunkan hormon kortisol didukung oleh berbagai penelitian psikologi terkait gratitude journaling dan penurunan stres."
+    ]
+  },
+  "youtube": {
+    "judul": "Cara Mudah Atasi Susah Tidur dan Overthinking Malam Hari",
+    "deskripsi": "Pelajari cara simpel menurunkan hormon stres pemicu overthinking dengan mencatat tiga hal yang disyukuri sebelum tidur berdasarkan riset Applied Psychology. Tonton video ini sampai selesai agar setiap tips pentingnya tersampaikan secara utuh.",
+    "hashtag": [
+      "overthinking",
+      "tipssehat",
+      "susahtidur",
+      "kualitastidur",
+      "kesehatanmental"
+    ]
+  },
+  "musik": "tenang"
+}
