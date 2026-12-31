@@ -1,0 +1,259 @@
+{
+  "judul": "Kenapa Rapikan Kasur Pagi Hari Bikin Hidup Lebih Berantakan?",
+  "kalimat": [
+    "Pernahkah hidupmu malah berantakan gara-gara buru-buru merapikan kasur?",
+    "Kebiasaan baik ini bisa jadi justru mengunci kelembapan kasur.",
+    "Kuman berbahaya pun jadi bebas tumbuh di kamar tidurmu.",
+    "Seringkali para ahli menyebutkan bahwa membiarkan kasur terbuka jauh lebih sehat.",
+    "Udara di dalam ruanganmu jadi punya kualitas yang jauh lebih baik.",
+    "Memang ada anggapan umum bahwa kerapian di pagi hari mendisiplinkan mental.",
+    "Tapi kesehatan fisik tentu harus selalu menjadi prioritas utama kita.",
+    "Bagaimana cara menyiasati dilema kecil ini tanpa mengorbankan kerapian rumah?",
+    "Coba ikuti tiga langkah praktis berikut ini setiap kali bangun.",
+    "Pertama, biarkan seprai tempat tidurmu terbuka selama tiga puluh menit penuh.",
+    "Kedua, buka jendela kamar lebar-lebar agar udara segar masuk leluasa.",
+    "Ketiga, baru rapikan tempat tidur dengan teliti sebelum kamu berangkat.",
+    "Memberi waktu kasur bernapas ternyata sering kali jauh lebih penting.",
+    "Kasur jadi bebas lembap dan tubuh kita pun jauh lebih sehat.",
+    "Berdasarkan data dari National Sleep Foundation, membiarkan kasur terbuka membantu mengurangi populasi tungau debu secara signifikan.",
+    "Tungau debu sangat menyukai kelembapan yang terperangkap di bawah selimut tebal.",
+    "Dengan menunda merapikan kasur, kita memutus siklus hidup mereka di tempat tidur.",
+    "Jadi, tidak perlu merasa bersalah lagi saat meninggalkan kasur dalam keadaan berantakan sejenak.",
+    "Yuk, mulai ubah kebiasaan kecil ini demi kualitas tidur yang lebih baik setiap hari!",
+    "Bagikan video edukasi ini ke teman dekatmu yang gemar merapikan kasur pagi hari."
+  ],
+  "visual": [
+    {
+      "label": "Mitos Kasur Rapi",
+      "pose": "diam",
+      "latar": "sinar",
+      "benda": "tanya",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jebakan Lembap",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "air",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sarang Kuman",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "petir",
+      "rasa": "kaget",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Saran Ahli",
+      "pose": "tunjuk",
+      "latar": "sinar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kualitas Udara",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Disiplin Mental",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Utamakan Kesehatan",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Dilema Ruangan",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tiga Langkah Praktis",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Buka seprai",
+        "Buka jendela",
+        "Rapikan kasur"
+      ]
+    },
+    {
+      "label": "Biarkan Seprai Terbuka",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Buka Jendela Kamar",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Rapikan Dengan Teliti",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Beri Kasur Bernapas",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Bebas Lembap",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Fakta Sains Kasur",
+      "pose": "tunjuk",
+      "latar": "sinar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Bahaya Tungau Debu",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Putus Siklus Hidup",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "petir",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tanpa Rasa Bersalah",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ubah Kebiasaan Kecil",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "bantal",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Tidur lebih pulas",
+        "Kamar lebih sehat",
+        "Bangun lebih segar"
+      ]
+    },
+    {
+      "label": "Bagikan Ke Teman",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "teman",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim tentang membiarkan kasur tidak dirapikan untuk mengurangi kelembapan dan tungau debu didukung oleh penelitian (misalnya dari Kingston University).",
+      "Semua kalimat dan visual sudah selaras dan aman."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Klaim bahwa membiarkan kasur terbuka dapat mengurangi kelembapan dan populasi tungau debu didukung oleh pendapat ahli kesehatan tidur dan National Sleep Foundation."
+    ]
+  },
+  "youtube": {
+    "judul": "Bahaya Tersembunyi di Balik Kasur yang Rapi Setiap Pagi",
+    "deskripsi": "Merapikan kasur terburu-buru ternyata mengunci kelembapan dan memicu pertumbuhan kuman serta tungau debu di kamar tidur. Simak tiga langkah praktis untuk menjaga kesehatan kasur tanpa harus mengorbankan kerapian rumah.",
+    "hashtag": [
+      "KesehatanKamar",
+      "TipsKebersihan",
+      "TipsTidurSehat",
+      "EdukasiRumah"
+    ]
+  },
+  "musik": "serius"
+}

@@ -2,27 +2,27 @@
   "rapat": [
     {
       "siapa": "perencana",
-      "teks": "Pesan sudah pas, tambahkan detail kalender meja agar makin jelas."
+      "teks": "Transisi antar poin solusi kurang mulus, perlu ditambah teks penghubung."
     },
     {
       "siapa": "penulis",
-      "teks": "Transisi narasi agak kaku, mari buat lebih mengalir natural nanti."
+      "teks": "Pilihan kata di bagian tengah terlalu kaku, ayo buat lebih santai."
     },
     {
       "siapa": "editor",
-      "teks": "Pacing visual pas, cukup pertajam perpindahan antar scene selanjutnya."
+      "teks": "Pacing potongan klip di bagian fakta sains terasa terlalu cepat."
     },
     {
       "siapa": "sutradara",
-      "teks": "Akting talent kurang ekspresif, perbanyak senyum sumringah di scene akhir."
+      "teks": "Arah pandang talent saat menunjuk buku panduan kurang pas kamera."
     },
     {
       "siapa": "animator",
-      "teks": "Efek coretan kalender kurang dinamis, mari buat animasinya lebih hidup."
+      "teks": "Gerakan objek jam dan petir kurang halus, perlu diperjelas detailnya."
     },
     {
       "siapa": "pemeriksa",
-      "teks": "Durasi aman, pastikan semua instruksi visual konsisten tanpa ada yang terlewat."
+      "teks": "Referensi sumber National Sleep Foundation perlu diperjelas pada teks layar."
     }
   ],
   "pelajaran": [
