@@ -47,6 +47,8 @@ GAYA_SUARA = ("Bacakan teks berikut dalam bahasa Indonesia dengan gaya ceria, sa
 
 def minta_suara(teks):
     import urllib.request, urllib.error, base64, time, wave
+    if os.path.exists("narasi.wav"):
+        return True      # render ulang memakai suara yang sama
     kunci = os.environ.get("GEMINI_API_KEY")
     if not kunci:
         print("GEMINI_API_KEY tidak ada di render.yml", flush=True)
@@ -387,10 +389,16 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
         if tuju:
             siku, tangan = [tuple(a+(b-a)*u for a, b in zip(p, q)) for p, q in zip((siku, tangan), tuju)]
         lengan.append((bahu, siku, tangan))
-    for bahu, siku, tangan in lengan:        # garis luar lengan atas, di belakang badan
-        d.line([bahu, siku], fill=G, width=48)
-        for px, py in (bahu, siku):
-            d.ellipse([px-24, py-24, px+24, py+24], G)
+    def lengkung(bahu, siku, tangan):
+        c = [siku[n]+(siku[n]-(bahu[n]+tangan[n])/2)*0.7 for n in (0, 1)]
+        return [tuple((1-u)**2*bahu[n] + 2*(1-u)*u*c[n] + u*u*tangan[n] for n in (0, 1))
+                for u in (q/40 for q in range(41))]
+    def bulat(titik, jari, warna):
+        for (px, py), rr in zip(titik, jari):
+            d.ellipse([px-rr, py-rr, px+rr, py+rr], warna)
+    jalur = [lengkung(*l) for l in lengan]
+    for p in jalur:                          # garis luar, di belakang badan
+        bulat(p, [24-6*q/40+6 for q in range(41)], G)
     d.rounded_rectangle([x-92, y+52, x+92, y+262], 48, gelap, G, 8)     # jaket + bayangan
     d.rounded_rectangle([x-80, y+60, x+80, y+240], 42, baju)
     for j, yy in enumerate(range(y+74, y+228, 13)):
@@ -400,14 +408,14 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
     for k in (-1, 1):
         d.line([(x+k*20, y+88), (x+k*24, y+142)], fill="white", width=7)
     d.rounded_rectangle([x-55, y+178, x+55, y+232], 20, gelap, G, 6)
-    for bahu, siku, tangan in lengan:
-        d.line([siku, tangan], fill=G, width=42)
-        d.line([bahu, siku], fill=baju, width=34)
-        for px, py in (bahu, siku):
-            d.ellipse([px-17, py-17, px+17, py+17], baju)
-        d.line([siku, tangan], fill=kulit, width=28)
+    for (bahu, siku, tangan), p in zip(lengan, jalur):
+        tebal = [22-7*q/40 for q in range(41)]
+        bulat(p[14:], [r+6 for r in tebal[14:]], G)
+        bulat(p[:29], tebal[:29], baju)      # lengan jaket
+        bulat(p[29:], tebal[29:], kulit)
+        bulat(p[27:30], [tebal[28]+3]*3, gelap)   # manset
         hx, hy = tangan
-        d.ellipse([hx-24, hy-24, hx+24, hy+24], kulit, G, 6)
+        d.ellipse([hx-22, hy-22, hx+22, hy+22], kulit, G, 6)
     if pose == "angkat":
         by = tangan[1]
         d.line([(x-245, by), (x+245, by)], fill=G, width=18)
@@ -697,6 +705,15 @@ def gambar(t, durasi, teks, v, warna):
         tempel(posisi_x+geser, besar, t, v.get("pose"), int(t*8) % 2 if v.get("pose") != "dengar" else 0,
                rasa=v.get("rasa_", v.get("rasa", "")))
     d = ImageDraw.Draw(im, "RGBA")
+    if v.get("tirai"):
+        for i in range(8):
+            d.rounded_rectangle([60+i*75, 668+(i % 2)*8, 142+i*75, 1045], 34,
+                                "#5FB8D6" if i % 2 else "#7FD0E8", "#1B1B2A", 5)
+        d.line([(40, 668), (680, 668)], fill="#8A97A8", width=14)
+        for i in range(12):
+            bx, br_ = 90+i*52, 16+i % 3*9
+            by_ = 670+int(math.sin(t*3+i)*5)
+            d.ellipse([bx-br_, by_-br_, bx+br_, by_+br_], "white", "#9CCFDB", 4)
     if v.get("pose") == "belajar":
         for x_ in (80, 610):
             d.rectangle([x_, 850, x_+30, 1010], "#6E452C", G, 5)
@@ -992,12 +1009,72 @@ for n, (teks, v) in enumerate(zip(kalimat, visual)):
 
 from lapor import lapor
 lapor("render", "studio", "merekam suara Puck", 2)
+def cek_visual():
+    """Gambar satu cuplikan tiap adegan, lalu minta Gemini mengganti yang tidak cocok."""
+    import base64, io, urllib.request
+    kunci = os.environ.get("GEMINI_API_KEY")
+    if not kunci:
+        return
+    boleh = {"latar": "sinar kamar sekolah kantor kamar_mandi halaman otak_besar taman dapur kafe perpustakaan ruang_tamu kota bintang pohon_apel".split(),
+             "pose": "diam tunjuk senang pikir lemas duduk jalan baca belajar minum".split(),
+             "benda": "kosong gelas botol kue laptop hp buku jam air otak lampu kopi headphone catatan target".split()}
+    ganti_ = 0
+    for awal in range(0, len(kalimat), 6):
+        bagian = [{"text": "Ini cuplikan adegan video kartun. Untuk adegan yang gambarnya BERTENTANGAN atau tidak nyambung "
+            "dengan kalimatnya, balas pengganti. Pilihan sah: " + json.dumps(boleh) +
+            '. Balas array JSON [{"n": nomor, "latar": "...", "pose": "...", "benda": "..."}]; array kosong jika semua cocok.'}]
+        for n in range(awal, min(awal+6, len(kalimat))):
+            v = visual[n]
+            v["_n"], v["_jml"] = n, len(kalimat)
+            buf = io.BytesIO()
+            gambar(1.6, 3.0, kalimat[n], v, WARNA[n % len(WARNA)]).resize((360, 640)).save(buf, "JPEG", quality=80)
+            bagian += [{"text": f"Adegan {n}: {kalimat[n]}"},
+                       {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}}]
+        try:
+            minta = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+                data=json.dumps({"contents": [{"parts": bagian}],
+                                 "generationConfig": {"responseMimeType": "application/json"}}).encode(),
+                headers={"x-goog-api-key": kunci, "Content-Type": "application/json"})
+            teks_ = json.load(urllib.request.urlopen(minta, timeout=90))["candidates"][0]["content"]["parts"][0]["text"]
+            for g in json.loads(teks_):
+                n = int(g.get("n", -1))
+                if awal <= n < min(awal+6, len(kalimat)) and not visual[n].get("tirai") and not visual[n].get("rebah"):
+                    for k_, sah in boleh.items():
+                        if g.get(k_) in sah:
+                            visual[n][k_] = g[k_]
+                    ganti_ += 1
+        except Exception as e:
+            print("Cek visual dilewati:", type(e).__name__, str(e)[:150])
+    print("Cek visual: adegan diperbaiki =", ganti_, flush=True)
+
+cek_visual()
+k_ = sum(map(ord, kalimat[0])) % len(WARNA)     # minus 4: urutan warna beda tiap video
+WARNA = WARNA[k_:] + WARNA[:k_]
 pakai_puck = potong_narasi(kalimat)
+# minus 10: suara tidak boleh berganti, lebih baik tidak jadi video
+if not pakai_puck and os.environ.get("WAJIB_PUCK") == "1":
+    sys.exit("Suara Puck gagal. Video tidak dibuat, dicoba lagi di jadwal berikutnya.")
 if not pakai_puck:
     print("PERINGATAN: memakai suara cadangan edge-tts", flush=True)
 if os.environ.get("GITHUB_STEP_SUMMARY"):
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
         f.write(f"Suara: {'Puck (Gemini)' if pakai_puck else 'CADANGAN edge-tts'}\n\n")
+
+for teks, v in zip(kalimat, visual):
+    kecil = teks.lower()
+    if v.get("daftar"):
+        v["angka"] = ""                       # angka tidak tertutup daftar
+    if v.get("pose") == "angkat" and not re.search(r"barbel|angkat beban|\bgym\b", kecil):
+        v["pose"] = "tunjuk"
+    if re.search(r"\bpagi\b|sepanjang hari|\bsiang\b", kecil) and v.get("latar") in ("kota", "bintang", "kamar"):
+        v["latar"] = "taman"
+    if re.search(r"\bmandi\b|shower|guyur", kecil):
+        v.update(latar="kamar_mandi", pose="diam", benda="kosong", benda_2="", teman="", daftar=[],
+                 rebah=False, tirai=True)
+
+for v in visual:      # perbaikan dari agent Kritikus menang atas aturan otomatis
+    if isinstance(v, dict) and isinstance(v.get("kunci"), dict):
+        v.update(v["kunci"])
 
 daftar = []
 for n, teks in enumerate(kalimat):

@@ -12,7 +12,8 @@ GAYA = open("SKILL.md", encoding="utf-8").read() if os.path.exists("SKILL.md") e
 
 from lapor import lapor, data as status
 
-CATATAN = json.load(open("catatan_rapat.json", encoding="utf-8"))["pelajaran"] if os.path.exists("catatan_rapat.json") else []
+CATATAN = [p for f in ("catatan_rapat.json", "catatan_kritikus.json") if os.path.exists(f)
+           for p in json.load(open(f, encoding="utf-8"))["pelajaran"]]
 
 def agent(peran, tugas, sebagai_json=False):
     awal = peran[:60].lower()
@@ -51,10 +52,14 @@ def rata(daftar_visual):   # model kadang membungkus: {"kalimat": ..., "visual":
     return hasil
 
 lama = [json.load(open(f, encoding="utf-8"))["judul"] for f in glob.glob("antrian/*.json")]
+FORMAT = ["cerita pengalaman seseorang", "mitos lawan fakta", "tanya lalu jawab", "tiga kesalahan umum",
+          "tantangan kecil 1 hari", "dialog dua teman"]
+bentuk = FORMAT[len(lama) % len(FORMAT)]
+STAT = json.load(open("statistik.json", encoding="utf-8")) if os.path.exists("statistik.json") else {}
 ide = agent("Kamu perencana YouTube Shorts. Pilih SATU ide baru yang aman dan bukan berita/politik. "
     'Hook maksimal 8 kata berupa situasi sehari-hari yang bikin penasaran. '
     'Balas JSON {"judul": "...", "kerangka": "hook, cerita contoh, masalah, penjelasan, sisi lain, 3 langkah praktis, ringkasan, ajakan"}',
-    f"Bidang: {NICHE}\nJangan ulangi: {lama}", True)
+    f"Bidang: {NICHE}\nFormat video kali ini: {bentuk}. Buat hook dan alur sesuai format itu.\nPaling banyak ditonton: {STAT.get('terbaik')}\nPaling sedikit: {STAT.get('terburuk')}\nPelajari polanya, jangan menyalin judul. Jangan ulangi: {lama}", True)
 draf = agent("Kamu penulis voice-over bahasa Indonesia santai, kalimat pendek, 230 sampai 260 kata (sekitar 90 detik), berupa cerita yang mengalir tanpa mengulang. "
     "Jangan mengarang fakta atau angka. Balas narasinya saja.", json.dumps(ide, ensure_ascii=False))
 naskah = agent("Kamu editor. Perbaiki naskah agar jelas tanpa memendekkannya; panjang tetap 230 sampai 260 kata. Jangan menyatakan dugaan atau penyederhanaan ilmiah sebagai fakta; pakai kata sering atau bisa jadi. Hindari janji mutlak seperti pasti berhasil atau mustahil gagal, juga pada label. Balas narasi final saja, tanpa markdown.", draf)
