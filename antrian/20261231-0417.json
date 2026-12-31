@@ -1,0 +1,241 @@
+{
+  "judul": "Kenapa Menyendiri 10 Menit Bikin Kamu Lebih Produktif?",
+  "kalimat": [
+    "Pernah nggak, waktu duduk tanpa HP, kamu merasa bosan banget?",
+    "Tapi lama-kelamaan, pikiran yang tadinya ruwet bisa jernih sendiri.",
+    "Contoh nyatanya seperti saat Isaac Newton duduk di bawah pohon apel.",
+    "Tanpa gangguan, ide tentang gravitasi justru muncul di kepalanya.",
+    "Masalahnya, otak kita sering dibombardir informasi sepanjang hari.",
+    "Sampai-sampai kita kehabisan tenaga buat berpikir yang benar-benar dalam.",
+    "Padahal saat hening, otak bisa merapikan tumpukan informasi.",
+    "Otak pun jadi lebih siap memicu ide kreatif baru.",
+    "Tapi ingat ya, kalau terlalu lama sendirian, kamu bisa overthinking.",
+    "Jadi, kamu cuma butuh takaran yang pas setiap harinya.",
+    "Nggak susah kok buat mulai kebiasaan baik ini.",
+    "Coba lakukan tiga langkah praktis berikut secara berurutan:\nPertama, matikan HP kamu sekarang juga.",
+    "Kedua, cari tempat duduk yang paling tenang.",
+    "Ketiga, biarkan pikiran mengalir bebas tanpa gangguan apa pun.",
+    "Menyendiri sejenak itu bukan buang-buang waktu, ya.",
+    "Kebiasaan ini bisa jadi investasi fokus terbaik buat harimu.",
+    "Yuk, coba praktikkan sekarang juga dan rasakan bedanya!",
+    "Kapan terakhir kali kamu benar-benar menikmati sepi?",
+    "Tulis di kolom komentar, ya!"
+  ],
+  "visual": [
+    {
+      "label": "Bosan Tanpa HP",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pikiran Jernih",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kisah Newton",
+      "pose": "diam",
+      "latar": "taman",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ide Gravitasi",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Info Beruntun",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "marah",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kehabisan Tenaga",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "baterai_habis",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Merapikan Informasi",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ide Kreatif",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Bahaya Overthinking",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Takaran Pas",
+      "pose": "angkat",
+      "latar": "taman",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kebiasaan Baik",
+      "pose": "senang",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tiga Langkah",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Matikan HP",
+        "Cari tempat tenang",
+        "Biarkan mengalir"
+      ]
+    },
+    {
+      "label": "Tempat Tenang",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pikiran Mengalir",
+      "pose": "diam",
+      "latar": "taman",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Bukan Buang Waktu",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Investasi Fokus",
+      "pose": "tunjuk",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Praktikkan Sekarang",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Menikmati Sepi",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kolom Komentar",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Klaim tentang Isaac Newton menemukan gravitasi saat duduk di bawah pohon apel adalah anekdot populer, namun secara ilmiah proses penemuan hukum gravitasi universal berlangsung lebih kompleks dan bertahap, bukan sekadar 'ide yang muncul spontan' dalam satu momen hening."
+    ]
+  },
+  "youtube": {
+    "judul": "Manfaat Menjauhkan HP Sejenak untuk Menjernihkan Pikiran",
+    "deskripsi": "Mengambil jeda dari gawai dapat membantu pikiran lebih tenang dan memicu kreativitas. Simak cara sederhana untuk melatih kebiasaan hening setiap hari.",
+    "hashtag": [
+      "fokus",
+      "produktivitas",
+      "kesehatanmental",
+      "dirisendiri"
+    ]
+  },
+  "musik": "tenang"
+}

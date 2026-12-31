@@ -1,0 +1,36 @@
+{
+  "rapat": [
+    {
+      "siapa": "perencana",
+      "teks": "Durasi terlalu panjang, nanti penonton bosan. Kurangi adegan tidak penting."
+    },
+    {
+      "siapa": "penulis",
+      "teks": "Bagian Newton kurang akurat, ganti saja dengan contoh sehari-hari."
+    },
+    {
+      "siapa": "editor",
+      "teks": "Transisi kamera masuk dan keluar terlalu monoton, variasikan lagi."
+    },
+    {
+      "siapa": "sutradara",
+      "teks": "Pose karakter di kamar kurang natural, buat lebih santai."
+    },
+    {
+      "siapa": "animator",
+      "teks": "Aset baterai habis kurang jelas, perjelas visualnya di layar."
+    },
+    {
+      "siapa": "pemeriksa",
+      "teks": "Validasi fakta sejarah kurang pas, pastikan riset lebih teliti."
+    }
+  ],
+  "pelajaran": [
+    "Jaga durasi video tetap singkat dan padat agar penonton tidak bosan.",
+    "Pastikan fakta sejarah atau kisah tokoh divalidasi dengan benar.",
+    "Variasikan jenis transisi kamera agar visual lebih dinamis.",
+    "Gunakan ekspresi dan pose karakter yang natural sesuai emosi.",
+    "Perjelas visual aset animasi agar mudah dipahami penonton.",
+    "Pertahankan panggil 3 langkah praktis karena sangat mudah dicerna."
+  ]
+}
