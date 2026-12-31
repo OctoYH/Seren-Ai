@@ -2,27 +2,27 @@
   "rapat": [
     {
       "siapa": "perencana",
-      "teks": "Durasi sudah pas, tapi transisi antar poin bisa lebih mulus lagi."
+      "teks": "Pesan sudah kuat, perlu tambah referensi waktu makan siang."
     },
     {
       "siapa": "penulis",
-      "teks": "Kalimat pembuka kurang nendang, tambahkan pertanyaan yang lebih relate ke penonton."
+      "teks": "Transisi antar kalimat terasa agak cepat, perhalus alurnya."
     },
     {
       "siapa": "editor",
-      "teks": "Potongan gambar terlalu cepat, perlu ditambah durasi diam agar lebih nyaman."
+      "teks": "Pergerakan kamera di scene awal kurang halus, perbaiki."
     },
     {
       "siapa": "sutradara",
-      "teks": "Ekspresi pemain kurang bervariasi di adegan tengah, arahkan jadi lebih antusias."
+      "teks": "Pose talent kurang bervariasi, perjelas ekspresi bingung."
     },
     {
       "siapa": "animator",
-      "teks": "Efek transisi teks masih kaku, perhalus gerakan masuknya objek visual."
+      "teks": "Aset jam di scene delapan kurang jelas, perbesar sedikit."
     },
     {
       "siapa": "pemeriksa",
-      "teks": "Pastikan tidak ada instruksi durasi yang dilanggar saat revisi nanti."
+      "teks": "Ada sedikit inkonsistensi latar belakang, seragamkan warnanya."
     }
   ],
   "pelajaran": [

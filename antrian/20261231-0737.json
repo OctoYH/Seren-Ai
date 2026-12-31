@@ -1,0 +1,278 @@
+{
+  "judul": "Kenapa Mengunyah Makanan Perlahan Bikin Cepat Kenyang?",
+  "kalimat": [
+    "Pernahkah kamu merasa masih lapar padahal baru saja selesai makan?",
+    "Coba ingat kejadian kemarin waktu jam makan siang di kantor.",
+    "Temanmu makan sangat cepat dan habis dalam lima menit saja.",
+    "Anehnya, dia masih merasa lapar dan mau ambil porsi kedua tambahan.",
+    "Padahal perutnya sebenarnya sudah terisi penuh oleh makanan tadi.",
+    "Kenapa hal itu bisa terjadi pada tubuh kita?",
+    "Ternyata otak butuh waktu untuk merespons sinyal kenyang dari perut kita.",
+    "Butuh waktu sekitar dua puluh menit sampai otak kita benar-benar paham.",
+    "Kalau kamu makan terlalu cepat, sinyal itu belum sempat dikirimkan secara sempurna.",
+    "Akibatnya, kamu bisa makan berlebihan tanpa sadar sama sekali saat itu.",
+    "Sebaliknya, mengunyah makanan lebih lama bisa memberi banyak manfaat bagi kesehatan.",
+    "Proses ini bisa membantu tubuh mengenali rasa kenyang secara alami.",
+    "Selain itu, makan terburu-buru bikin penyerapan nutrisi dalam tubuh jadi kurang optimal.",
+    "Pencernaan juga harus bekerja jauh lebih keras dari biasanya setiap hari.",
+    "Tenang saja, ada tiga langkah praktis yang bisa kamu coba sekarang juga.",
+    "Pertama, letakkan sendok di atas piring pada setiap suapan makananmu.",
+    "Kedua, hitung sekitar dua puluh kali kunyahan sebelum kamu menelannya.",
+    "Ketiga, benar-benar nikmati rasa makanan yang ada di dalam mulutmu itu.",
+    "Secara keseluruhan, makan perlahan bisa bantu kendalikan porsi dan berat badanmu.",
+    "Kebiasaan sederhana ini sering menjaga kesehatan lambung dalam jangka panjang.",
+    "Yuk, coba praktikkan tips ini di jam makan siangmu hari ini!",
+    "Tulis di kolom komentar ya, berapa lama biasanya kamu menghabiskan makanan?"
+  ],
+  "visual": [
+    {
+      "label": "KENYANG ATAU LAPAR",
+      "pose": "pikir",
+      "latar": "sinar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "MAKAN KILAT",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "PORSI KEDUA",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "MASIH NYARI MAKAN",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "PERUT PENUH",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "KOK BISA",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "SINYAL OTAK",
+      "pose": "senang",
+      "latar": "hijau",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "20 MENIT",
+      "pose": "pikir",
+      "latar": "hijau",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BELUM TERKIRIM",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "MAKAN TERUS",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "KUNYAH PELAN",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "KENYANG ALAMI",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "NUTRISI DROP",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "baterai_habis",
+      "rasa": "marah",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "PENCERNAAN KERAS",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "3 LANGKAH MUDAH",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Letakkan sendok",
+        "Hitung kunyahan",
+        "Nikmati rasa"
+      ]
+    },
+    {
+      "label": "1. LETAKKAN SENDOK",
+      "pose": "angkat",
+      "latar": "sekolah",
+      "benda": "botol",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "2. HITUNG KUNYAHAN",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "3. NIKMATI RASA",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "KENDALI PORSI",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "botol",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "kendalikan porsi",
+        "atur berat badan"
+      ]
+    },
+    {
+      "label": "LAMBUNG SEHAT",
+      "pose": "tunjuk",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "jaga kesehatan",
+        "lambung kuat"
+      ]
+    },
+    {
+      "label": "YUK PRAKTIKKAN",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "TULIS KOMENTAR",
+      "pose": "main_hp",
+      "latar": "kantor",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Kenapa Masih Lapar Padahal Baru Selesai Makan?",
+    "deskripsi": "Otak butuh waktu sekitar dua puluh menit untuk merespons sinyal kenyang dari perut kita. Pelajari tiga langkah praktis agar kamu bisa mengendalikan porsi makan dan menjaga kesehatan pencernaan.",
+    "hashtag": [
+      "TipsSehat",
+      "PolaMakan",
+      "KesehatanPencernaan",
+      "MakanPelan"
+    ]
+  },
+  "musik": "tenang"
+}
