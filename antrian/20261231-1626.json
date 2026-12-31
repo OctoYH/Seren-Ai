@@ -1,0 +1,284 @@
+{
+  "judul": "Kenapa Menatap Jendela 5 Menit Bikin Mata Tenang?",
+  "kalimat": [
+    "Pernah nggak, mata kamu terasa berat banget pas kerja?",
+    "Padahal baru buka laptop sebentar.",
+    "Coba deh bayangin situasi nyata ini di meja kantormu.",
+    "Kamu natap layar dokumen seharian penuh tanpa henti.",
+    "Tiba-tiba kepala pusing dan mata pegel luar biasa.",
+    "Banyak orang ngira itu karena kurang tidur semalam.",
+    "Padahal otot mata kita sering kali lagi tegang.",
+    "Jawabannya bisa jadi sesimpel istirahat sejenak dari layar.",
+    "Cukup tatap pemandangan luar lewat jendela selama beberapa menit saja.",
+    "Kenapa hal itu bisa terjadi pada mata kita?",
+    "Karena otot lensa mata sering butuh istirahat dari fokus jarak dekat.",
+    "Saat kamu lihat pemandangan jauh, otot itu bisa rileks sendiri secara alami.",
+    "Sebagai contoh nyata, kamu bisa melihat gedung tinggi seberang jalan kantor.",
+    "Tapi bukan berarti bebas risiko kalau kamu kebablasan melakukannya.",
+    "Kalau terlalu lama ngelamun di jendela, pekerjaan kantor malah bisa keteteran.",
+    "Makanya, kamu bisa coba tiga langkah praktis ini untuk mengatasinya.",
+    "Pertama, pasang alarm pengingat setiap satu jam waktu kerja.",
+    "Kedua, arahkan pandangan ke objek paling jauh di luar ruangan.",
+    "Ketiga, kedipkan mata perlahan sambil tarik napas dalam-dalam.",
+    "Intinya, mengambil jeda sebentar bisa jadi cara menjaga fokus.",
+    "Tindakan kecil itu sering bisa menjadi cara pintar jaga kesehatan mata kita.",
+    "Pernah coba cara sederhana ini juga sebelumnya di kantor?",
+    "Coba tulis pengalaman kamu di kolom komentar bawah, ya!"
+  ],
+  "visual": [
+    {
+      "label": "Mata Lelah",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Baru Mulai",
+      "pose": "kaget",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "kaget",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Suasana Kantor",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Non-Stop",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pusing Kepala",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "petir",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Mitos Tidur",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otot Tegang",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Solusi Mudah",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Lihat Jendela",
+      "pose": "tunjuk",
+      "latar": "taman",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Fakta Unik",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Fokus Dekat",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otot Rileks",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Gedung Tinggi",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "jendela",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tetap Hati-hati",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pekerjaan Menumpuk",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "kaget",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "3 Langkah Praktis",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "pasang alarm",
+        "lihat jauh",
+        "kedip pelan"
+      ]
+    },
+    {
+      "label": "Pasang Alarm",
+      "pose": "angkat",
+      "latar": "kantor",
+      "benda": "jam",
+      "rasa": "senang",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Lihat Jauh",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "jendela",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tarik Napas",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "air",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jaga Fokus",
+      "pose": "senang",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kesehatan Mata",
+      "pose": "angkat",
+      "latar": "taman",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kantor Nyaman",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "jam",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Tulis Komentar",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": false,
+    "catatan": [
+      "Narasi bersifat informatif, persuasif, dan membagikan tips kesehatan umum tanpa menyertakan klaim medis mutlak, angka tanpa dasar, atau saran yang membahayakan kesehatan."
+    ]
+  },
+  "youtube": {
+    "judul": "Mata Berat Saat Kerja? Ini Cara Mengatasinya",
+    "deskripsi": "Otot mata yang tegang karena menatap layar seharian bisa diatasi dengan istirahat sejenak melihat pemandangan luar. Simak tiga langkah praktis menjaga kesehatan mata tanpa harus mengganggu pekerjaan kantor Anda.",
+    "hashtag": [
+      "kesehatanmata",
+      "tipsbekerja",
+      "istirahatsejenak"
+    ]
+  },
+  "musik": "tenang"
+}

@@ -2,27 +2,27 @@
   "rapat": [
     {
       "siapa": "perencana",
-      "teks": "Alur transisi ide kurang mengalir, perbaiki struktur poin solusinya."
+      "teks": "Topik kesehatan mata sudah pas, perlu perjelas transisi antar adegan."
     },
     {
       "siapa": "penulis",
-      "teks": "Kalimat awal terlalu panjang, buat lebih pendek dan menohok."
+      "teks": "Kalimat pembuka kurang menggigit, perbanyak pertanyaan retoris awal video."
     },
     {
       "siapa": "editor",
-      "teks": "Transisi antar adegan kurang halus, tambahkan efek cross dissolve."
+      "teks": "Transisi teks terlalu kaku, perhalus efek perpindahan antar adegan."
     },
     {
       "siapa": "sutradara",
-      "teks": "Ekspresi talent kurang kaget di awal, minta lebih ekspresif."
+      "teks": "Variasi ekspresi talent kurang dinamis, arahkan emosi lebih natural."
     },
     {
       "siapa": "animator",
-      "teks": "Gerakan teks poin tiga terlalu cepat, perlambat sedikit durasinya."
+      "teks": "Label visual objek kurang sinkron, sesuaikan animasi dengan naskah."
     },
     {
       "siapa": "pemeriksa",
-      "teks": "Ada typo kecil di visual latar hijau, segera direvisi."
+      "teks": "Aturan durasi sudah aman, cek ulang instruksi visual sebelum produksi."
     }
   ],
   "pelajaran": [
