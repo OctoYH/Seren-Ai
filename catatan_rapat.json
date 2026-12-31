@@ -2,27 +2,27 @@
   "rapat": [
     {
       "siapa": "perencana",
-      "teks": "Peluang topik kurang dieksplor, tambahkan riset tambahan tentang suhu air."
+      "teks": "Pesan sudah pas, tambahkan detail transisi adegan kamar tidur."
     },
     {
       "siapa": "penulis",
-      "teks": "Transisi antar kalimat kurang mulus, perlu perhalus alur narasi."
+      "teks": "Dialog terlalu padat, buat lebih mengalir natural tanpa ubah durasi."
     },
     {
       "siapa": "editor",
-      "teks": "Pacing terlalu lambat, tambahkan variasi kecepatan potongan video."
+      "teks": "Transisi antar adegan kurang halus, perhalus cut-nya agar nyaman ditonton."
     },
     {
       "siapa": "sutradara",
-      "teks": "Arah gerak kamera kurang dinamis, perbanyak sudut pandang menarik."
+      "teks": "Variasi gerak kamera perlu ditambah agar visual semakin dinamis."
     },
     {
       "siapa": "animator",
-      "teks": "Gerakan objek air kurang natural, perhalus efek visual cipratan."
+      "teks": "Animasi teks poin tiga langkah perlu diperjelas gerakannya."
     },
     {
       "siapa": "pemeriksa",
-      "teks": "Ada istilah medis yang kurang tepat, perbaiki istilah relaksasi."
+      "teks": "Fakta ilmiah sudah valid, pastikan visual pendukungnya selaras."
     }
   ],
   "pelajaran": [

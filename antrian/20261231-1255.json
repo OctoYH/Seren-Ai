@@ -1,0 +1,323 @@
+{
+  "judul": "Kenapa Menyimpan HP di Ruang Tamu Bikin Tidur Nyenyak?",
+  "kalimat": [
+    "Pernah nggak, tidur rasanya nggak nyenyak padahal sudah lama di kasur?",
+    "Coba ingat-ingat lagi sekarang.",
+    "Biasanya HP ada di sebelah bantal, kan?",
+    "Itu kebiasaan buruk yang sering kita lakuin tiap malam.",
+    "Anggik juga dulu sering begitu.",
+    "Tiap mau tidur, tangannya masih sibuk scroll layar.",
+    "Padahal matanya sudah berat banget rasanya.",
+    "Katanya, sebentar lagi kok, cuma lihat berita.",
+    "Tapi kenyataannya malah kebablasan sampai pagi.",
+    "Akibatnya, pagi-pagi badan jadi lemas dan kepala pusing.",
+    "Susah fokus waktu kerja di kantor atau kampus.",
+    "Padahal cahaya layar bisa jadi bikin otak kita bingung.",
+    "Otak mengira hari masih siang, makanya susah istirahat dengan tenang.",
+    "Padahal solusinya bisa dibilang gampang banget.",
+    "Cukup simpan HP di ruang tamu sebelum masuk kamar.",
+    "Ada tiga langkah praktis buat kamu coba malam ini.",
+    "Pertama, matikan data seluler satu jam sebelum tidur.",
+    "Kedua, taruh HP di atas meja ruang tamu.",
+    "Ketiga, pakai jam beker biasa kalau butuh alarm pagi.",
+    "Berdasarkan riset National Sleep Foundation, menjauhkan gawai terbukti ampuh meningkatkan kualitas istirahat.",
+    "Tidur jadi bisa lebih lelap tanpa gangguan notifikasi.",
+    "Pikiran lebih tenang, badan juga segar esok hari.",
+    "Durasi istirahat yang cukup sangat penting agar kesehatan tubuh tetap terjaga dengan baik setiap hari.",
+    "Yuk, biasakan mulai malam ini juga!",
+    "Tulis di kolom komentar, di mana biasanya kamu taruh HP sebelum tidur?",
+    "Jangan lupa bagikan video ini ke temanmu yang suka main HP sampai pagi agar mereka juga tahu manfaat baiknya untuk kesehatan kita semua!"
+  ],
+  "visual": [
+    {
+      "label": "Tidur Gelisah",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kebiasaan Buruk",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Scroll Malam",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Mata Berat",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kebablasan Pagi",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Badan Lemas",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Mata Berat",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Berita Malam",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kebablasan Pagi",
+      "pose": "kaget",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Badan Lemas",
+      "pose": "lemas",
+      "latar": "sekolah",
+      "benda": "kosong",
+      "rasa": "marah",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kurang Fokus",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Bingung",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Cahaya layar",
+        "Otak bingung",
+        "Susah tidur"
+      ]
+    },
+    {
+      "label": "Otak Bingung",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Solusi Gampang",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Simpan HP",
+      "pose": "angkat",
+      "latar": "tamu",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tiga Langkah",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "matikan data",
+        "taruh hp",
+        "pakai beker"
+      ]
+    },
+    {
+      "label": "Matikan Data",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "baterai_habis",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Taruh HP",
+      "pose": "diam",
+      "latar": "halaman",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jam Beker",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Riset Tidur",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tidur Lebat",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tubuh Bugar",
+      "pose": "angkat",
+      "latar": "taman",
+      "benda": "baterai_isi",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Mulai Malam Ini",
+      "pose": "tunjuk",
+      "latar": "sinar",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Bagikan Video",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Tidur Gelisah",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kebiasaan Buruk",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Klaim mengenai efek cahaya layar terhadap kebingungan otak dan gangguan tidur didukung oleh konsensus ilmiah umum.",
+      "Rujukan ke National Sleep Foundation mengenai dampak menjauhkan gawai terhadap kualitas tidur adalah wajar dan umum dalam literatur kesehatan tidur."
+    ]
+  },
+  "youtube": {
+    "judul": "Kenapa Tidur Sering Tidak Nyenyak Padahal Sudah Lama?",
+    "deskripsi": "Kebiasaan bermain HP sebelum tidur sering kali membuat kualitas istirahat malam menjadi terganggu dan badan lemas keesokan harinya. Kenali tiga langkah praktis menjauhkan gawai agar tubuh kembali segar setiap pagi.",
+    "hashtag": [
+      "tidurnyenyak",
+      "kesehatan",
+      "tipssehat",
+      "kebiasaanbaik"
+    ]
+  },
+  "musik": "tenang"
+}
