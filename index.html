@@ -4,14 +4,14 @@
 body{margin:0;background:#1d2436;color:#eef;font:14px system-ui,sans-serif}
 header,main{max-width:1100px;margin:auto;padding:8px}h2{margin:4px 0}
 button{font:inherit;font-weight:700;padding:8px 12px;border:0;border-radius:20px;margin:3px;background:#2ee6a6;color:#053;cursor:pointer}
-canvas{width:100%;display:block}#w{overflow:hidden;border-radius:14px}#log{background:#10141f;padding:10px;border-radius:10px;white-space:pre-wrap;font:12px monospace}
+canvas{width:100%;display:block}#w{overflow:hidden;border-radius:14px;max-width:calc(80vh * 1.25);margin:auto}a#unduh{display:inline-block;font-weight:700;padding:8px 12px;border-radius:20px;margin:3px;background:#2ee6a6;color:#053;text-decoration:none}#log{background:#10141f;padding:10px;border-radius:10px;white-space:pre-wrap;font:12px monospace}
 </style>
 <header><h2>🏢 Kantor Tim Shorts</h2>
-<button onclick="open(`https://github.com/${REPO}/tree/siap_upload/siap_upload`)">📥 Siap Upload</button>
+<a id="unduh" target="_blank" rel="noopener">📥 Siap Upload</a>
 <button onclick="kunci()">⚡ Pantau langsung</button><div id="info">Memuat…</div></header>
 <main><div id="w"><canvas id="c" width="2200" height="1760"></canvas></div><div id="log"></div></main>
 <script>
-const REPO="OctoYH/tim-shorts",g=c.getContext("2d"),TW=40,TH=20,OX=490,OY=150;
+const REPO=location.hostname.endsWith(".github.io")?location.hostname.split(".")[0]+"/"+location.pathname.split("/")[1]:"OctoYH/seren-ai",g=c.getContext("2d"),TW=40,TH=20,OX=490,OY=150;
 const P=(u,v,z=0)=>[OX+(u-v)*TW,OY+(u+v)*TH-z];
 function poli(p,f,s="#2b2330"){g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fillStyle=f;g.fill();if(s){g.strokeStyle=s;g.lineWidth=1.5;g.stroke()}}
 const gelap=(h,k)=>"#"+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*k).toString(16).padStart(2,"0")).join("");
@@ -30,7 +30,7 @@ kesal:["Model AI-nya sibuk lagi, {n}!","Siapa yang habisin kopiku?"],bingung:["{
 const BALAS={senang:["Hehe, makasih!","Setuju banget!"],semangat:["Ayo, jangan kasih kendor!","Siap, aku ikut!"],santai:["Santai dulu, nanti juga beres.","Boleh, sambil ngopi ya."],
 ngantuk:["Hah? Apa tadi?","Aku juga ngantuk..."],kesal:["Nanti dulu, lagi bete.","Sabar, tarik napas."],bingung:["Hmm, aku juga belum yakin.","Coba tanya Pemeriksa deh."]};
 const TUTUP=["Oke deh 👍","Haha, bisa aja.","Lanjut nanti ya!","Deal!"];
-function moodBaru(a){a.mood=S.keadaan=="gagal"&&!contoh?acak(["kesal","bingung"]):a.mode=="santai"?acak(["senang","santai","semangat"]):acak(Object.keys(BUKA));a.moodT=25+Math.random()*30}
+function moodBaru(a){a.mood=S.keadaan=="gagal"&&!contoh?acak(["kesal","bingung"]):a.mode=="santai"?acak(["senang","santai","semangat"]):acak(["senang","senang","santai","santai","semangat","semangat","ngantuk","bingung","kesal"]);a.moodT=25+Math.random()*30}
 function bicara(dt){
  A.forEach(a=>{a.moodT-=dt;if(!(a.moodT>0))moodBaru(a);if(a.mode=="tugas")a.mood="fokus";else if(a.mood=="fokus")moodBaru(a)});
  if(obrol){const[x,y]=obrol.p;if(x.mode=="tugas"||y.mode=="tugas"){obrol=null;return}
@@ -197,8 +197,9 @@ let lalu=0;function putar(ms){const dt=Math.min(.05,(ms-lalu)/1000);lalu=ms;T+=d
 const tok=()=>{try{return localStorage.getItem("tok")||""}catch(e){return""}};
 function kunci(){const t=prompt("Tempel token GitHub (kosongkan untuk menghapus). Hanya disimpan di browser ini.");if(t!==null){try{localStorage.setItem("tok",t.trim())}catch(e){}muat()}}
 const gh=(p,o={})=>fetch(`https://api.github.com/repos/${REPO}/${p}`,{...o,cache:"no-store",headers:{Accept:o.raw?"application/vnd.github.raw+json":"application/vnd.github+json",...(tok()&&{Authorization:"Bearer "+tok()})}});
+unduh.href=`https://github.com/${REPO}/tree/siap_upload/siap_upload`;
 let jeda;async function muat(){clearTimeout(jeda);
- try{const r=await gh("contents/status.json?ref=status",{raw:1});if(r.ok){S=await r.json();info.textContent=(S.kerja=="render"?"Render video":"Buat naskah")+" · "+S.keadaan+" · "+new Date(S.waktu*1000).toLocaleTimeString("id")}else info.textContent=r.status==404?"Belum ada status.":"GitHub menolak ("+r.status+")."}catch(e){info.textContent="Tidak bisa terhubung."}
+ try{const r=await gh("contents/status.json?ref=status",{raw:1});if(r.ok){S=await r.json();info.textContent=({render:"Render video",rapat:"Rapat evaluasi"}[S.kerja]||"Buat naskah")+" · "+S.keadaan+" · "+new Date(S.waktu*1000).toLocaleTimeString("id")}else info.textContent=r.status==404?"Belum ada status.":"GitHub menolak ("+r.status+")."}catch(e){info.textContent="Tidak bisa terhubung."}
  log.textContent=(S.log||[]).slice().reverse().join("\n")||"Belum ada aktivitas.";jeda=setTimeout(muat,tok()?6000:65000)}
 muat();
 </script></html>

@@ -78,7 +78,9 @@ for putaran in range(2):   # naskah direvisi sesuai catatan, lalu diperiksa lagi
     cek_naskah = periksa_naskah(naskah)
 if not cek_naskah.get("layak", True):
     print("PERINGATAN: naskah masih perlu dicek manual:", cek_naskah.get("catatan"), flush=True)
-if len(naskah.split()) < 200:   # revisi bisa memendekkan naskah
+for ulang in range(3):   # revisi bisa memendekkan naskah
+    if len(naskah.split()) >= 210:
+        break
     naskah = agent("Kamu penulis. Panjangkan naskah menjadi 230 sampai 260 kata dengan contoh nyata, "
         "tanpa mengarang fakta atau klaim baru. Balas narasi saja.", naskah)
     cek_naskah = periksa_naskah(naskah)
