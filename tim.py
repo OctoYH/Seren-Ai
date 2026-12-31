@@ -17,6 +17,9 @@ CATATAN = [p for f in ("catatan_rapat.json", "catatan_kritikus.json") if os.path
 
 def agent(peran, tugas, sebagai_json=False):
     awal = peran[:60].lower()
+    if any(k in awal for k in ("penulis", "editor")):
+        peran += ("\nNarasi hanya membahas topik. Jangan pernah menyebut video ini, durasi, panjang, atau naskah. "
+                  "Jangan menyebut nama jurnal, penelitian, universitas, atau angka riset.")
     siapa = next((n for k, n in (("perencana", "perencana"), ("penulis", "penulis"), ("editor", "editor"),
         ("sutradara", "sutradara"), ("animator", "animator"), ("visual", "animator"), ("pemeriksa", "pemeriksa"),
         ("metadata", "editor"), ("musik", "sutradara")) if k in awal), "editor")
@@ -93,6 +96,8 @@ print("Jumlah kata:", len(naskah.split()), flush=True)
 arahan = agent("Kamu sutradara animasi 9:16. Beri arahan singkat emosi dan visual per kalimat.", naskah)
 
 kalimat = [k.strip() for k in re.split(r"(?<=[.!?])\s+", re.sub(r"[*_#`>]", "", naskah).strip()) if k.strip()]
+# saring kalimat yang membicarakan video itu sendiri
+kalimat = [k for k in kalimat if not re.search(r"(durasi|panjang)\w*\s+video|video\s+ini\s+(sengaja|dibuat|cukup)|sengaja\s+dibuat\s+panjang", k, re.I)]
 visual = []
 for awal in range(0, len(kalimat), 6):     # per 6 kalimat supaya tidak ada yang terlewat
     potong = kalimat[awal:awal+6]
