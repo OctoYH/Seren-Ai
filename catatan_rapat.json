@@ -2,27 +2,27 @@
   "rapat": [
     {
       "siapa": "perencana",
-      "teks": "Topik kesehatan mata sudah pas, perlu perjelas transisi antar adegan."
+      "teks": "Transisi antar poin kurang mulus, perlu ditambah kalimatpenghubung."
     },
     {
       "siapa": "penulis",
-      "teks": "Kalimat pembuka kurang menggigit, perbanyak pertanyaan retoris awal video."
+      "teks": "Kalimat terlalu panjang, mari kita buat lebih padat."
     },
     {
       "siapa": "editor",
-      "teks": "Transisi teks terlalu kaku, perhalus efek perpindahan antar adegan."
+      "teks": "Potongan gambar terlalu cepat, mari perlambat sedikit."
     },
     {
       "siapa": "sutradara",
-      "teks": "Variasi ekspresi talent kurang dinamis, arahkan emosi lebih natural."
+      "teks": "Ekspresi talent kurang santai, arahkan senyum lebih natural."
     },
     {
       "siapa": "animator",
-      "teks": "Label visual objek kurang sinkron, sesuaikan animasi dengan naskah."
+      "teks": "Gerakan objek otak kurang halus, perhalus animasinya."
     },
     {
       "siapa": "pemeriksa",
-      "teks": "Aturan durasi sudah aman, cek ulang instruksi visual sebelum produksi."
+      "teks": "Referensi ilmiah kurang spesifik, tambahkan sedikit detail."
     }
   ],
   "pelajaran": [
@@ -31,6 +31,6 @@
     "Variasikan ekspresi talent agar visual tidak terasa membosankan.",
     "Perhalus efek transisi teks dan objek agar enak dilihat mata.",
     "Pastikan instruksi visual selaras dengan emosi pada naskah cerita.",
-    "Cek kembali aturan teknis sebelum naskah dikirim ke tahap produksi."
+    "Sertakan referensi ilmiah yang lebih spesifik untuk memperkuat argumen."
   ]
 }

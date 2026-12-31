@@ -1,0 +1,269 @@
+{
+  "judul": "Kenapa Menyapu Lantai 5 Menit Bikin Pikiran Tenang?",
+  "kalimat": [
+    "Pernahkah kamu merasa pikiran mendadak tenang saat menyapu lantai?",
+    "Bayangkan saat kamu sedang stres berat dengan tugas kuliah.",
+    "Lalu kamu memutuskan menyapu kamar selama lima menit saja.",
+    "Masalahnya, kita sering menganggap pekerjaan rumah sebagai beban harian yang melelahkan.",
+    "Padahal bisa jadi ada mekanisme psikologis tersembunyi di baliknya.",
+    "Secara ilmiah, gerakan fisik yang berulang dan ritmis itu sangat unik.",
+    "Aktivitas ini sering membantu menurunkan kadar kortisol atau hormon stres dalam tubuh.",
+    "Otak kita jadi punya waktu untuk beristirahat sejenak dari tekanan.",
+    "Sisi lainnya, sebagian orang justru merasa kegiatan domestik ini sangat menjemukan.",
+    "Mereka menganggap hal itu cuma buang-buang waktu berharga saja.",
+    "Padahal ada tiga langkah praktis yang bisa kamu coba sekarang juga.",
+    "Pertama, letakkan ponsel sejenak saat kepala terasa sangat penat sekali.",
+    "Kedua, ambil sapu dan nikmati setiap gerakan ritmisnya dengan santai.",
+    "Ketiga, rasakan perubahan suasana hati setelah lantai kembali bersih.",
+    "Kesederhanaan gerak fisik ternyata sering mampu menjernihkan kekalutan mental kita.",
+    "Pikiran yang tadinya ruwet bisa jadi jauh lebih ringan.",
+    "Anggik, karakter kita hari ini, selalu membuktikannya setiap sore.",
+    "Ia merasa hidupnya jauh lebih tertata rapi setelah rutin melakukannya.",
+    "Cobalah lakukan kegiatan sederhana ini di rumahmu setiap hari tanpa ragu.",
+    "Bagaimana perasaanmu setelah menyelesaikan tugas rumah hari ini?",
+    "Tulis di kolom komentar dan bagikan video ini ke temanmu."
+  ],
+  "visual": [
+    {
+      "label": "RAHASIA PIKIRAN",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "TUGAS MENUMPUK",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "5 MENIT",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BEBAN",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "FAKTA ILMIAH",
+      "pose": "tunjuk",
+      "latar": "otak_besar",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "ANTI STRES",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "petir",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "HORMON STRES",
+      "pose": "senang",
+      "latar": "halaman",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "JEDA OTAK",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "MEMBOSANKAN",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BUANG WAKTU",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "3 LANGKAH",
+      "pose": "tunjuk",
+      "latar": "halaman",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "LETAKKAN PONSEL",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "letakkan ponsel",
+        "kepala penat"
+      ]
+    },
+    {
+      "label": "AMBIL SAPU",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Letakkan ponsel",
+        "Ambil sapu",
+        "Rasakan perubahan"
+      ]
+    },
+    {
+      "label": "PERUBAHAN HATI",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "JERNIHKAN MENTAL",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "senang",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "PIKIRAN RINGAN",
+      "pose": "lemas",
+      "latar": "taman",
+      "benda": "hati",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "ANGGIK SORE",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "HIDUP TERTATA",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "senang",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "COBA DI RUMAH",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "PERASAAN HARI INI",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "BAGIKAN VIDEO",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim penurunan kortisol melalui aktivitas fisik berulang (menyapu) secara umum sejalan dengan konsep psikologi tentang mindfulness dan gerakan ritmis, namun tetap bersifat umum.",
+      "Visual secara keseluruhan sudah cukup relevan dengan naskah yang dibahas."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Narasi bersifat reflektif dan mengaitkan aktivitas fisik ringan dengan penurunan stres secara umum yang didukung oleh konsep psikologis dan fisiologis dasar (gerakan ritmis, penurunan kortisol), tanpa klaim medis yang berlebihan."
+    ]
+  },
+  "youtube": {
+    "judul": "Kenapa Menyapu Lantai Bisa Bikin Pikiran Jadi Tenang?",
+    "deskripsi": "Gerakan fisik yang ritmis saat menyapu ternyata terbukti secara ilmiah dapat membantu menurunkan kadar hormon stres dalam tubuh. Simak cara sederhana menjernihkan kekalutan mental melalui kegiatan domestik ini.",
+    "hashtag": [
+      "KesehatanMental",
+      "TipsTenang",
+      "Psikologi",
+      "SelfCare"
+    ]
+  },
+  "musik": "tenang"
+}
