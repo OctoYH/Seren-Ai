@@ -25,6 +25,13 @@ jobs:
         run: python -u render.py
       - name: Simpan ke siap_upload
         run: bash simpan.sh
+      - name: Upload ke YouTube
+        continue-on-error: true
+        run: python -u upload.py
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - name: Rapat evaluasi
         run: python -u evaluasi.py
       - name: Simpan naskah dan catatan rapat
