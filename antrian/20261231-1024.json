@@ -1,0 +1,265 @@
+{
+  "judul": "Kenapa Mandi Air Hangat Bikin Otak Mati Rasa Sementara?",
+  "kalimat": [
+    "Pernah nggak sih, kepala terasa kosong pas kamu mandi air hangat?",
+    "Coba bayangkan Anggik berdiri di bawah guyuran air hangat.",
+    "Otaknya langsung berhenti mikirin deadline tugas kantor yang menumpuk.",
+    "Rasanya tenang banget di dalam kamar mandi.",
+    "Tapi sebenarnya, apa yang terjadi di dalam kepala kita?",
+    "Suhu panas dari air tampaknya dapat memicu respons relaksasi tubuh secara umum.",
+    "Aliran darah ke seluruh area tubuh menyesuaikan diri dengan suhu hangat tersebut.",
+    "Makanya, konsentrasi kamu bisa agak buyar seketika.",
+    "Kamu jadi sedikit susah fokus untuk mikir masalah yang berat.",
+    "Tapi bukan berarti otakmu rusak, ya.",
+    "Ini bisa jadi cuma cara alami tubuh merespons relaksasi secara fisik.",
+    "Sisi lainnya, momen kepala kosong ini kelihatannya bagus buat ide kreatif muncul tiba-tiba.",
+    "Supaya kegiatan mandimu tetap terasa nyaman dan menyenangkan, coba tiga langkah praktis ini.",
+    "Pertama, batasi waktu mandi hangat maksimal hanya lima belas menit saja.",
+    "Kedua, jangan langsung berdiri terlalu cepat setelah selesai berendam.",
+    "Ketiga, minum segelas air putih untuk kembalikan kesegaran tubuh setelah mandi.",
+    "Mandi air hangat itu wajar bikin badan jadi santai.",
+    "Asal tahu batasannya, tubuh kamu bisa tetap segar dan bugar sepanjang hari.",
+    "Pernah ngalamin kejadian lucu atau hal aneh pas mandi air hangat?",
+    "Coba cerita di kolom komentar, ya!",
+    "Jangan lupa ikuti akun ini agar tidak ketinggalan informasi menarik lainnya setiap hari."
+  ],
+  "visual": [
+    {
+      "label": "Kok Bisa Kosong",
+      "pose": "pikir",
+      "latar": "kamar_mandi",
+      "benda": "air",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Guyuran Air Hangat",
+      "pose": "diam",
+      "latar": "kamar_mandi",
+      "benda": "air",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Lupa Deadline Kantor",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Momen Tenang",
+      "pose": "senang",
+      "latar": "kamar_mandi",
+      "benda": "air",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Apa Yang Terjadi",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Respons Relaksasi Alami",
+      "pose": "diam",
+      "latar": "sinar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Aliran Darah Hangat",
+      "pose": "lemas",
+      "latar": "kamar_mandi",
+      "benda": "air",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Konsentrasi Buyar",
+      "pose": "pikir",
+      "latar": "kamar_mandi",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Susah Fokus",
+      "pose": "pikir",
+      "latar": "kamar_mandi",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Aman",
+      "pose": "senang",
+      "latar": "kamar_mandi",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Respons Alami",
+      "pose": "diam",
+      "latar": "kamar_mandi",
+      "benda": "air",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ide Kreatif",
+      "pose": "senang",
+      "latar": "kamar_mandi",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Langkah Nyaman Mandi",
+      "pose": "senang",
+      "latar": "kamar_mandi",
+      "benda": "air",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Batasi 15 menit",
+        "Jangan berdiri cepat",
+        "Minum air putih"
+      ]
+    },
+    {
+      "label": "Batasi Waktu Mandi",
+      "pose": "angkat",
+      "latar": "kamar_mandi",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Hati-hati Berdiri",
+      "pose": "pikir",
+      "latar": "kamar_mandi",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kembalikan Kesegaran Tubuh",
+      "pose": "minum",
+      "latar": "kamar_mandi",
+      "benda": "botol",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Manfaat Air Hangat",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Segar Sepanjang Hari",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kejadian Mandi Hangat",
+      "pose": "pikir",
+      "latar": "kamar_mandi",
+      "benda": "air",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kolom Komentar",
+      "pose": "tunjuk",
+      "latar": "kamar_mandi",
+      "benda": "hp",
+      "rasa": "senang",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ikuti Akun Ini",
+      "pose": "senang",
+      "latar": "kamar_mandi",
+      "benda": "tanya",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Narasi bersifat umum dan membahas fenomena relaksasi akibat air hangat secara wajar.",
+      "Tidak ditemukan klaim medis yang berisiko tinggi atau angka tanpa dasar yang membahayakan."
+    ]
+  },
+  "youtube": {
+    "judul": "Kenapa Mandi Air Hangat Bikin Pikiran Kosong?",
+    "deskripsi": "Mandi air hangat memicu respons relaksasi alami tubuh dan melancarkan aliran darah hingga membuat pikiran terasa lebih tenang. Simak penjelasan ilmiah serta tips praktis agar tubuh tetap bugar setelah menikmati pancuran air hangat.",
+    "hashtag": [
+      "#MandiAirHangat",
+      "#TipsKesehatan",
+      "#RelaksasiTubuh",
+      "#FaktaKesehatan",
+      "#GayaHidupSehat"
+    ]
+  },
+  "musik": "tenang"
+}
