@@ -1,0 +1,37 @@
+name: Cek token YouTube
+on:
+  workflow_dispatch:
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tes secret
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request, urllib.parse, urllib.error
+          def minta(req):
+              try:
+                  return json.load(urllib.request.urlopen(req, timeout=30))
+              except urllib.error.HTTPError as e:
+                  return {"gagal": e.code, "isi": e.read().decode()[:400]}
+          k = {n: os.environ.get("YT_" + n.upper(), "").strip() for n in ("client_id", "client_secret", "refresh_token")}
+          for n, v in k.items():
+              print(n, "ada" if v else "KOSONG")
+          k["grant_type"] = "refresh_token"
+          t = minta(urllib.request.Request("https://oauth2.googleapis.com/token", urllib.parse.urlencode(k).encode()))
+          if "access_token" not in t:
+              sys.exit(f"Token DITOLAK: {t}")
+          print("Token DITERIMA. Izin:", t.get("scope"))
+          c = minta(urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+              headers={"Authorization": "Bearer " + t["access_token"]}))
+          if "gagal" in c:
+              print("Nama channel tidak bisa dibaca (izin hanya upload). Token tetap valid.")
+          elif not c.get("items"):
+              sys.exit("Akun ini belum punya channel.")
+          else:
+              print("Channel:", c["items"][0]["snippet"]["title"])
+          PY
