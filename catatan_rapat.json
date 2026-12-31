@@ -1,0 +1,36 @@
+{
+  "rapat": [
+    {
+      "siapa": "perencana",
+      "teks": "Durasi sudah pas, tapi transisi antar poin bisa lebih mulus lagi."
+    },
+    {
+      "siapa": "penulis",
+      "teks": "Kalimat pembuka kurang nendang, tambahkan pertanyaan yang lebih relate ke penonton."
+    },
+    {
+      "siapa": "editor",
+      "teks": "Potongan gambar terlalu cepat, perlu ditambah durasi diam agar lebih nyaman."
+    },
+    {
+      "siapa": "sutradara",
+      "teks": "Ekspresi pemain kurang bervariasi di adegan tengah, arahkan jadi lebih antusias."
+    },
+    {
+      "siapa": "animator",
+      "teks": "Efek transisi teks masih kaku, perhalus gerakan masuknya objek visual."
+    },
+    {
+      "siapa": "pemeriksa",
+      "teks": "Pastikan tidak ada instruksi durasi yang dilanggar saat revisi nanti."
+    }
+  ],
+  "pelajaran": [
+    "Pertahankan durasi video tetap panjang agar pesan tersampaikan utuh.",
+    "Gunakan kalimat pembuka yang langsung memancing rasa penasaran penonton.",
+    "Variasikan ekspresi talent agar visual tidak terasa membosankan.",
+    "Perhalus efek transisi teks dan objek agar enak dilihat mata.",
+    "Pastikan instruksi visual selaras dengan emosi pada naskah cerita.",
+    "Cek kembali aturan teknis sebelum naskah dikirim ke tahap produksi."
+  ]
+}

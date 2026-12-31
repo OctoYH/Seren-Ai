@@ -1,0 +1,245 @@
+{
+  "judul": "Kenapa Berjalan Kaki 10 Menit Bikin Ide Brilian Muncul?",
+  "kalimat": [
+    "Pernah nggak sih kamu dapat ide bagus pas lagi jalan santai?",
+    "Padahal kamu mungkin sering buntu waktu duduk lama di meja kerja.",
+    "Duduk diam terlalu lama kadang bisa mengurangi kenyamanan dan fokus.",
+    "Makanya kreativitasmu sering terasa macet seharian penuh di depan layar komputer.",
+    "Banyak orang keliru mengira cuma olahraga berat yang bisa segarkan pikiran.",
+    "Padahal, berjalan kaki ringan punya manfaat yang baik buat kepala kita sehari-hari.",
+    "Aktivitas ini diasosiasikan dengan kinerja otak yang terasa lebih segar saat berpikir.",
+    "Bagian inilah yang memicu berbagai solusi kreatif muncul tiba-tiba saat melangkah.",
+    "Misalnya, novelis terkenal Stephen King selalu menyempatkan diri berjalan kaki setiap sore.",
+    "Ia mengaku ide-ide plot cerita rumitnya sering lahir dari langkah-langkah santainya.",
+    "Jadi, jalan kaki singkat itu bisa jadi cara santai untuk menyegarkan kepala.",
+    "Ada tiga langkah mudah yang bisa kamu coba mulai hari ini juga.",
+    "Pertama, bangun dari kursi kerja secara berkala sesuai kenyamanan tubuhmu.",
+    "Kedua, lakukan jalan kaki santai tanpa melihat layar HP sama sekali sekarang.",
+    "Ketiga, selalu catat ide brilian yang muncul saat kamu sedang melangkah di jalan.",
+    "Tiga langkah kecil ini gampang banget kan buat kamu cobain nanti sore?",
+    "Yuk, mulai jalan kaki sepuluh menit sekarang dan rasakan sendiri bedanya di kepala!",
+    "Coba tulis pengalaman menarikmu di kolom komentar bawah video ini sekarang juga ya.",
+    "Jangan lupa follow akun ini agar kamu nggak ketinggalan tips seru berikutnya!"
+  ],
+  "visual": [
+    {
+      "label": "IDE MUNCUL SAAT JALAN",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BUNTU DI MEJA",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "FOKUS DROP",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "MACET TOTAL",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "marah",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "MITOS OLAHRAGA",
+      "pose": "tunjuk",
+      "latar": "gym",
+      "benda": "barbel",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "JALAN KAKI SEHAT",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Lebih Segar",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Solusi Kreatif Muncul",
+      "pose": "tunjuk",
+      "latar": "taman",
+      "benda": "petir",
+      "rasa": "kaget",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kebiasaan Stephen King",
+      "pose": "diam",
+      "latar": "halaman",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Lahir Ide Cerita",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Segarkan Kepala Santai",
+      "pose": "diam",
+      "latar": "sinar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tiga Langkah Mudah",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "1. BERDIRI",
+      "pose": "angkat",
+      "latar": "kantor",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "bangun berkala",
+        "sesuai kenyamanan"
+      ]
+    },
+    {
+      "label": "2. TANPA HP",
+      "pose": "diam",
+      "latar": "taman",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "jalan santai",
+        "tanpa melihat hp"
+      ]
+    },
+    {
+      "label": "3. CATAT IDE",
+      "pose": "pikir",
+      "latar": "taman",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "catat ide",
+        "saat melangkah"
+      ]
+    },
+    {
+      "label": "GAMPANG COBA",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "JALAN SEKARANG",
+      "pose": "tunjuk",
+      "latar": "taman",
+      "benda": "kosong",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "TULIS PENGALAMAN",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "FOLLOW TIPS SERU",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Kenapa Jalan Kaki Ringan Bisa Memunculkan Ide Bagus",
+    "deskripsi": "Duduk terlalu lama sering kali membuat pikiran buntu dan kreativitas macet di depan layar. Padahal, berjalan kaki santai terbukti bisa menyegarkan otak dan memunculkan berbagai ide brilian.",
+    "hashtag": [
+      "JalanKaki",
+      "TipsProduktivitas",
+      "Kreativitas",
+      "IdeKreatif",
+      "KesehatanMental"
+    ]
+  },
+  "musik": "ceria"
+}
