@@ -18,7 +18,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install google-genai pillow matplotlib edge-tts faster-whisper
+          pip install google-genai pillow matplotlib edge-tts faster-whisper "av<19"
       - name: Buat naskah
         run: python -u tim.py
       - name: Render
