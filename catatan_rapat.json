@@ -2,27 +2,27 @@
   "rapat": [
     {
       "siapa": "perencana",
-      "teks": "Durasi sudah pas, tambahkan jadwal riset latar tempat biar rapi."
+      "teks": "Pesan sudah pas, tambahkan detail kalender meja agar makin jelas."
     },
     {
       "siapa": "penulis",
-      "teks": "Alur naskah aman, perjelas transisi antar kalimat agar lebih mengalir."
+      "teks": "Transisi narasi agak kaku, mari buat lebih mengalir natural nanti."
     },
     {
       "siapa": "editor",
-      "teks": "Transisi terlalu cepat, beri jeda napas pada potongan video tertentu."
+      "teks": "Pacing visual pas, cukup pertajam perpindahan antar scene selanjutnya."
     },
     {
       "siapa": "sutradara",
-      "teks": "Arahkan pose talent lebih natural saat adegan di depan cermin."
+      "teks": "Akting talent kurang ekspresif, perbanyak senyum sumringah di scene akhir."
     },
     {
       "siapa": "animator",
-      "teks": "Objek pendukung kurang hidup, tambahkan efek visual teks yang halus."
+      "teks": "Efek coretan kalender kurang dinamis, mari buat animasinya lebih hidup."
     },
     {
       "siapa": "pemeriksa",
-      "teks": "Format sudah sesuai aturan, pertahankan konsistensi kualitas teknis produksi."
+      "teks": "Durasi aman, pastikan semua instruksi visual konsisten tanpa ada yang terlewat."
     }
   ],
   "pelajaran": [

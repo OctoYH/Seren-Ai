@@ -1,0 +1,265 @@
+{
+  "judul": "Kenapa Mencoret Kalender Bikin Semangat Belajar",
+  "kalimat": [
+    "Pernah nggak, kamu ngerasa malas banget tiap mau mulai belajar?",
+    "Padahal bukunya sudah dibuka lama di atas meja belajarmu.",
+    "Coba lihat kisah nyata Andi sehari-hari.",
+    "Dia selalu malas belajar karena tugas terasa sangat berat sekali.",
+    "Motivasinya sering hilang di tengah jalan tanpa arah tujuan.",
+    "Penyebab utamanya bisa jadi karena kemajuan belajarnya nggak terlihat secara fisik.",
+    "Otak kita sebenarnya sering suka melihat pencapaian yang sangat nyata.",
+    "Setiap kali coretan di kalender bertambah, dopamin bisa jadi melonjak naik.",
+    "Tiba-tiba, belajar bisa terasa seperti main game yang nagih banget.",
+    "Tapi ingat ya, jangan cuma mengejar kuantitas coretannya saja setiap hari.",
+    "Pemahaman materi yang mendalam tetap harus jadi nomor satu bagimu.",
+    "Biar nggak salah langkah, coba pakai tiga cara mudah ini sekarang.",
+    "Pertama, siapkan kalender khusus yang menarik di atas meja belajarmu.",
+    "Kedua, tentukan satu target belajar kecil yang realistis setiap hari.",
+    "Ketiga, coret tanggalnya dengan penuh kepuasan setelah tugasmu benar-benar selesai.",
+    "Melihat visualisasi progres kecil begini sering ampuh banget buat kamu.",
+    "Beban belajar yang berat bisa berubah jadi kebiasaan menyenangkan bagimu.",
+    "Ini juga membantu durasi belajarmu tetap panjang secara alami agar pesan materi tersampaikan utuh tanpa rasa terpaksa.",
+    "Kamu bisa merasakannya sendiri dalam waktu dekat.",
+    "Sekarang, ambil pulpenmu dan mulai coret tanggal hari ini dengan gembira!",
+    "Coba tulis di kolom komentar, bab apa yang mau kamu selesaikan besok?"
+  ],
+  "visual": [
+    {
+      "label": "MALAS BELAJAR?",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BUKA BUKU",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "KISAH NYATA",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "TUGAS BERAT",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kaget",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "HILANG ARAH",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "lampu",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "KEMAJUAN TIDAK TERLIHAT",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "PENCAPAIAN NYATA",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "DOPAMIN MELONJAK",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "BELAJAR SERU",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "JANGAN KUANTITAS",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "PEMAHAMAN MATERI",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "TIGA CARA MUDAH",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Kalender meja",
+        "Target kecil",
+        "Coret tanggal"
+      ]
+    },
+    {
+      "label": "SIAPKAN KALENDER",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "TARGET REALISTIS",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "CORET TANGGAL",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "VISUALISASI AMPUH",
+      "pose": "tunjuk",
+      "latar": "sinar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "KEBIASAAN ASIK",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "DURASI ALAMI",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "RASAKAN SENDIRI",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "CORET HARI INI",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "TULIS KOMENTAR",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim psikologis mengenai dopamin dan visualisasi progres belajar sudah umum digunakan secara metaforis dan tidak membahayakan.",
+      "Visual selaras dengan narasi kalimat yang diberikan."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Kenapa Kamu Sering Malas Belajar dan Cara Mengatasinya",
+    "deskripsi": "Simak kisah Andi yang sering malas belajar karena tugas terasa sangat berat dan kehilangan motivasi di tengah jalan. Temukan tiga cara mudah menggunakan kalender untuk membangun kebiasaan belajar yang menyenangkan tanpa terasa terpaksa.",
+    "hashtag": [
+      "belajar",
+      "motivasi",
+      "produktivitas",
+      "tipsbelajar",
+      "kebiasaanbaik"
+    ]
+  },
+  "musik": "semangat"
+}
