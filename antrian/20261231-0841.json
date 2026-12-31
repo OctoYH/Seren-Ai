@@ -1,0 +1,252 @@
+{
+  "judul": "Kenapa Bicara Depan Cermin Bikin Mental Lebih Kuat",
+  "kalimat": [
+    "Pernah nggak, kamu merasa ciut sebelum ngomong penting di depan umum?",
+    "Padahal materinya sudah kamu hafal dengan sangat baik di luar kepala.",
+    "Anggik juga sering mengalaminya minggu lalu saat mau presentasi kerjaan yang sangat krusial.",
+    "Lututnya malah gemetar hebat dan suaranya langsung hilang waktu latihan di depan tim kantornya.",
+    "Penyebab utamanya bisa jadi karena ada rasa asing dengan diri sendiri saat tampil.",
+    "Otak kita sering menganggap bayangan di cermin sebagai orang lain yang sedang menilai kita.",
+    "Saat kamu bicara pada bayangan itu secara rutin, mental perlahan bisa terlatih terbiasa.",
+    "Kritik diri yang berlebihan perlahan hilang karena kamu melihat ekspresimu sendiri secara langsung.",
+    "Kamu jadi lebih tahu kapan harus tersenyum dan kapan harus berhenti sejenak untuk bernapas.",
+    "Tapi ingat, semua ini bukan soal langsung menjadi sempurna di atas panggung besar.",
+    "Ini lebih kepada membangun rasa nyaman dengan suara kamu sendiri setiap harinya.",
+    "Ada tiga langkah praktis yang bisa kamu coba lakukan di rumah sekarang juga.",
+    "Pertama, berdiri tegak dan tatap lurus mata kamu sendiri di cermin ruangan.",
+    "Kedua, ucapkan naskah dengan tempo pelan agar pesan bisa tersampaikan secara utuh.",
+    "Ketiga, evaluasi gestur tubuh dengan bijak tanpa perlu menyalahkan diri sendiri ya.",
+    "Semua hal tentu butuh proses panjang, jadi nikmati saja setiap sesi latihannya.",
+    "Lama-lama, rasa gugup yang mengganggu itu bisa berubah menjadi energi positif.",
+    "Besok giliran kamu coba sendiri di rumah untuk melihat bagaimana hasilnya nanti.",
+    "Bagian mana nih yang paling sering bikin kamu merasa grogi saat persiapan?",
+    "Coba tulis di kolom komentar dan jangan lupa ikuti akun ini ya."
+  ],
+  "visual": [
+    {
+      "label": "Grogi Sebelum Ngomong",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "cermin",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Hafal Luar Kepala",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Presentasi Krusial",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "kaget",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Suara Hilang",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "marah",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Rasa Asing",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "cermin",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Dinilai Orang Lain",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "otak",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Latihan Rutin",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kritik Hilang",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "cermin",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kenali Diri",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Bukan Sempurna",
+      "pose": "diam",
+      "latar": "panggung",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Suara Kamu",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "3 Langkah",
+      "pose": "angkat",
+      "latar": "taman",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Berdiri tegak",
+        "Ucapkan naskah",
+        "Evaluasi gestur"
+      ]
+    },
+    {
+      "label": "Tegak Di Cermin",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "cermin",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tempo Pelan",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Evaluasi Gestur",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Nikmati Proses",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Energi Positif",
+      "pose": "angkat",
+      "latar": "sinar",
+      "benda": "petir",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Coba Di Rumah",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Grogi Sebelum Ngomong",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Hafal Luar Kepala",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Semua kalimat dan elemen visual sudah sesuai dan logis dalam konteks latihan public speaking menggunakan cermin."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Atasi Grogi Presentasi dengan Latihan Cermin",
+    "deskripsi": "Mengapa kita sering merasa ciut saat harus berbicara penting di depan umum padahal materi sudah dihafal dengan baik? Pelajari tiga langkah praktis di depan cermin untuk membangun rasa nyaman dan mengubah rasa gugup menjadi energi positif.",
+    "hashtag": [
+      "PublicSpeaking",
+      "TipsKomunikasi",
+      "PercayaDiri",
+      "LatihanMental"
+    ]
+  },
+  "musik": "semangat"
+}
