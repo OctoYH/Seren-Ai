@@ -1,0 +1,255 @@
+{
+  "judul": "Kenapa Menyimpan HP di Ruang Tamu Bikin Tidur Nyenyak?",
+  "kalimat": [
+    "Pernahkah kamu berniat hanya cek sebentar sebelum tidur, lalu malah asyik menggulir layar sampai dini hari?",
+    "Niat hati cuma melihat notifikasi, tapi waktu terasa berjalan begitu cepat tanpa terasa.",
+    "Saat bangun pagi, badan sering kali terasa sangat remuk redam dan lemas sekali.",
+    "Banyak orang mengira hal ini biasa saja dan bisa diatasi dengan secangkir kopi pagi.",
+    "Padahal, cahaya layar gawai bisa jadi mengirimkan sinyal keliru ke otak kita.",
+    "Otak sering kali menganggap cahaya terang tersebut sebagai tanda hari masih siang terang.",
+    "Akibatnya, tubuh bisa gagal memproduksi hormon tidur secara alami dan maksimal setiap malam.",
+    "Hal inilah yang membuat kamu sering kali kesulitan beristirahat dengan benar dan nyenyak.",
+    "Sebenarnya, menciptakan jarak fisik adalah salah satu kunci memutus kebiasaan buruk ini.",
+    "Banyak orang merasa cemas alarm dari ponsel pintar mereka tidak akan terdengar.",
+    "Padahal, penggunaan jam alarm biasa sering kali jauh lebih efektif membangunkan kita pagi.",
+    "Cara ini bisa menyelamatkanmu dari godaan langsung membuka aplikasi media sosial saat bangun.",
+    "Tenang saja, kamu bisa mencoba tiga langkah kecil yang sangat praktis berikut ini.",
+    "Pertama, letakkan ponsel pintar di meja ruang tamu sejak jam sembilan malam tiba.",
+    "Kedua, gunakan jam alarm konvensional yang sederhana untuk ditaruh di dalam kamar tidurmu.",
+    "Ketiga, cobalah membaca buku fisik selama sepuluh menit saja sebelum mata terpejam.",
+    "Menjauhkan gawai dari tempat tidur adalah salah satu cara yang bisa kamu coba.",
+    "Biar kamu bisa mendapatkan tidur berkualitas dan energi penuh untuk beraktivitas esok hari.",
+    "Yuk, coba praktikkan malam ini juga dan rasakan sendiri perbedaan saat bangun pagi!",
+    "Coba tuliskan di kolom komentar, jam berapa biasanya kamu mulai mematikan layar ponsel?"
+  ],
+  "visual": [
+    {
+      "label": "Kebiasaan begadang HP",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Waktu cepat berlalu",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Badan remuk redam",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Andalan secangkir kopi",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "botol",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Cahaya layar gawai",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "marah",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sinyal keliru otak",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "kaget",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Gagal hormon tidur",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "baterai_habis",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sering susah tidur",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jarak fisik solusi",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "senang",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Jauhkan ponsel",
+        "Ganti alarm",
+        "Tidur tenang"
+      ]
+    },
+    {
+      "label": "Cemas alarm HP",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jam alarm efektif",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "senang",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Bebas godaan sosmed",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tiga langkah praktis",
+      "pose": "senang",
+      "latar": "hijau",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "taruh hp",
+        "pakai alarm",
+        "baca buku"
+      ]
+    },
+    {
+      "label": "Jauhkan ponsel malam",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pakai jam alarm",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Baca buku fisik",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jauhkan gawai kasur",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Energi penuh esok",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Praktikkan malam ini",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ketik jam tidur",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Narasi menjelaskan fenomena umum terkait paparan cahaya layar (blue light) menjelang tidur yang dapat mengganggu produksi melatonin (hormon tidur), yang secara ilmiah sudah terbukti."
+    ]
+  },
+  "youtube": {
+    "judul": "Kenapa Scrolling HP Bikin Badan Remuk Paginya?",
+    "deskripsi": "Kebiasaan menggulir layar sebelum tidur ternyata merusak produksi hormon tidur alami tubuh kita. Simak tiga langkah mudah memutus kebiasaan buruk ini agar tidur lebih nyenyak.",
+    "hashtag": [
+      "tidurberkualitas",
+      "kesehatanmental",
+      "tipssehat"
+    ]
+  },
+  "musik": "serius"
+}

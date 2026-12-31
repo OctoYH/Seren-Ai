@@ -2,27 +2,27 @@
   "rapat": [
     {
       "siapa": "perencana",
-      "teks": "Pesan sudah pas, tambahkan detail transisi adegan kamar tidur."
+      "teks": "Alur transisi ide kurang mengalir, perbaiki struktur poin solusinya."
     },
     {
       "siapa": "penulis",
-      "teks": "Dialog terlalu padat, buat lebih mengalir natural tanpa ubah durasi."
+      "teks": "Kalimat awal terlalu panjang, buat lebih pendek dan menohok."
     },
     {
       "siapa": "editor",
-      "teks": "Transisi antar adegan kurang halus, perhalus cut-nya agar nyaman ditonton."
+      "teks": "Transisi antar adegan kurang halus, tambahkan efek cross dissolve."
     },
     {
       "siapa": "sutradara",
-      "teks": "Variasi gerak kamera perlu ditambah agar visual semakin dinamis."
+      "teks": "Ekspresi talent kurang kaget di awal, minta lebih ekspresif."
     },
     {
       "siapa": "animator",
-      "teks": "Animasi teks poin tiga langkah perlu diperjelas gerakannya."
+      "teks": "Gerakan teks poin tiga terlalu cepat, perlambat sedikit durasinya."
     },
     {
       "siapa": "pemeriksa",
-      "teks": "Fakta ilmiah sudah valid, pastikan visual pendukungnya selaras."
+      "teks": "Ada typo kecil di visual latar hijau, segera direvisi."
     }
   ],
   "pelajaran": [
