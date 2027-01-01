@@ -23,8 +23,8 @@ def agent(peran, tugas, sebagai_json=False):
         peran += ("\nNarasi hanya membahas topik. Jangan pernah menyebut video ini, durasi, panjang, atau naskah. "
                   "Jangan menyebut nama jurnal, penelitian, universitas, atau angka riset.")
         if RISET:
-            peran += (f"\nPENGECUALIAN: sebut tepat satu kali, dalam satu kalimat, bahwa penelitian di jurnal {RISET['jurnal']} "
-                      f"({RISET['tahun']}) menemukan: {RISET['temuan']} Jangan menambah klaim atau angka lain, dan jangan memperluas temuan ke bagian tubuh atau manfaat lain.")
+            peran += (f"\nPENGECUALIAN: sebut tepat satu kali, dalam satu kalimat, bahwa sebuah penelitian tahun {RISET['tahun']} "
+                      f"menemukan: {RISET['temuan']} Sampaikan dengan bahasa sehari-hari tanpa istilah medis atau Inggris, tanpa menyebut nama jurnal. Jangan memakai frasa seperti berdasarkan penjelasan fisiologi. Jangan menambah klaim atau angka lain, dan jangan memperluas temuan ke bagian tubuh atau manfaat lain.")
     siapa = next((n for k, n in (("perencana", "perencana"), ("penulis", "penulis"), ("editor", "editor"),
         ("sutradara", "sutradara"), ("animator", "animator"), ("visual", "animator"), ("pemeriksa", "pemeriksa"),
         ("metadata", "editor"), ("musik", "sutradara")) if k in awal), "editor")
@@ -80,6 +80,8 @@ for coba in range(3):     # ganti topik bila tidak ada jurnal yang cocok
     ditolak.append(ide["judul"])
     ide = agent("Kamu perencana YouTube Shorts. Pilih SATU ide kesehatan atau kebiasaan yang banyak diteliti ilmiah. "
         'Balas JSON {"judul": "...", "kerangka": "..."}', f"Jangan ulangi: {lama + ditolak}", True)
+if RISET:
+    ide = RISET.pop("ide")
 print("Sumber riset:", RISET["url"] if RISET else "tidak ada (tanpa klaim riset)", flush=True)
 draf = agent("Kamu penulis voice-over bahasa Indonesia santai, kalimat pendek, 230 sampai 260 kata (sekitar 90 detik), berupa cerita yang mengalir tanpa mengulang. "
     "Jangan mengarang fakta atau angka. Balas narasinya saja.", json.dumps(ide, ensure_ascii=False))

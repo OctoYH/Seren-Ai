@@ -12,7 +12,11 @@ KATA = (("hormon", r"kortisol|hormon|stres|cemas|dopamin|melatonin|adrenalin"), 
         ("otak", r"otak|pikir|fokus|ingat|memori|saraf|belajar|konsentrasi|kebiasaan"),
         ("tubuh", r"tubuh|badan|energi|lelah|capek|sehat"))
 
+BAGIAN = ("punggung", "leher", "bahu", "lengan", "kaki")
+
 def pilih(kalimat, visual, riset):
+    utama = (riset or {}).get("bagian") if (riset or {}).get("bagian") in BAGIAN else next(
+        (b for t in kalimat for b in BAGIAN if b in t.lower()), "")
     jurnal = str((riset or {}).get("jurnal") or "").strip().lower()
     for v in visual:
         v.pop("ilustrasi", None)
@@ -35,7 +39,9 @@ def pilih(kalimat, visual, riset):
         if jenis:
             v.update(ilustrasi=jenis, daftar=[], angka="", teman="", benda="kosong", benda_2="", tirai=False, rasa="", rasa_="", pose="diam")
             if jenis == "jurnal":
-                v["riset"] = riset
+                v.update(riset=riset, label="SUMBER RISET")
+            if jenis == "otot":
+                v["bagian"] = next((b for b in BAGIAN if b in teks.lower()), utama)
         sebelum = bool(jenis)
 
 def bungkus(d, teks, f, lebar):
@@ -124,7 +130,7 @@ def rangka(ukuran):
     _rangka[ukuran] = film
     return film
 
-def organ(im, jenis, t):
+def organ(im, jenis, t, bagian=""):
     denyut = 1+0.08*math.sin(t*7)
     cahaya = Image.new("RGBA", im.size)
     d = ImageDraw.Draw(cahaya)
@@ -152,6 +158,12 @@ def organ(im, jenis, t):
     elif jenis == "mata":
         for x in (335, 385):
             bulat(x, 344, 15*denyut, 12*denyut, (255, 235, 90))
+    elif jenis == "otot" and bagian:      # nyala hanya di bagian yang dibahas
+        daerah = {"punggung": [(360+k*34, 600, 24, 150) for k in (-1, 1)], "leher": [(360, 430, 34, 46)],
+                  "bahu": [(360+k*120, 490, 46, 34) for k in (-1, 1)], "lengan": [(360+k*160, 610, 26, 130) for k in (-1, 1)],
+                  "kaki": [(360+k*69, 935, 30, 100) for k in (-1, 1)]}[bagian]
+        for x, y, rx, ry in daerah:
+            bulat(x, y, rx*denyut, ry, (255, 95, 75), 215)
     elif jenis == "otot":
         for k in (-1, 1):
             bulat(360+k*157, 570, 26*denyut, 74, (255, 95, 75), 190)
@@ -181,14 +193,15 @@ def gambar(im, t, v, font):
         kartu_jurnal(d, t, v["riset"], font)
         return
     im.paste(rangka(im.size), (0, 0))
-    organ(im, jenis, t)
+    organ(im, jenis, t, v.get("bagian", ""))
     d = ImageDraw.Draw(im, "RGBA")
     y = 250+(t*230) % 790                       # garis pemindai
     d.line([(60, y), (660, y)], fill=(127, 233, 255, 120), width=4)
     f = font(30)
-    lebar = d.textlength(NAMA[jenis], font=f)/2+26
+    nama = "Otot " + v["bagian"] if v.get("bagian") else NAMA[jenis]
+    lebar = d.textlength(nama, font=f)/2+26
     d.rounded_rectangle([200-lebar, 915, 200+lebar, 970], 16, "#FFE14D", G, 5)
-    d.text((200, 942), NAMA[jenis], font=f, fill=G, anchor="mm")
+    d.text((200, 942), nama, font=f, fill=G, anchor="mm")
     d.text((660, 955), "gambar ilustrasi", font=font(22), fill=(255, 255, 255, 170), anchor="rm")
     if jenis == "hormon":                       # kurva ilustratif, tanpa angka
         d.rounded_rectangle([500, 250, 690, 400], 18, "#FBF8F0", G, 6)

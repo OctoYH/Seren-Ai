@@ -743,10 +743,7 @@ def gambar(t, durasi, teks, v, warna):
             lh2 = int(lh*(1+0.014*math.sin(t*4.2)))
             kecil = lapis.resize((lw, lh2), Image.BILINEAR).rotate(0 if gerak else math.sin(t*2.1)*1.7, resample=Image.BILINEAR, center=(lw/2, lh2*0.78))
             im.paste(kecil, (int(cx-lw/2), int(1000-1000*lh2/H)), kecil)
-    if v.get("ilustrasi") == "jurnal" and t > durasi*0.5:     # kartu mengecil, Anggik menjelaskan
-        ilustrasi.kartu_kecil(im, t-durasi*0.5, v, font)
-        tempel(495, 0.78, t, "tunjuk", int(t*8) % 2)
-    elif v.get("ilustrasi"):
+    if v.get("ilustrasi"):
         ilustrasi.gambar(im, t, v, font)
     elif gerak:
         tempel(360, 1.0, t, v["pose"], int(t*8) % 2)
@@ -802,9 +799,11 @@ def gambar(t, durasi, teks, v, warna):
     p = mulus(t/durasi)
     mode = v.get("_n", 0) % 4
     z, fx, fy = 1+0.09*p, 0.5, 0.45
+    if v.get("ilustrasi") == "jurnal":
+        z = 1.0            # kartu tidak di-zoom supaya tidak terpotong
     if rebah or gerak or v.get("ilustrasi"):
         mode = 0                  # tanpa zoom besar supaya tidak terpotong
-    if mode == 1 and not v.get("daftar") and v.get("benda") in (None, "kosong"):    # close-up
+    if mode == 1 and not v.get("ilustrasi") and not v.get("daftar") and v.get("benda") in (None, "kosong"):    # close-up
         z, fy = 1.22+0.05*p, 0.5
     elif mode == 2:
         z, fx = 1.07, 0.35+0.3*p
