@@ -1,0 +1,149 @@
+{
+  "pilar": "remaja",
+  "riset": {
+    "bagian": "kosong",
+    "judul": "The efficacy of habit reversal therapy for tics, habit disorders, and stuttering: a meta-analytic review.",
+    "jurnal": "Clinical psychology review",
+    "tahun": "2011",
+    "url": "https://doi.org/10.1016/j.cpr.2011.03.013",
+    "temuan": "Analisis meta menunjukkan bahwa terapi pembalikan kebiasaan efektif untuk perilaku berulang seperti menggigit kuku."
+  },
+  "judul": "Kenapa Menggigit Kuku Susah Dihilangkan?",
+  "kalimat": [
+    "Pernah nggak kamu sadar lagi menggigit kuku saat cemas?",
+    "Kebiasaan ini sering muncul tanpa sadar saat kamu sedang stres menghadapi pekerjaan menumpuk di meja kantor.",
+    "Gerakan ini bisa terjadi karena aktivitas motorik oral tangan mampu mengirim sinyal ke otak untuk menenangkan sistem saraf yang tegang.",
+    "Tubuh sering mencari cara meredakan ketegangan lewat gerakan berulang yang sudah akrab sebelumnya.",
+    "Sebuah penelitian tahun 2011 menemukan: analisis meta menunjukkan bahwa terapi pembalikan kebiasaan efektif untuk perilaku berulang seperti menggigit kuku.",
+    "Langkah ini membantu kamu menyadari gerakan tangan sebelum terjadi tanpa perlu merasa stres berlebihan.",
+    "Sekarang coba ganti pakaian kerjamu dengan baju santai yang lebih nyaman di rumah.",
+    "Istirahat sejenak bisa memulihkan energi mental yang terkuras setelah beraktivitas seharian penuh.",
+    "Mari tulis di kolom komentar bagaimana caramu mengatasi kebiasaan ini agar bisa saling berbagi tips."
+  ],
+  "visual": [
+    {
+      "label": "Gaya Hidup",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Stres Kantor",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "marah",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sinyal Saraf",
+      "pose": "tunjuk",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Gerakan Tenang",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Studi Ilmiah",
+      "pose": "diam",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Analisis meta",
+        "Terapi kebiasaan",
+        "Gigit kuku",
+        "Efektif"
+      ]
+    },
+    {
+      "label": "Sadar Gerakan",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ganti Pakaian",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "baju",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Baju santai",
+        "Rumah nyaman",
+        "Lepas penat",
+        "Rileks total"
+      ]
+    },
+    {
+      "label": "Pulihkan Energi",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "botol",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Istirahat cukup",
+        "Mental segar",
+        "Energi pulih",
+        "Tenang santai"
+      ]
+    },
+    {
+      "label": "Berbagi Tips",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Alasan Sering Menggigit Kuku Saat Cemas",
+    "deskripsi": "Kebiasaan menggigit kuku sering muncul tanpa sadar saat kamu sedang stres menghadapi pekerjaan menumpuk di meja kantor. Mari pelajari cara mengatasi perilaku berulang ini agar tubuh bisa kembali rileks.\n\nSumber: Clinical psychology review (2011) https://doi.org/10.1016/j.cpr.2011.03.013",
+    "hashtag": [
+      "gigitkuku",
+      "stres",
+      "kesehatanmental",
+      "tipssehat"
+    ]
+  },
+  "musik": "tenang"
+}
