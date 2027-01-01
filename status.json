@@ -1,1 +1,1 @@
-{"kerja": "naskah", "aktif": "perencana", "pesan": "sedang bekerja", "selesai": [], "log": ["18:49:55 perencana: sedang bekerja"], "progres": 0, "keadaan": "jalan", "waktu": 1798804195}
+{"kerja": "naskah", "aktif": "editor", "pesan": "sedang bekerja", "selesai": ["perencana"], "log": ["18:49:55 perencana: sedang bekerja", "18:50:00 editor: sedang bekerja"], "progres": 0, "keadaan": "jalan", "waktu": 1798804200}
