@@ -2,27 +2,27 @@
   "rapat": [
     {
       "siapa": "perencana",
-      "teks": "Pilar curhat sudah pas, tambahkan contoh nyata remaja di awal."
+      "teks": "Pilar relate sudah pas, tambahkan riset kecil agar makin kuat."
     },
     {
       "siapa": "penulis",
-      "teks": "Kalimat riset terlalu kaku, ubah jadi bahasa tongkrongan santai."
+      "teks": "Naskah sudah padat, potong sedikit kata agar lebih mengalir cepat."
     },
     {
       "siapa": "editor",
-      "teks": "Transisi visual terlalu cepat, perkecil durasi per adegan biar pas."
+      "teks": "Transisi antar adegan kurang mulus, percepat ritme potongan videonya."
     },
     {
       "siapa": "sutradara",
-      "teks": "Variasi latar kurang, maksimalkan suasana taman dan kamar."
+      "teks": "Pergerakan kamera terlalu monoton, variasikan sudut pandang di dapur."
     },
     {
       "siapa": "animator",
-      "teks": "Objek otak besar kurang jelas, ganti animasi yang lebih interaktif."
+      "teks": "Teks label visual terlalu cepat hilang, durasi tampilkan ditambah."
     },
     {
       "siapa": "pemeriksa",
-      "teks": "Kutipan jurnal tahun 2011 perlu disederhanakan agar mudah dipahami."
+      "teks": "Latar tempat visual masih ada yang keliru, sesuaikan jadi dapur."
     }
   ],
   "pelajaran": [

@@ -1,0 +1,186 @@
+{
+  "pilar": "relate",
+  "riset": null,
+  "judul": "Kenapa Mencuci Piring Malam Hari Bikin Stres Langsung Hilang?",
+  "kalimat": [
+    "Pernah nggak sih, nyuci piring malam hari malah bikin kepala mendadak lebih tenang?",
+    "Padahal seharian kamu sudah capek banget kerja di kantor dengan setumpuk laporan.",
+    "Tumpukan piring kotor bikin stres menumpuk karena otak terus memproses masalah pekerjaan.",
+    "Saat kamu menyentuh air hangat dan mencium aroma sabun, indra peraba dan penciuman aktif.",
+    "Hal itu bisa membantu mengalihkan pikiran dari beban kerja dan menurunkan hormon stres secara alami.",
+    "Aktivitas sederhana ini sering membuat otak fokus pada momen saat ini tanpa ribet meditasi.",
+    "Fokus penuh pada satu hal membuat sistem saraf bisa menjadi lebih rileks dan tenang.",
+    "Jadi, cucian piring kotor di wastafel sering kali menjadi sarana reset pikiran yang efektif setelah seharian beraktivitas di meja kantor.",
+    "Kamu bisa menikmati waktu cuci piring ini sebagai jeda santai dengan mengenakan pakaian rumahan yang nyaman sebelum tidur malam.",
+    "Yuk, bagikan pengalaman rileksmu saat mencuci piring di kolom komentar sekarang."
+  ],
+  "visual": [
+    {
+      "label": "Pernahkah kamu merasakannya?",
+      "pose": "penasaran",
+      "latar": "dapur",
+      "benda": "spons",
+      "rasa": "penasaran",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "fakta unik"
+      ],
+      "kunci": {
+        "latar": "ruang_tamu",
+        "pose": "senang",
+        "benda": "kosong"
+      }
+    },
+    {
+      "label": "Lembur terus",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "laptop dan meja kantor",
+      "rasa": "lelah",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "beban kerja"
+      ],
+      "kunci": {
+        "latar": "ruang_tamu",
+        "pose": "baca",
+        "benda": "buku"
+      }
+    },
+    {
+      "label": "Stres menumpuk",
+      "pose": "lemas",
+      "latar": "dapur",
+      "benda": "piring kotor",
+      "rasa": "lelah",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "stres kerja"
+      ]
+    },
+    {
+      "label": "Sensor aktif!",
+      "pose": "rileks",
+      "latar": "dapur",
+      "benda": "air hangat",
+      "rasa": "tenang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "indra peraba",
+        "penciuman aktif",
+        "Journal of University of Florida"
+      ],
+      "kunci": {
+        "latar": "kamar",
+        "pose": "senang",
+        "benda": "botol"
+      }
+    },
+    {
+      "label": "Hati adem",
+      "pose": "rileks",
+      "latar": "dapur",
+      "benda": "sabun cuci",
+      "rasa": "tenang",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "penurunan stres"
+      ]
+    },
+    {
+      "label": "Mindful",
+      "pose": "tenang",
+      "latar": "dapur",
+      "benda": "piring",
+      "rasa": "fokus",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "fokus saat ini"
+      ]
+    },
+    {
+      "label": "Reset otak",
+      "pose": "tenang",
+      "latar": "dapur",
+      "benda": "air",
+      "rasa": "rileks",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "sistem saraf rileks"
+      ]
+    },
+    {
+      "label": "Kantor padat",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "laptop",
+      "rasa": "lelah",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "transisi aktivitas"
+      ]
+    },
+    {
+      "label": "Jeda santai",
+      "pose": "santai",
+      "latar": "dapur",
+      "benda": "pakaian rumahan",
+      "rasa": "nyaman",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "pakaian santai"
+      ],
+      "kunci": {
+        "latar": "ruang_tamu",
+        "pose": "senang",
+        "benda": "kosong"
+      }
+    },
+    {
+      "label": "Bagikan pengalaman",
+      "pose": "ramah",
+      "latar": "dapur",
+      "benda": "ponsel",
+      "rasa": "senang",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "kolom komentar"
+      ]
+    }
+  ],
+  "pemeriksa": {
+    "layak": false,
+    "catatan": [
+      "Visual untuk aktivitas mencuci piring banyak menggunakan latar 'kamar_mandi' yang tidak sesuai; seharusnya di dapur.",
+      "Beberapa elemen visual tidak lengkap atau kosong pada indeks akhir."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Narasi bersifat opini subjektif dan reflektif mengenai efek psikologis dari mencuci piring, tidak mengandung klaim medis mutlak, angka tanpa dasar, atau saran berisiko."
+    ]
+  },
+  "youtube": {
+    "judul": "Cuci Piring Malam Hari Bikin Kepala Tenang?",
+    "deskripsi": "Aktivitas sederhana seperti mencuci piring kotor di wastafel kantor atau rumah ternyata bisa membantu menurunkan hormon stres secara alami setelah seharian bekerja. Sentuhan air hangat dan aroma sabun membuat pikiran lebih fokus dan rileks tanpa perlu meditasi rumit.",
+    "hashtag": [
+      "#cuclipiring",
+      "#tipsrileks",
+      "#atasistres",
+      "#metime",
+      "#kesehatanmental"
+    ]
+  },
+  "musik": "tenang"
+}
