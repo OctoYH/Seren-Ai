@@ -7,6 +7,8 @@ def cari(agent, ide):
     url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?" + urllib.parse.urlencode(
         {"query": f"({k}) AND HAS_ABSTRACT:y AND HAS_DOI:y sort_cited:y", "format": "json", "resultType": "core", "pageSize": 8})
     hasil = json.load(urllib.request.urlopen(url, timeout=30))["resultList"]["result"]
+    # tanpa nama jurnal tidak bisa dikutip
+    hasil = [h for h in hasil if h.get("journalInfo", {}).get("journal", {}).get("title") and h.get("doi")]
     studi = [{"no": i, "judul": h.get("title", ""), "abstrak": re.sub(r"<[^>]+>", " ", h.get("abstractText", ""))[:2500]}
              for i, h in enumerate(hasil)]
     p = agent('Kamu peneliti yang ketat. Pilih SATU studi yang temuannya LANGSUNG mendukung ide. Jika tidak ada, balas {"no":-1}. '

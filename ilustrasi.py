@@ -1,96 +1,187 @@
-# Adegan ilustrasi (digambar dengan kode, bergaya kartun, bukan citra medis asli)
-import math, textwrap
-from PIL import Image, ImageDraw
+# Adegan ilustrasi ala foto rontgen (digambar dengan kode, bukan citra medis asli)
+import math, re
+from PIL import Image, ImageDraw, ImageFilter
 
 G = "#1B1B2A"
-NEON = "#7FE9FF"
+NAMA = {"hormon": "Hormon stres", "otak": "Otak", "jantung": "Jantung", "paru": "Paru-paru", "perut": "Lambung",
+        "mata": "Mata", "tidur": "Otak saat tidur", "otot": "Otot dan sendi", "tubuh": "Tubuh"}
+KATA = (("hormon", r"kortisol|hormon|stres|cemas|dopamin|melatonin|adrenalin"), ("jantung", r"jantung|darah"),
+        ("paru", r"napas|bernapas|\bparu|oksigen"), ("perut", r"\b(makan|minum|perut|lambung|pencernaan|sarapan|kafein|kopi|gula)"),
+        ("mata", r"\bmata\b|layar|cahaya"), ("tidur", r"tidur|begadang|ngantuk"),
+        ("otot", r"\botot|sendi|olahraga|jalan kaki|bergerak|peregangan|punggung|leher"),
+        ("otak", r"otak|pikir|fokus|ingat|memori|saraf|belajar|konsentrasi|kebiasaan"),
+        ("tubuh", r"tubuh|badan|energi|lelah|capek|sehat"))
 
 def pilih(kalimat, visual, riset):
-    kata = (("hormon", r"\b(kortisol|hormon|stres|dopamin|melatonin)"), ("jantung", r"\b(jantung|darah)\b"),
-            ("paru", r"\b(napas|bernapas|paru|oksigen)"), ("perut", r"\b(makan|minum|perut|lambung|pencernaan)\b"),
-            ("otak", r"\b(otak|pikiran|fokus|ingatan|saraf)"))
-    import re
-    sebelum, jumlah, ada_jurnal = False, 0, False
+    jurnal = str((riset or {}).get("jurnal") or "").strip().lower()
+    for v in visual:
+        v.pop("ilustrasi", None)
+    akhir = len(kalimat)-2      # hook dan ajakan penutup tetap Anggik
+    kartu = None
+    if riset:
+        kartu = next((n for n, t in enumerate(kalimat) if 0 < n < akhir and
+                      ((jurnal and jurnal in t.lower()) or re.search(r"jurnal|penelitian|studi\b", t.lower()))), None)
+        if kartu is None and akhir > 1:
+            kartu = max(1, len(kalimat)//2)
+    sebelum = False
     for n, (teks, v) in enumerate(zip(kalimat, visual)):
         if v.get("rebah"):
             v.update(rasa_="ngantuk", rasa="ngantuk")
-        kecil, jenis = teks.lower(), ""
-        if riset and not ada_jurnal and (riset["jurnal"].lower() in kecil or re.search(r"jurnal|penelitian|studi", kecil)):
-            jenis, ada_jurnal = "jurnal", True
-        elif 0 < n < len(kalimat)-2 and not sebelum and not v.get("rebah"):
-            jenis = next((j for j, k in kata if jumlah < 5 and re.search(k, kecil)), "")
+        jenis = ""
+        if n == kartu:
+            jenis = "jurnal"
+        elif 0 < n < akhir and not sebelum and n+1 != kartu and not v.get("rebah") and not v.get("tirai"):
+            jenis = next((j for j, k in KATA if re.search(k, teks.lower())), "")
         if jenis:
-            v.update(ilustrasi=jenis, daftar=[], angka="", teman="", benda="kosong", benda_2="", tirai=False, rasa="", pose="diam")
+            v.update(ilustrasi=jenis, daftar=[], angka="", teman="", benda="kosong", benda_2="", tirai=False, rasa="", rasa_="", pose="diam")
             if jenis == "jurnal":
                 v["riset"] = riset
-        sebelum, jumlah = bool(jenis), jumlah+bool(jenis)
+        sebelum = bool(jenis)
+
+def bungkus(d, teks, f, lebar):
+    baris = [""]
+    for k in str(teks).split():
+        calon = (baris[-1]+" "+k).strip()
+        if baris[-1] and d.textlength(calon, font=f) > lebar:
+            baris.append(k)
+        else:
+            baris[-1] = calon
+    return baris
+
+def kartu_jurnal(d, t, r, font):
+    naik = int(max(0, 1-t*2.5)*300)
+    d.rounded_rectangle([60, 250+naik, 660, 990+naik], 24, "#FBF8F0", G, 8)
+    d.rectangle([68, 278+naik, 652, 288+naik], "#0B6E69")
+    for skala in (1.0, 0.9, 0.8, 0.7, 0.6):    # kecilkan huruf sampai semua teks muat
+        susun, y = [], 310
+        for isi, uk, warna in ((r.get("jurnal", ""), 36, "#0B6E69"), (r.get("tahun", ""), 28, "#777777"),
+                               (r.get("judul", ""), 32, G), ("Temuan: " + str(r.get("temuan", "")), 30, "#333333")):
+            f = font(int(uk*skala))
+            for b in bungkus(d, isi, f, 520):
+                susun.append((y, b, f, warna))
+                y += f.size+10
+            y += int(24*skala)
+        if y < 890:
+            break
+    for y, b, f, warna in susun:
+        if y < 890:
+            d.text((100, y+naik), b, font=f, fill=warna)
+    d.text((100, 930+naik), "Link sumber ada di deskripsi", font=font(28), fill="#C0392B")
+
+_rangka = {}
+def rangka(ukuran):
+    """Latar film rontgen berisi rangka, dibuat sekali lalu dipakai ulang."""
+    if ukuran in _rangka:
+        return _rangka[ukuran]
+    L = Image.new("L", ukuran, 0)
+    d = ImageDraw.Draw(L)
+    # siluet jaringan lunak
+    for kotak, r in (([268, 225, 452, 440], 90), ([322, 400, 398, 480], 20), ([205, 450, 515, 860], 100),
+                     ([140, 470, 215, 820], 36), ([505, 470, 580, 820], 36), ([225, 820, 350, 1040], 50), ([370, 820, 495, 1040], 50)):
+        d.rounded_rectangle(kotak, r, 34)
+    def tulang(titik, tebal, terang=150):
+        d.line(titik, fill=terang, width=tebal, joint="curve")
+        for x, y in (titik[0], titik[-1]):
+            d.ellipse([x-tebal*0.8, y-tebal*0.8, x+tebal*0.8, y+tebal*0.8], fill=terang+30)
+    # tengkorak
+    d.ellipse([292, 240, 428, 385], outline=200, width=9, fill=70)
+    d.rounded_rectangle([322, 355, 398, 420], 22, fill=95, outline=180, width=5)
+    for x in (335, 385):
+        d.ellipse([x-18, 328, x+18, 360], fill=20, outline=170, width=4)
+    d.polygon([(360, 360), (350, 384), (370, 384)], fill=25)
+    for x in range(334, 390, 9):
+        d.line([(x, 396), (x, 408)], fill=225, width=5)
+    for i in range(18):     # tulang belakang
+        y = 425+i*20
+        d.rounded_rectangle([346, y, 374, y+15], 5, fill=165)
+        d.line([(332, y+8), (388, y+8)], fill=110, width=4)
+    for i in range(7):      # rusuk
+        y, lebar = 488+i*31, 100+min(i, 3)*11-max(0, i-4)*12
+        for k in (-1, 1):
+            titik = [(360+k*(14+lebar*math.sin(a*math.pi/20)), y+a*a*0.17-math.sin(a*math.pi/10)*14) for a in range(0, 17)]
+            d.line(titik, fill=140, width=9, joint="curve")
+    d.rounded_rectangle([352, 490, 368, 660], 7, fill=175)
+    for k in (-1, 1):
+        tulang([(360+k*12, 478), (360+k*75, 462), (360+k*135, 482)], 13)      # selangka
+        tulang([(360+k*142, 500), (360+k*172, 640)], 20)                       # lengan atas
+        tulang([(360+k*172, 660), (360+k*180, 780)], 9)
+        tulang([(360+k*188, 660), (360+k*198, 780)], 8)
+        for j in range(4):
+            tulang([(360+k*(174+j*9), 795), (360+k*(170+j*14), 835)], 4)
+        d.ellipse([360+k*55-52, 770, 360+k*55+52, 860], outline=165, width=17)  # panggul
+        tulang([(360+k*66, 850), (360+k*72, 940), (360+k*74, 1060)], 24)
+    d.polygon([(338, 790), (382, 790), (360, 850)], fill=150)
+    pendar = L.filter(ImageFilter.GaussianBlur(11))
+    L = Image.blend(L.filter(ImageFilter.GaussianBlur(1)), pendar, 0.3)
+    L = Image.eval(L, lambda p: min(255, int(p*1.25)))
+    film = Image.new("RGB", ukuran, (5, 12, 24))
+    film.paste((200, 236, 255), (0, 0), L)
+    _rangka[ukuran] = film
+    return film
+
+def organ(im, jenis, t):
+    denyut = 1+0.08*math.sin(t*7)
+    cahaya = Image.new("RGBA", im.size)
+    d = ImageDraw.Draw(cahaya)
+    def bulat(x, y, rx, ry, warna, a=235):
+        d.ellipse([x-rx, y-ry, x+rx, y+ry], warna+(a,))
+    if jenis in ("otak", "hormon", "tidur"):
+        for dx, dy in ((-28, 0), (0, -16), (28, 0), (-16, 16), (16, 16)):
+            bulat(360+dx, 296+dy, 28*denyut, 25*denyut, (255, 110, 165))
+        if jenis == "hormon":                    # kelenjar di atas ginjal
+            for k in (-1, 1):
+                bulat(360+k*52, 690, 32, 46, (190, 90, 80), 200)
+                d.polygon([(360+k*52-28, 650), (360+k*52+28, 650), (360+k*52, 612)], (255, 190, 60, 255))
+    elif jenis == "jantung":
+        x, y, s = 385, 570, 48*denyut
+        d.polygon([(x, y+s), (x-s, y-s*0.2), (x+s, y-s*0.2)], (255, 79, 94, 240))
+        for k in (-1, 1):
+            bulat(x+k*s/2, y-s*0.25, s/2, s/2, (255, 79, 94), 240)
+    elif jenis == "paru":
+        for k in (-1, 1):
+            bulat(360+k*60, 580, 44*denyut, 96*denyut, (90, 200, 255), 200)
+        d.line([(360, 430), (360, 535)], fill=(210, 240, 255, 255), width=12)
+    elif jenis == "perut":
+        d.chord([310, 640, 440, 760+12*math.sin(t*5)], 300, 190, (255, 170, 80, 240))
+        d.line([(360, 425), (355, 660)], fill=(255, 170, 80, 220), width=14)
+    elif jenis == "mata":
+        for x in (335, 385):
+            bulat(x, 344, 15*denyut, 12*denyut, (255, 235, 90))
+    elif jenis == "otot":
+        for k in (-1, 1):
+            bulat(360+k*157, 570, 26*denyut, 74, (255, 95, 75), 190)
+            bulat(360+k*69, 935, 30*denyut, 88, (255, 95, 75), 190)
+    else:
+        bulat(360, 640, 110*denyut, 180*denyut, (120, 220, 255), 90)
+    im.paste(cahaya.filter(ImageFilter.GaussianBlur(20)), (0, 0), cahaya.filter(ImageFilter.GaussianBlur(20)))
+    halus = cahaya.filter(ImageFilter.GaussianBlur(2))
+    im.paste(halus, (0, 0), halus.split()[3].point(lambda a: int(a*0.85)))
 
 def gambar(im, t, v, font):
-    d = ImageDraw.Draw(im, "RGBA")
-    jenis, W = v["ilustrasi"], im.width
-    d.rectangle([0, 0, W, im.height], "#0E1A33")
-    for x in range(0, W, 60):
-        d.line([(x, 0), (x, im.height)], fill=(127, 233, 255, 22), width=2)
-    for y in range(0, im.height, 60):
-        d.line([(0, y), (W, y)], fill=(127, 233, 255, 22), width=2)
+    jenis = v["ilustrasi"]
     if jenis == "jurnal":
-        r, naik = v["riset"], int(max(0, 1-t*2.5)*300)
-        d.rounded_rectangle([60, 260+naik, 660, 940+naik], 24, "#FBF8F0", G, 8)
-        y = 300+naik
-        for isi, uk, warna, lebar in ((r["jurnal"], 38, "#0B6E69", 23), (str(r["tahun"]), 30, "#777", 30),
-                                      (r["judul"], 34, G, 27), ("Temuan: " + r["temuan"], 30, "#333", 30)):
-            for baris in textwrap.wrap(isi, lebar)[:5]:
-                d.text((100, y), baris, font=font(uk), fill=warna)
-                y += uk+10
-            y += 22
-        d.text((100, 890+naik), "Link sumber ada di deskripsi", font=font(28), fill="#C0392B")
+        d = ImageDraw.Draw(im, "RGBA")
+        d.rectangle([0, 0, im.width, im.height], "#0E1A33")
+        kartu_jurnal(d, t, v["riset"], font)
         return
-    # siluet tembus pandang
-    for kotak, r in (([285, 250, 435, 420], 75), ([220, 440, 500, 850], 90), ([150, 460, 215, 790], 30), ([505, 460, 570, 790], 30),
-                     ([245, 830, 340, 1010], 40), ([380, 830, 475, 1010], 40)):
-        d.rounded_rectangle(kotak, r, (127, 233, 255, 40), NEON, 5)
-    for i in range(12):
-        d.ellipse([350, 428+i*32, 370, 450+i*32], (220, 250, 255, 150))
-        if i < 6:
-            for k in (-1, 1):
-                d.arc([360+k*60-70, 480+i*34, 360+k*60+70, 540+i*34], 180, 360, (220, 250, 255, 110), 5)
-    denyut = 1+0.09*math.sin(t*7)
-    def cahaya(x, y, r, warna):
-        for i in range(4, 0, -1):
-            rr = r*denyut*(1+i*0.25)
-            d.ellipse([x-rr, y-rr, x+rr, y+rr], warna+(28,))
-    if jenis in ("otak", "hormon"):
-        cahaya(360, 320, 52, (255, 120, 170))
-        for dx, dy in ((-28, 0), (0, -18), (28, 0), (-14, 20), (16, 20)):
-            d.ellipse([360+dx-30*denyut, 320+dy-30*denyut, 360+dx+30*denyut, 320+dy+30*denyut], "#F27BA5", G, 4)
-    if jenis == "jantung":
-        cahaya(385, 570, 50, (255, 80, 80))
-        s = 48*denyut
-        d.polygon([(385, 570+s), (385-s, 570-s*0.2), (385+s, 570-s*0.2)], "#FF4F5E")
-        for k in (-1, 1):
-            d.ellipse([385+k*s/2-s/2, 570-s*0.75, 385+k*s/2+s/2, 570+s*0.25], "#FF4F5E")
-    if jenis == "paru":
-        cahaya(360, 580, 80, (120, 220, 255))
-        for k in (-1, 1):
-            d.ellipse([360+k*55-42*denyut, 580-90*denyut, 360+k*55+42*denyut, 580+90*denyut], "#8FD3FF", G, 5)
-        d.line([(360, 450), (360, 540)], fill="white", width=12)
-    if jenis == "perut":
-        cahaya(370, 700, 60, (255, 180, 80))
-        d.chord([310, 640, 440, 770*denyut], 300, 190, "#FFB15C", G, 5)
-        d.line([(360, 430), (355, 650)], fill="#FFB15C", width=14)
-    nama = {"hormon": "Hormon stres", "otak": "Otak", "jantung": "Jantung", "paru": "Paru-paru", "perut": "Lambung"}[jenis]
-    d.rounded_rectangle([110, 895, 340, 950], 16, "#FFE14D", G, 5)
-    d.text((225, 922), nama, font=font(30), fill=G, anchor="mm")
-    if jenis == "hormon":          # kurva ilustratif, tanpa angka
-        d.rounded_rectangle([455, 700, 700, 930], 18, "#FBF8F0", G, 6)
-        titik = [(475+i*10, 770+min(110, i*6)+math.sin(i*0.9+t*6)*7) for i in range(int(min(1, t/1.6)*20)+2)]
-        d.line(titik, fill="#E5533D", width=8, joint="curve")
-        d.text((578, 725), "ilustrasi", font=font(24), fill="#777", anchor="mm")
-    for i in range(16):             # partikel mengalir
-        a = t*1.6+i*0.4
-        x, y = 360+math.sin(a*1.7+i)*90, 940-((t*110+i*47) % 620)
-        d.ellipse([x-5, y-5, x+5, y+5], (127, 233, 255, 170))
-    d.line([(60, 220+(t*260) % 780), (660, 220+(t*260) % 780)], fill=(127, 233, 255, 90), width=4)
+    im.paste(rangka(im.size), (0, 0))
+    organ(im, jenis, t)
+    d = ImageDraw.Draw(im, "RGBA")
+    y = 250+(t*230) % 790                       # garis pemindai
+    d.line([(60, y), (660, y)], fill=(127, 233, 255, 120), width=4)
+    f = font(30)
+    lebar = d.textlength(NAMA[jenis], font=f)/2+26
+    d.rounded_rectangle([200-lebar, 915, 200+lebar, 970], 16, "#FFE14D", G, 5)
+    d.text((200, 942), NAMA[jenis], font=f, fill=G, anchor="mm")
+    d.text((660, 955), "gambar ilustrasi", font=font(22), fill=(255, 255, 255, 170), anchor="rm")
+    if jenis == "hormon":                       # kurva ilustratif, tanpa angka
+        d.rounded_rectangle([500, 250, 690, 400], 18, "#FBF8F0", G, 6)
+        titik = [(518+i*7.6, 300+min(70, i*4)+math.sin(i*0.9+t*6)*6) for i in range(int(min(1, t/1.6)*20)+2)]
+        d.line(titik, fill="#E5533D", width=7, joint="curve")
+    if jenis == "tidur":                        # gelombang otak lambat
+        d.line([(450+i*8, 300+math.sin(i*0.55-t*4)*28) for i in range(30)], fill=(160, 140, 255, 255), width=7, joint="curve")
+        for i in range(3):
+            d.text((185+i*30, 330-i*42-math.sin(t*2+i)*8), "Z", font=font(30+i*10), fill="#FFFFFF")
 
 def tidur(im, lapis, t):
     """Anggik di kasur: kepala di bantal, badan tertutup selimut."""

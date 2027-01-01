@@ -156,7 +156,7 @@ musik = agent("Pilih suasana musik latar yang cocok. Balas satu kata saja: ceria
 
 os.makedirs("antrian", exist_ok=True)
 nama = datetime.datetime.now(datetime.timezone.utc).strftime("antrian/%Y%m%d-%H%M")
-if RISET and youtube:
+if RISET:      # link sumber tetap masuk walau metadata gagal dibuat
     youtube["deskripsi"] = f"{youtube.get('deskripsi', '')}\n\nSumber: {RISET['jurnal']} ({RISET['tahun']}) {RISET['url']}"
 data = {"riset": RISET, "judul": ide["judul"], "kalimat": kalimat, "visual": visual, "pemeriksa": cek, "pemeriksa_naskah": cek_naskah, "youtube": youtube, "musik": musik}
 json.dump(data, open(nama + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)

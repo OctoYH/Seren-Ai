@@ -156,14 +156,15 @@ def font(n):
 
 G = "#1B1B2A"
 
-def latar(d, nama, t, warna):
+def latar(d, nama, t, warna, kasur=True):
     if nama in ("kamar", "sekolah", "kantor"):
         d.rectangle([0, 0, W, H], {"kamar": "#3B3566", "sekolah": "#E9C77B", "kantor": "#9DB7C9"}[nama])
         d.rectangle([0, 920, W, H], "#7A5540")
         if nama == "kamar":
             d.rounded_rectangle([60, 290, 300, 560], 20, "#152046", G, 10)
             d.ellipse([200, 320, 260, 380], "#FFF1A8")
-            d.rounded_rectangle([430, 760, 760, 920], 30, "#6C8CD5", G, 8)
+            if kasur:      # saat rebahan hanya ada satu kasur
+                d.rounded_rectangle([430, 760, 760, 920], 30, "#6C8CD5", G, 8)
         elif nama == "sekolah":
             d.rounded_rectangle([60, 270, 660, 620], 16, "#2F6B4F", "#8A5A3B", 18)
             d.text((360, 340), "A B C  1 2 3", font=font(44), fill="#E8F5E9", anchor="mm")
@@ -651,7 +652,7 @@ def mulus(x):
 def gambar(t, durasi, teks, v, warna):
     im = Image.new("RGB", (W, H), warna)
     d = ImageDraw.Draw(im, "RGBA")
-    latar(d, v.get("latar"), t, warna)
+    latar(d, v.get("latar"), t, warna, not v.get("rebah"))
     bayang = Image.new("L", (1, H), 0)   # gradasi gelap ke bawah
     for y in range(H):
         bayang.putpixel((0, y), int(130*(y/H)**2))
@@ -745,8 +746,8 @@ def gambar(t, durasi, teks, v, warna):
     p = mulus(t/durasi)
     mode = v.get("_n", 0) % 4
     z, fx, fy = 1+0.09*p, 0.5, 0.45
-    if rebah:
-        mode = 0
+    if rebah or v.get("ilustrasi"):
+        mode = 0                  # tanpa zoom besar supaya tidak terpotong
     if mode == 1 and not v.get("daftar") and v.get("benda") in (None, "kosong"):    # close-up
         z, fy = 1.22+0.05*p, 0.5
     elif mode == 2:
