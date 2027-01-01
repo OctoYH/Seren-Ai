@@ -1,0 +1,284 @@
+{
+  "riset": {
+    "judul": "Effectiveness of workplace interventions in the prevention of upper extremity musculoskeletal disorders and symptoms: an update of the evidence.",
+    "jurnal": "Occupational and environmental medicine",
+    "tahun": "2016",
+    "url": "https://doi.org/10.1136/oemed-2015-102992",
+    "temuan": "Program peregangan di tempat kerja memberikan bukti moderat dalam mencegah dan mengatasi gejala gangguan muskuloskeletal."
+  },
+  "judul": "Kenapa Peregangan 5 Menit di Kursi Bikin Badan Nggak Gampang Pegal?",
+  "kalimat": [
+    "Pernah ngerasa punggung mendadak kaku dan pegal banget padahal seharian cuma duduk doang?",
+    "Tenang, ini bisa jadi bukan salah kursi kerjamu.",
+    "Setiap kali kita diam terlalu lama, otot rasanya kayak terkunci rapat.",
+    "Berdasarkan penjelasan fisiologi, otot yang diam terlalu lama sering bikin aliran darah melambat dan oksigen ke jaringan otot berkurang.",
+    "Makanya badan gampang banget terasa kaku.",
+    "Duh, duduk terus bikin encok!",
+    "Begitu keluh kita pas sore menjelang.",
+    "Padahal ada cara mudah buat mengatasinya tanpa ribet.",
+    "Cukup luangkan waktu sebentar berdiri di sebelah meja kerja.",
+    "Lalu lakukan peregangan ringan seperti mengangkat tangan ke atas dan memutar bahu perlahan.",
+    "Rasakan tarikan lembut di area leher dan punggung bagian atas.",
+    "Gerakan sederhana ini ternyata bisa punya manfaat besar buat kesehatan fisik kita sehari-hari.",
+    "Penelitian di jurnal Occupational and environmental medicine (2016) menemukan: Program peregangan di tempat kerja memberikan bukti moderat dalam mencegah dan mengatasi gejala gangguan muskuloskeletal.",
+    "Hebat banget kan buat tubuh kita?",
+    "Aliran darah bisa jadi lancar kembali setelah otot diregangkan sejenak.",
+    "Tubuh sering terasa lebih ringan dan tidak gampang lemas.",
+    "Fokus kerja juga bisa balik lagi tanpa harus nunggu akhir pekan buat pergi pijat.",
+    "Yuk, mulai biasakan bergerak setiap beberapa jam sekali.",
+    "Coba deh lakukan sekarang juga pas kamu lagi senggang.",
+    "Bagian tubuh mana nih yang paling sering terasa pegal pas kerja?",
+    "Tulis di kolom komentar ya!"
+  ],
+  "visual": [
+    {
+      "label": "Punggung Kaku",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Bukan Salah Kursi",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otot Terkunci",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Aliran Darah Lambat",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Badan Kaku",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "baterai_habis",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Duduk Terus",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "marah",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Keluhan Sore Hari",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "jam",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Cara Mudah Atasi",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Berdiri Sejenak",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Peregangan Ringan",
+      "pose": "angkat",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Angkat tangan",
+        "Putar bahu",
+        "Tarik lembut",
+        "Ulangi perlahan"
+      ]
+    },
+    {
+      "label": "Tarikan Lembut",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Manfaat Besar",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pencegahan Muskuloskeletal",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "program peregangan",
+        "tempat kerja",
+        "bukti moderat",
+        "gejala muskuloskeletal"
+      ]
+    },
+    {
+      "label": "Manfaat Tubuh",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Aliran Darah",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "otot",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tubuh Ringan",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Fokus Kerja",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Mulai Bergerak",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Coba Sekarang",
+      "pose": "angkat",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "peregangan",
+        "senggang",
+        "sekarang",
+        "bergerak"
+      ]
+    },
+    {
+      "label": "Bagian Pegal",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "punggung",
+        "leher",
+        "bahu",
+        "pinggang"
+      ]
+    },
+    {
+      "label": "Kolom Komentar",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Kenapa Duduk Seharian Bikin Punggung Kaku?",
+    "deskripsi": "Duduk seharian sering bikin otot kaku karena aliran darah melambat dan kurang oksigen. Yuk, lakukan peregangan ringan di sebelah meja kerja agar tubuh kembali rileks.\n\nSumber: Occupational and environmental medicine (2016) https://doi.org/10.1136/oemed-2015-102992",
+    "hashtag": [
+      "peregangan",
+      "tipssehat",
+      "ergo",
+      "kesehatan"
+    ]
+  },
+  "musik": "semangat"
+}
