@@ -2,18 +2,26 @@
   "terbaik": [
     {
       "judul": "Kenapa Tidur Sering Tidak Nyenyak Padahal Sudah Lama?",
-      "tayangan": 1247
+      "tayangan": 1253
     },
     {
       "judul": "Kenapa Mandi Air Hangat Bikin Pikiran Kosong?",
-      "tayangan": 1152
+      "tayangan": 1155
     },
     {
       "judul": "Kenapa Scrolling HP Bikin Badan Remuk Paginya?",
-      "tayangan": 581
+      "tayangan": 653
+    },
+    {
+      "judul": "Kenapa Menyapu Lantai Bisa Bikin Pikiran Jadi Tenang?",
+      "tayangan": 8
     }
   ],
   "terburuk": [
+    {
+      "judul": "Kenapa Minum Kopi Malah Bikin Mengantuk?",
+      "tayangan": 4
+    },
     {
       "judul": "Cara Mudah Atasi Susah Tidur dan Overthinking Malam Hari",
       "tayangan": 4

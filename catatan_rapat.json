@@ -2,35 +2,35 @@
   "rapat": [
     {
       "siapa": "perencana",
-      "teks": "Alur riset 1992 kurang detail, tambahkan analogi sederhana agar menarik."
+      "teks": "Pilar curhat sudah pas, tambahkan contoh nyata remaja di awal."
     },
     {
       "siapa": "penulis",
-      "teks": "Kalimat solusi terlalu panjang, ringkas saja supaya langsung nyangkut."
+      "teks": "Kalimat riset terlalu kaku, ubah jadi bahasa tongkrongan santai."
     },
     {
       "siapa": "editor",
-      "teks": "Transisi antar adegan kurang mulus, perhalus cut-nya biar nyaman."
+      "teks": "Transisi visual terlalu cepat, perkecil durasi per adegan biar pas."
     },
     {
       "siapa": "sutradara",
-      "teks": "Pose talent kurang variatif, buat ekspresinya lebih hidup dan natural."
+      "teks": "Variasi latar kurang, maksimalkan suasana taman dan kamar."
     },
     {
       "siapa": "animator",
-      "teks": "Gerakan objek baterai habis kurang jelas, perbesar sedikit ukurannya."
+      "teks": "Objek otak besar kurang jelas, ganti animasi yang lebih interaktif."
     },
     {
       "siapa": "pemeriksa",
-      "teks": "Sumber jurnal perlu ditulis di layar agar lebih kredibel."
+      "teks": "Kutipan jurnal tahun 2011 perlu disederhanakan agar mudah dipahami."
     }
   ],
   "pelajaran": [
-    "Pertahankan durasi video tetap panjang agar pesan tersampaikan utuh.",
     "Gunakan kalimat pembuka yang langsung memancing rasa penasaran penonton.",
     "Perhalus efek transisi teks dan objek agar enak dilihat mata.",
     "Pastikan instruksi visual selaras dengan emosi pada naskah cerita.",
     "Hindari klaim medis asumtif dan gunakan bahasa yang lebih santai.",
-    "Sertakan sumber jurnal di layar untuk memperkuat kredibilitas fakta."
+    "Sertakan sumber jurnal di layar untuk memperkuat kredibilitas fakta.",
+    "Sesuaikan bahasa naskah riset agar tetap santai dan mudah dicerna."
   ]
 }

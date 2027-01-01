@@ -1,0 +1,199 @@
+{
+  "pilar": "curhat",
+  "riset": {
+    "bagian": "kosong",
+    "judul": "Beyond Homophily: A Decade of Advances in Understanding Peer Influence Processes.",
+    "jurnal": "Journal of research on adolescence : the official journal of the Society for Research on Adolescence",
+    "tahun": "2011",
+    "url": "https://doi.org/10.1111/j.1532-7795.2010.00721.x",
+    "temuan": "Penelitian mengkaji berbagai proses pengaruh sebaya dan kondisi dinamika pertemanan."
+  },
+  "judul": "Kenapa Remaja Bisa Gampang Ikut-ikutan Teman Sebaya?",
+  "kalimat": [
+    "Pernah nggak sih heran kenapa remaja gampang banget nurutin kelakuan teman sebaya?",
+    "Waktu nongkrong bareng, kamu mendadak ikut-ikutan gaya bicara mereka tanpa mikir panjang.",
+    "Kebingungan menghadapi proses pengaruh teman sebaya pada masa remaja sering bikin cemas.",
+    "Hal ini terjadi karena otak remaja sangat peka terhadap sinyal sosial dan penerimaan kelompok.",
+    "Sebuah penelitian tahun 2011 menemukan: Penelitian mengkaji berbagai proses pengaruh sebaya dan kondisi dinamika pertemanan.",
+    "Proses adaptasi sosial ini membantu remaja merasa diakui dan diterima oleh lingkungan sekitar.",
+    "Tapi tenang, bukan berarti kamu kehilangan jati diri sepenuhnya kok.",
+    "Ada tiga langkah praktis buat menghadapinya dengan santai.",
+    "Pertama, kenali sumber pengaruh yang sering datang dari lingkungan terdekatmu.",
+    "Kedua, amati kondisi yang bisa memicu keinginanmu buat ikut-ikutan orang lain.",
+    "Ketiga, pahami cara kerjanya supaya kamu bisa tetap jadi diri sendiri.",
+    "Memahami pengaruh teman sebaya adalah hal normal yang bisa dialami semua orang.",
+    "Coba ceritakan pengalamanmu menghadapi situasi ini di kolom komentar ya!"
+  ],
+  "visual": [
+    {
+      "label": "Pengaruh Teman Sebaya",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ikut Gaya Bicara",
+      "pose": "minum",
+      "latar": "taman",
+      "benda": "botol",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Bikin Cemas Bingung",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "petir",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Otak Peka Sosial",
+      "pose": "tunjuk",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Riset Pengaruh Sebaya",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Proses pengaruh sebaya",
+        "Dinamika pertemanan"
+      ]
+    },
+    {
+      "label": "Diakui dan Diterima",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Tetap Jati Diri",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Langkah Praktis",
+      "pose": "angkat",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Kenali sumber",
+        "Amati kondisi",
+        "Pahami cara"
+      ],
+      "kunci": {
+        "latar": "kamar",
+        "pose": "baca",
+        "benda": "buku"
+      }
+    },
+    {
+      "label": "Kenali Sumber",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Amati Kondisi",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pahami Cara Kerja",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "kamar",
+        "pose": "pikir",
+        "benda": "otak"
+      }
+    },
+    {
+      "label": "Hal Normal",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Heran Remaja",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim penelitian tahun 2011 cukup umum dan didukung ilmu perkembangan saraf dan sosial remaja.",
+      "Secara keseluruhan kalimat dan visual sesuai dan aman."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Kenapa Remaja Gampang Ikut Gaya Teman Sebaya?",
+    "deskripsi": "Otak remaja sangat peka terhadap sinyal sosial dan penerimaan kelompok yang membuat mereka mudah terpengaruh. Kenali tiga langkah santai untuk tetap menjadi diri sendiri di tengah tekanan sosial.\n\nSumber: Journal of research on adolescence : the official journal of the Society for Research on Adolescence (2011) https://doi.org/10.1111/j.1532-7795.2010.00721.x",
+    "hashtag": [
+      "remaja",
+      "temansebaya",
+      "psikologi",
+      "sosial",
+      "dirisendiri"
+    ]
+  },
+  "musik": "tenang"
+}
