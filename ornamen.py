@@ -25,6 +25,39 @@ BAWAAN = {
     "kaca pembesar": [S("#8A5A3B", 24, (25, 25), (75, 75)), L(-15, -15, 55, "#9FE8FF"), L(-32, -32, 12, "#FFFFFF")],
 }
 
+BAWAAN.update({
+    "gelas": [P("#BFE6F2", (-45, -65), (45, -65), (32, 70), (-32, 70)), P("#4FC3F7", (-36, -15), (36, -15), (29, 60), (-29, 60))],
+    "botol": [K(-16, -90, 16, -55, "#2E3A5C", 6), K(-38, -60, 38, 80, "#FFFFFF", 22), K(-36, -5, 36, 35, "#FF6B4A", 4)],
+    "kopi": [S("#FFFFFF", 16, (40, -20), (68, -8), (40, 25)), K(-50, -40, 45, 55, "#FFFFFF", 18), K(-40, -34, 35, -18, "#7A4A2A", 6)],
+    "hp": [K(-42, -75, 42, 75, "#3A4058", 16), L(-18, -48, 11, "#0D0F18"), L(0, -28, 11, "#0D0F18")],
+})
+
+# benda yang wajar dipegang tangan; selain ini tetap melayang sebagai ikon
+DIPEGANG = ("buku", "diary", "catatan", "hp", "ponsel", "gelas", "cangkir", "kopi", "teh", "botol", "kunci", "tas",
+            "kaca pembesar", "pensil", "pulpen", "surat", "kertas", "payung", "kue", "apel", "bunga", "hadiah", "kado",
+            "kamera", "remote", "sikat gigi", "handuk", "bantal", "dompet", "uang", "piring", "sendok")
+SAMA = {"diary": "buku", "catatan": "buku", "buku harian": "buku", "ponsel": "hp", "cangkir": "kopi", "teh": "kopi"}
+
+def pegang(visual):
+    ada = pustaka()
+    for v in visual:
+        if v.get("ilustrasi") or v.get("tirai") or v.get("rebah"):
+            continue
+        nama = str(v.get("ornamen") or v.get("benda") or "")
+        if not any(re.search(rf"\b{k}\b", nama) for k in DIPEGANG):
+            continue
+        nama = SAMA.get(nama, nama)
+        pose = v.get("pose")
+        v.update(benda="kosong", benda_2="")
+        v.pop("ornamen", None)
+        # tangan sudah memegang atau menulis: jangan digandakan
+        if pose in ("baca", "belajar", "main_hp"):
+            continue
+        if nama in ada:
+            v["barang"] = nama
+            if pose != "duduk":
+                v["pose"] = "pegang"
+
 def angka(v, batas=100):
     return max(-batas, min(batas, float(v)))
 

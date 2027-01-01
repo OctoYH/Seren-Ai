@@ -337,7 +337,7 @@ def anggota(d, titik, warna, tebal):
     x, y = titik[-1]
     d.ellipse([x-22, y-22, x+22, y+22], warna, G, 6)
 
-def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False, rasa=""):
+def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False, rasa="", barang=""):
     if baju == "#FF6B4A":
         baju = "#19B3A6"
     gelap = tuple(int(int(baju[i:i+2], 16)*0.78) for i in (1, 3, 5))
@@ -412,6 +412,8 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
             tuju = ((x+k*120, y+165), (x+k*135+int(math.sin(t*7)*40), y+220))
         elif pose == "lemas":
             tuju = ((x+k*100, y+190), (x+k*95, y+292))
+        elif pose == "pegang" and k == 1:
+            tuju = ((x+160, y+175), (x+112, y+150))
         elif pose == "baca":
             tuju = ((x+k*120, y+185), (x+k*78, y+150))
         elif pose == "main_hp":
@@ -530,6 +532,16 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
         for k in (-1, 1):
             jy = hy-40 + (t*120+60*k) % 130
             d.ellipse([kx+k*140-13, jy, kx+k*140+13, jy+34], "#4FC3F7", G, 4)
+    if barang:                       # benda di tangan, jari digambar di atasnya
+        if pose == "duduk":
+            bx, by = x, y+235
+        else:
+            bx, by = x+112, y+150
+        isi = ornamen.pustaka().get(barang)
+        if isi:
+            ornamen.lukis(d, isi, bx, by-48, 0.8)
+            for j in (-1, 0, 1):
+                d.ellipse([bx+j*17-11, by-10, bx+j*17+11, by+14], "#FFD9B3", G, 4)
     if pose == "main_hp":
         d.rounded_rectangle([x-48, y+78, x+48, y+202], 18, "#3A4058", G, 7)
         d.rounded_rectangle([x-38, y+88, x+4, y+130], 10, "#262A3D", G, 3)     # modul kamera
@@ -760,14 +772,15 @@ def gambar(t, durasi, teks, v, warna):
     elif lawan:
         reaksi = {"senang": "senang", "lemas": "tunjuk", "tunjuk": "pikir", "minum": "senang"}.get(v.get("pose"), "diam")
         tempel(190-geser, 0.7, t+1.3, reaksi, False, *lawan)
-        tempel(500+geser, 0.8, t, v.get("pose"), int(t*8) % 2, rasa=v.get("rasa_", v.get("rasa", "")))
+        tempel(500+geser, 0.8, t, v.get("pose"), int(t*8) % 2, rasa=v.get("rasa_", v.get("rasa", "")), barang=v.get("barang", ""))
     else:
         posisi_x = (360, 360, 415, 305)[n % 4] if not v.get("daftar") else 360
         besar = 1.0 if n % 3 != 2 else 0.65+0.35*(mulus(t/0.35)+math.sin(mulus(t/0.35)*math.pi)*0.15)
         if v.get("pose") in ("belajar", "dengar", "duduk"):
             posisi_x, besar, geser, pipih = 360, 1.0, 0, 0
         tempel(posisi_x+geser, besar, t, v.get("pose"), int(t*8) % 2 if v.get("pose") != "dengar" else 0,
-               rasa=v.get("rasa_", v.get("rasa", "")))
+               rasa=v.get("rasa_", v.get("rasa", "")),
+               barang=v.get("barang", ""))
     d = ImageDraw.Draw(im, "RGBA")
     if v.get("tirai"):
         for i in range(8):
@@ -1192,6 +1205,7 @@ for n, (teks, v) in enumerate(zip(kalimat, visual)):
 
 ilustrasi.pilih(kalimat, visual, data.get("riset"))
 ornamen.pasang(kalimat, visual, data.get("pilar"))
+ornamen.pegang(visual)
 
 daftar = []
 for n, teks in enumerate(kalimat):
