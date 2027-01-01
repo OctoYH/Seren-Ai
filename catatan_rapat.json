@@ -2,27 +2,27 @@
   "rapat": [
     {
       "siapa": "perencana",
-      "teks": "Transisi antar adegan kurang mulus, perlu ditambah jeda waktu."
+      "teks": "Alur riset 1992 kurang detail, tambahkan analogi sederhana agar menarik."
     },
     {
       "siapa": "penulis",
-      "teks": "Ada klaim medis asumtif, mari ubah bahasanya jadi opini."
+      "teks": "Kalimat solusi terlalu panjang, ringkas saja supaya langsung nyangkut."
     },
     {
       "siapa": "editor",
-      "teks": "Potongan gambar di bagian tengah terlalu cepat, perlambat dikit."
+      "teks": "Transisi antar adegan kurang mulus, perhalus cut-nya biar nyaman."
     },
     {
       "siapa": "sutradara",
-      "teks": "Ekspresi talent kurang lemas saat adegan pulang kerja."
+      "teks": "Pose talent kurang variatif, buat ekspresinya lebih hidup dan natural."
     },
     {
       "siapa": "animator",
-      "teks": "Efek visual baju longgar kurang jelas, perjelas animasinya."
+      "teks": "Gerakan objek baterai habis kurang jelas, perbesar sedikit ukurannya."
     },
     {
       "siapa": "pemeriksa",
-      "teks": "Durasi udah pas, tapi validasi fakta medis perlu diperketat."
+      "teks": "Sumber jurnal perlu ditulis di layar agar lebih kredibel."
     }
   ],
   "pelajaran": [
@@ -31,6 +31,6 @@
     "Perhalus efek transisi teks dan objek agar enak dilihat mata.",
     "Pastikan instruksi visual selaras dengan emosi pada naskah cerita.",
     "Hindari klaim medis asumtif dan gunakan bahasa yang lebih santai.",
-    "Buat dialog talent terdengar lebih natural dan membumi."
+    "Sertakan sumber jurnal di layar untuk memperkuat kredibilitas fakta."
   ]
 }

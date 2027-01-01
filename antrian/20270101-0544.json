@@ -1,0 +1,308 @@
+{
+  "riset": {
+    "bagian": "kosong",
+    "judul": "Caffeine and the central nervous system: mechanisms of action, biochemical, metabolic and psychostimulant effects.",
+    "jurnal": "Brain research. Brain research reviews",
+    "tahun": "1992",
+    "url": "https://doi.org/10.1016/0165-0173(92)90012-b",
+    "temuan": "kafein bekerja dengan cara menghambat reseptor adenosin di dalam tubuh"
+  },
+  "judul": "Kok Ngantuk Malah Abis Minum Kopi?",
+  "kalimat": [
+    "Pernah nggak, abis ngopi di meja kerja bukannya melek malah jadi pengen tidur?",
+    "Padahal niat awalnya biar kerjaan cepet selesai.",
+    "Kamu pasti bingung sendiri padahal udah nenggak secangkir kopi hitam pekat.",
+    "Usut punya usut, ada penjelasan dari para ahli.",
+    "Sebuah penelitian tahun 1992 menemukan: kafein bekerja dengan cara menghambat reseptor adenosin di dalam tubuh.",
+    "Zat ini biasanya bisa bikin kamu ngerasa ngantuk seiring berjalannya waktu.",
+    "Tapi, kalau tubuh kamu emang udah kelelahan banget, efeknya bisa jadi beda.",
+    "Zat stimulan ini sering kali nggak mampu ngelawan rasa capek yang numpuk.",
+    "Akhirnya, kantuk berat malahan dateng nyerang pas kamu lagi jam kerja.",
+    "Minuman ini bukan pengganti waktu istirahat yang bener.",
+    "Biar nggak salah kaprah, yuk coba lakuin beberapa langkah gampang ini setiap hari.",
+    "Pertama, kenali dulu batasan tubuh nerima zat tersebut.",
+    "Jangan asal minum tanpa tau kapasitas diri sendiri.",
+    "Kedua, jangan biasakan gantiin waktu tidur pakai minuman itu.",
+    "Tubuh tetap butuh istirahat total buat pulihin energi.",
+    "Ketiga, rasakan sendiri gimana reaksi tubuh pas lagi ngopi.",
+    "Kalau badan malah lemes, itu tandanya kamu harus rehat.",
+    "Intinya, pahami sinyal tubuh sendiri ya.",
+    "Jangan pernah diporsir kalau emang udah waktunya tidur.",
+    "Pernah ngalamin kejadian kayak gini juga nggak?",
+    "Coba tulis pengalaman kamu di kolom komentar bawah, ya!",
+    "Biar kita bisa saling tahu cerita seru lainnya."
+  ],
+  "visual": [
+    {
+      "label": "Kopi Bikin Ngantuk",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "botol",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "kantor",
+        "pose": "lemas",
+        "benda": "kopi"
+      }
+    },
+    {
+      "label": "Niatnya Produktif",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "marah",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "kantor",
+        "pose": "belajar",
+        "benda": "laptop"
+      }
+    },
+    {
+      "label": "Misteri Kopi",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Penjelasan Ahli",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Riset 1992",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Zat Adenosin",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tubuh Lelah",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "baterai_habis",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kafein Kalah",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "petir",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kantuk Menyerang",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "kantor",
+        "pose": "lemas",
+        "benda": "laptop"
+      }
+    },
+    {
+      "label": "Bukan Pengganti Tidur",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "botol",
+      "rasa": "marah",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Solusi Mudah",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Kenali batasan",
+        "Jangan paksakan",
+        "Istirahat cukup",
+        "Dengar tubuh"
+      ]
+    },
+    {
+      "label": "Kenali Batasan",
+      "pose": "angkat",
+      "latar": "taman",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jangan Asal Minum",
+      "pose": "tunjuk",
+      "latar": "hijau",
+      "benda": "botol",
+      "rasa": "marah",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jangan Ganti Tidur",
+      "pose": "lemas",
+      "latar": "hijau",
+      "benda": "kosong",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Istirahat Total",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "bantal",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "kamar",
+        "pose": "lemas",
+        "benda": "kosong"
+      }
+    },
+    {
+      "label": "Reaksi Tubuh",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Waktunya Rehat",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pahami Sinyal Tubuh",
+      "pose": "tunjuk",
+      "latar": "taman",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jangan Diporsir",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "bantal",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "kamar",
+        "pose": "lemas",
+        "benda": "kosong"
+      }
+    },
+    {
+      "label": "Pengalaman Kamu",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "kosong",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kolom Komentar",
+      "pose": "tunjuk",
+      "latar": "sekolah",
+      "benda": "hp",
+      "rasa": "senang",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Cerita Seru",
+      "pose": "angkat",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "teman",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim mengenai kafein dan reseptor adenosin sudah sesuai secara ilmiah.",
+      "Visual, latar, dan properti yang digunakan konsisten dengan narasi yang disampaikan."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Kenapa Minum Kopi Malah Bikin Mengantuk?",
+    "deskripsi": "Kopi sering kali gagal melawan rasa lelah yang menumpuk karena tubuh sebenarnya butuh istirahat total. Yuk, kenali batasan tubuh dan mulai dengarkan sinyal alami saat sudah waktunya tidur.\n\nSumber: Brain research. Brain research reviews (1992) https://doi.org/10.1016/0165-0173(92)90012-b",
+    "hashtag": [
+      "tipssehat",
+      "faktakopi",
+      "istirahatcukup"
+    ]
+  },
+  "musik": "serius"
+}
