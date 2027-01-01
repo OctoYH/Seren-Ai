@@ -12,6 +12,7 @@ def cari(agent, ide):
     studi = [{"no": i, "judul": h.get("title", ""), "abstrak": re.sub(r"<[^>]+>", " ", h.get("abstractText", ""))[:2500]}
              for i, h in enumerate(hasil)]
     p = agent('Kamu peneliti yang ketat. Pilih SATU studi yang temuannya LANGSUNG mendukung ide. Jika tidak ada, balas {"no":-1}. '
+              'Studi harus membahas bagian tubuh, kelompok orang, dan kondisi yang sama dengan ide; kalau berbeda anggap tidak ada. '
               'Balas JSON {"no":0,"kutipan":"salin persis satu kalimat hasil dari abstrak","temuan":"satu kalimat Indonesia, '
               'tidak melebihi isi kutipan, tanpa angka tambahan"}', json.dumps({"ide": ide, "studi": studi}, ensure_ascii=False), True)
     i = p.get("no", -1)

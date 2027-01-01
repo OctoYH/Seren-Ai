@@ -24,7 +24,7 @@ def agent(peran, tugas, sebagai_json=False):
                   "Jangan menyebut nama jurnal, penelitian, universitas, atau angka riset.")
         if RISET:
             peran += (f"\nPENGECUALIAN: sebut tepat satu kali, dalam satu kalimat, bahwa penelitian di jurnal {RISET['jurnal']} "
-                      f"({RISET['tahun']}) menemukan: {RISET['temuan']} Jangan menambah klaim atau angka lain.")
+                      f"({RISET['tahun']}) menemukan: {RISET['temuan']} Jangan menambah klaim atau angka lain, dan jangan memperluas temuan ke bagian tubuh atau manfaat lain.")
     siapa = next((n for k, n in (("perencana", "perencana"), ("penulis", "penulis"), ("editor", "editor"),
         ("sutradara", "sutradara"), ("animator", "animator"), ("visual", "animator"), ("pemeriksa", "pemeriksa"),
         ("metadata", "editor"), ("musik", "sutradara")) if k in awal), "editor")

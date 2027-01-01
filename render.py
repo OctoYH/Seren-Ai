@@ -172,6 +172,22 @@ def latar(d, nama, t, warna, kasur=True):
             for x in (50, 270, 490):
                 d.rectangle([x, 290, x+180, 620], "#DFF1FA", G, 8)
             d.rectangle([0, 820, 190, 850], "#5B3B2A", G, 5)
+    elif nama == "meja_kerja":
+        d.rectangle([0, 0, W, H], "#E8B98A")
+        d.rectangle([0, 920, W, H], "#7A5540")
+        d.rounded_rectangle([50, 320, 310, 345], 8, "#8A5A3B", G, 5)        # rak buku
+        for i, c in enumerate(("#D94F70", "#2B7BC4", "#139A8B", "#FFD21F", "#6C4AB6")):
+            d.rectangle([70+i*38, 250+i % 2*14, 100+i*38, 320], c, G, 4)
+        d.ellipse([520, 250, 650, 380], "#FFF8E7", G, 8)                    # jam dinding
+        d.line([(585, 315), (585, 270)], fill=G, width=8)
+        d.line([(585, 315), (585+35*math.cos(t), 315+35*math.sin(t))], fill="#E5533D", width=6)
+        d.rectangle([0, 760, 220, 790], "#5B3B2A", G, 6)                    # meja
+        d.rectangle([25, 790, 45, 920], "#5B3B2A", G, 4)
+        d.rounded_rectangle([45, 640, 185, 735], 10, "#2E3A5C", G, 6)       # monitor
+        d.line([(115, 735), (115, 760)], fill=G, width=12)
+        for k in (-1, 0, 1):                                                # tanaman
+            d.ellipse([640+k*38-28, 770-abs(k)*-20-70, 640+k*38+28, 790-abs(k)*-20], "#3E9B5F", G, 5)
+        d.rounded_rectangle([605, 830, 680, 920], 12, "#C96A3D", G, 6)
     elif nama == "kamar_mandi":
         d.rectangle([0, 0, W, H], "#BFE6EE")
         for x in range(0, W, 90):
@@ -332,7 +348,23 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
     u = min(1.0, t/0.45) - 1
     u = 1 + 2.7*u**3 + 1.7*u**2          # gerak luwes dengan sedikit membal
     kx = x + int(math.sin(t*2)*7)        # kepala bergoyang halus
-    for k in (() if pose == "duduk" else (-1, 1)):   # kaki dan sepatu
+    if pose == "kursi":
+        y = 672 + int(math.sin(t*3)*3)
+        kx = x + int(math.sin(t*2)*7)
+        d.rounded_rectangle([x-135, y+5, x+135, y+235], 34, "#4A5578", G, 8)        # sandaran
+        d.line([(x, y+255), (x, 985)], fill=G, width=30)
+        d.line([(x-110, 990), (x+110, 990)], fill=G, width=22)
+        for k in (-1, 0, 1):
+            d.ellipse([x+k*110-17, 985, x+k*110+17, 1019], "#2A2F45", G, 5)
+        d.rounded_rectangle([x-150, y+232, x+150, y+272], 18, "#5B6890", G, 7)      # dudukan
+        for k in (-1, 1):
+            kaki = [(x+k*40, y+228), (x+k*100, y+252), (x+k*92, 985)]
+            d.line(kaki, fill=G, width=54, joint="curve")
+            d.line(kaki, fill=celana, width=40, joint="curve")
+            d.rounded_rectangle([x+k*100-38, 970, x+k*100+38, 1004], 16, G)
+    if pose == "leher":
+        kx = x + int(math.sin(t*2.4)*42)     # kepala miring kiri-kanan
+    for k in (() if pose in ("duduk", "kursi") else (-1, 1)):   # kaki dan sepatu
         langkah = max(0, math.sin(t*7+(k > 0)*math.pi))*34 if pose == "jalan" else 0
         y -= int(langkah)
         d.line([(x+k*38, y+225), (x+k*48, y+370)], fill=G, width=48)
@@ -383,6 +415,16 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
             tuju = ((x+160, y+125), (x+90, y+25))
         elif pose == "duduk":
             tuju = ((x+k*130, y+180), (x+k*128, y+250))
+        elif pose == "kursi":
+            tuju = ((x+k*125, y+170), (x+k*70, y+232))
+        elif pose == "regang":          # dua tangan ke atas, condong kiri-kanan
+            ayun = int(math.sin(t*2.6)*38)
+            tuju = ((x+k*178+ayun//2, y-25), (x+k*142+ayun, y-205))
+        elif pose == "bahu_putar":      # siku berputar, tangan di bahu
+            a = t*4.5
+            tuju = ((x+k*(172+math.cos(a)*26), y+105+math.sin(a)*55), (x+k*78, y+88+math.sin(a)*12))
+        elif pose == "leher" and k == 1:
+            tuju = ((x+185, y+55), (x+150+int(math.sin(t*2.4)*20), y-85))
         elif pose == "belajar":
             tuju = ((x+k*135, y+178), (x+k*75+(int(math.sin(t*11)*14) if k == 1 else 0), y+212))
         elif pose == "diam":
@@ -499,6 +541,11 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
             d.line([(x, y+120), (x+k*100, y+95), (x+k*100, y+200), (x, y+222), (x, y+120)], fill=G, width=7)
             for j in range(3):
                 d.line([(x+k*18, y+140+j*22), (x+k*84, y+124+j*22)], fill="#9A9AA8", width=5)
+    if pose in ("bahu_putar", "leher"):     # panah arah gerakan
+        pusat = [(x-215, y+60), (x+215, y+60)] if pose == "bahu_putar" else [(x, hy-205)]
+        for i, (ax, ay) in enumerate(pusat):
+            awal = (t*160) % 360 if pose == "bahu_putar" else 200
+            d.arc([ax-45, ay-45, ax+45, ay+45], awal, awal+140 if pose == "leher" else awal+250, "#FFE14D", 12)
     if pose == "minum":
         d.rounded_rectangle([x+40, y-25, x+100, y+85], 18, "white", G, 7)
 
@@ -679,6 +726,10 @@ def gambar(t, durasi, teks, v, warna):
     geser = masuk*(-200 if n % 2 else 200) if n % 3 != 2 else 0
     pipih = math.sin(min(1, max(0, t-0.3)/0.35)*math.pi)*0.05
     rebah = bool(v.get("rebah"))
+    gerak = v.get("gerak")
+    if gerak:       # ganti gerakan di tengah kalimat bila ada dua
+        v = dict(v, pose=gerak[min(len(gerak)-1, int(t/durasi*len(gerak)))])
+        lawan, geser = None, 0
     if rebah:
         lawan = None
     def tempel(cx, skala, *arg, **kw):
@@ -690,10 +741,15 @@ def gambar(t, durasi, teks, v, warna):
             ilustrasi.tidur(im, lapis, t)
         else:       # napas dan ayunan halus supaya tidak kaku
             lh2 = int(lh*(1+0.014*math.sin(t*4.2)))
-            kecil = lapis.resize((lw, lh2), Image.BILINEAR).rotate(math.sin(t*2.1)*1.7, resample=Image.BILINEAR, center=(lw/2, lh2*0.78))
+            kecil = lapis.resize((lw, lh2), Image.BILINEAR).rotate(0 if gerak else math.sin(t*2.1)*1.7, resample=Image.BILINEAR, center=(lw/2, lh2*0.78))
             im.paste(kecil, (int(cx-lw/2), int(1000-1000*lh2/H)), kecil)
-    if v.get("ilustrasi"):
+    if v.get("ilustrasi") == "jurnal" and t > durasi*0.5:     # kartu mengecil, Anggik menjelaskan
+        ilustrasi.kartu_kecil(im, t-durasi*0.5, v, font)
+        tempel(495, 0.78, t, "tunjuk", int(t*8) % 2)
+    elif v.get("ilustrasi"):
         ilustrasi.gambar(im, t, v, font)
+    elif gerak:
+        tempel(360, 1.0, t, v["pose"], int(t*8) % 2)
     elif lawan:
         reaksi = {"senang": "senang", "lemas": "tunjuk", "tunjuk": "pikir", "minum": "senang"}.get(v.get("pose"), "diam")
         tempel(190-geser, 0.7, t+1.3, reaksi, False, *lawan)
@@ -746,7 +802,7 @@ def gambar(t, durasi, teks, v, warna):
     p = mulus(t/durasi)
     mode = v.get("_n", 0) % 4
     z, fx, fy = 1+0.09*p, 0.5, 0.45
-    if rebah or v.get("ilustrasi"):
+    if rebah or gerak or v.get("ilustrasi"):
         mode = 0                  # tanpa zoom besar supaya tidak terpotong
     if mode == 1 and not v.get("daftar") and v.get("benda") in (None, "kosong"):    # close-up
         z, fy = 1.22+0.05*p, 0.5
@@ -1077,6 +1133,41 @@ for v in visual:      # perbaikan dari agent Kritikus menang atas aturan otomati
     if isinstance(v, dict) and isinstance(v.get("kunci"), dict):
         v.update(v["kunci"])
 
+# rapikan adegan supaya cocok dengan cerita (berlaku juga atas pilihan Gemini)
+kerja = bool(re.search(r"\bkursi|meja kerja|kantor", " ".join(kalimat).lower()))
+for n, (teks, v) in enumerate(zip(kalimat, visual)):
+    kecil = teks.lower()
+    v.pop("gerak", None)
+    if v.get("rebah") or v.get("tirai"):
+        continue
+    ganti_latar = ("kantor", "meja_kerja", "sinar")[n//2 % 3] if kerja else "sinar"
+    if not re.search(r"\b(malam|tidur|begadang)", kecil) and v.get("latar") in ("kota", "bintang"):
+        v["latar"] = ganti_latar
+    if kerja and v.get("latar") in ("kamar", "ruang_tamu", "sekolah", "kafe", "perpustakaan", "dapur", "pohon_apel"):
+        v["latar"] = ganti_latar
+    if kerja and v.get("latar") in ("kantor", "sinar", "meja_kerja", "taman"):
+        v["latar"] = ganti_latar
+    if v.get("latar") == "otak_besar" and not re.search(r"otak|pikir|ingat|fokus|memori", kecil):
+        v["latar"] = ganti_latar
+    if v.get("pose") == "baca" and not re.search(r"baca|buku", kecil):
+        v["pose"] = "tunjuk"
+    gerak = []
+    if re.search(r"tangan (ke )?atas|angkat(lah)? (kedua )?tangan|mengangkat (kedua )?tangan", kecil):
+        gerak.append("regang")
+    if re.search(r"\bbahu", kecil) and re.search(r"putar|regang", kecil):
+        gerak.append("bahu_putar")
+    if re.search(r"\bleher", kecil) and re.search(r"putar|regang|miring|tarik", kecil):
+        gerak.append("leher")
+    if not gerak and re.search(r"regang|bergerak|lakukan sekarang|coba deh|gerakan", kecil) and not re.search(r"jurnal|penelitian", kecil):
+        gerak = [("regang", "bahu_putar", "leher")[n % 3]]
+    if not gerak and re.search(r"duduk|kursi|encok", kecil) and not re.search(r"berdiri", kecil):
+        gerak = ["kursi"]
+    if v.get("pose") == "duduk" and kerja and not gerak:
+        gerak = ["kursi"]
+    if gerak:
+        v.update(gerak=gerak, pose=gerak[0], latar=v.get("latar"), benda="kosong",
+                 benda_2="", teman="", daftar=[], angka="")
+
 ilustrasi.pilih(kalimat, visual, data.get("riset"))
 
 daftar = []
@@ -1092,7 +1183,7 @@ for n, teks in enumerate(kalimat):
         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", mp3, "-c:v", "libx264",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "44100", "-shortest", mp4],
         stdin=subprocess.PIPE)
-    v["_n"], v["_jml"] = n, len(kalimat)
+    v["_n"], v["_jml"], v["_dur"] = n, len(kalimat), durasi
     v["waktu"] = WAKTU_KATA.get(n) if pakai_puck else None
     for i in range(math.ceil(durasi*FPS)):
         p.stdin.write(gambar(i/FPS, durasi, teks, v, WARNA[n % len(WARNA)]).tobytes())

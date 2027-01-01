@@ -6,8 +6,8 @@ G = "#1B1B2A"
 NAMA = {"hormon": "Hormon stres", "otak": "Otak", "jantung": "Jantung", "paru": "Paru-paru", "perut": "Lambung",
         "mata": "Mata", "tidur": "Otak saat tidur", "otot": "Otot dan sendi", "tubuh": "Tubuh"}
 KATA = (("hormon", r"kortisol|hormon|stres|cemas|dopamin|melatonin|adrenalin"), ("jantung", r"jantung|darah"),
-        ("paru", r"napas|bernapas|\bparu|oksigen"), ("perut", r"\b(makan|minum|perut|lambung|pencernaan|sarapan|kafein|kopi|gula)"),
-        ("mata", r"\bmata\b|layar|cahaya"), ("tidur", r"tidur|begadang|ngantuk"),
+        ("paru", r"napas|bernapas|\bparu|oksigen"), ("perut", r"\b((makan|minum)(an|lah|nya)?\b|perut|lambung|pencernaan|sarapan|kafein|kopi\b|gula\b)"),
+        ("mata", r"\bmata(mu|nya)?\b|layar|cahaya"), ("tidur", r"tidur|begadang|ngantuk"),
         ("otot", r"\botot|sendi|olahraga|jalan kaki|bergerak|peregangan|punggung|leher"),
         ("otak", r"otak|pikir|fokus|ingat|memori|saraf|belajar|konsentrasi|kebiasaan"),
         ("tubuh", r"tubuh|badan|energi|lelah|capek|sehat"))
@@ -30,7 +30,7 @@ def pilih(kalimat, visual, riset):
         jenis = ""
         if n == kartu:
             jenis = "jurnal"
-        elif 0 < n < akhir and not sebelum and n+1 != kartu and not v.get("rebah") and not v.get("tirai"):
+        elif 0 < n < akhir and not sebelum and n+1 != kartu and not v.get("rebah") and not v.get("tirai") and not v.get("gerak"):
             jenis = next((j for j, k in KATA if re.search(k, teks.lower())), "")
         if jenis:
             v.update(ilustrasi=jenis, daftar=[], angka="", teman="", benda="kosong", benda_2="", tirai=False, rasa="", rasa_="", pose="diam")
@@ -63,8 +63,13 @@ def kartu_jurnal(d, t, r, font):
             y += int(24*skala)
         if y < 890:
             break
-    for y, b, f, warna in susun:
+    sorot = [i for i, x in enumerate(susun) if x[3] == "#333333"]
+    for i, (y, b, f, warna) in enumerate(susun):
         if y < 890:
+            if i in sorot:          # stabilo menyapu baris temuan satu per satu
+                isi_ = min(1.0, max(0.0, (t-0.6)*2.2-sorot.index(i)))
+                if isi_ > 0:
+                    d.rectangle([94, y+naik-2, 94+(d.textlength(b, font=f)+12)*isi_, y+naik+f.size+6], "#FFE98A")
             d.text((100, y+naik), b, font=f, fill=warna)
     d.text((100, 930+naik), "Link sumber ada di deskripsi", font=font(28), fill="#C0392B")
 
@@ -156,6 +161,17 @@ def organ(im, jenis, t):
     im.paste(cahaya.filter(ImageFilter.GaussianBlur(20)), (0, 0), cahaya.filter(ImageFilter.GaussianBlur(20)))
     halus = cahaya.filter(ImageFilter.GaussianBlur(2))
     im.paste(halus, (0, 0), halus.split()[3].point(lambda a: int(a*0.85)))
+
+def kartu_kecil(im, t, v, font):
+    penuh = Image.new("RGB", im.size, "#0E1A33")
+    kartu_jurnal(ImageDraw.Draw(penuh, "RGBA"), 9, v["riset"], font)
+    p = min(1.0, t/0.35)
+    d = ImageDraw.Draw(im, "RGBA")
+    d.rectangle([0, 0, im.width, im.height], "#0E1A33")
+    potong = penuh.crop((56, 246, 664, 994))
+    s = 1-0.54*p
+    potong = potong.resize((int(608*s), int(748*s)), Image.BICUBIC)
+    im.paste(potong, (int(56+(14-56)*p), int(246+(330-246)*p+math.sin(t*2)*6)))
 
 def gambar(im, t, v, font):
     jenis = v["ilustrasi"]
