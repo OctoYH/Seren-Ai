@@ -1,0 +1,137 @@
+{
+  "pilar": "relate",
+  "riset": null,
+  "judul": "Kenapa Menghirup Aroma Kopi Tanpa Diminum Bisa Bikin Otak Langsung Fokus?",
+  "kalimat": [
+    "Pernah nggak kamu cium aroma kopi, tapi kepala mendadak terasa lebih nyala?",
+    "Padahal belum setetes pun kopi masuk ke mulutmu saat itu.",
+    "Anggik sering mengalami hal ini saat duduk di meja kerja dengan laptop menyala dan secangkir kopi hangat di samping catatan kecilnya.",
+    "Hal itu bisa terjadi karena molekul aroma kopi merangsang saraf penciuman yang terhubung ke area otak pengatur kewaspadaan.",
+    "Otak merespons sinyal tersebut dengan mengubah aktivitas sel saraf yang sering membuat pikiran lebih siap bekerja.",
+    "Sinyal aroma itu juga bisa membantu menurunkan beban stres di kepala lewat mekanisme relaksasi sensorik yang menenangkan.",
+    "Jadi, bisa jadi bukan kafein cairnya saja yang bekerja, melainkan sensasi uap aromanya yang memicu respons fokus.",
+    "Molekul aromanya bisa membantumu mendapatkan dorongan fokus secara bertahap tanpa harus meminumnya.",
+    "Coba letakkan secangkir kopi di dekat meja kerjamu sekarang juga untuk menemani aktivitasmu."
+  ],
+  "visual": [
+    {
+      "label": "Aroma Kopi",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "kopi",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tanpa Setetes",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "botol",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kebiasaan Anggik",
+      "pose": "main_hp",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "laptop menyala",
+        "cangkir kopi",
+        "catatan kecil"
+      ]
+    },
+    {
+      "label": "Saraf Penciuman",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Respons Otak",
+      "pose": "diam",
+      "latar": "otak_besar",
+      "benda": "petir",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Turunkan Stres",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sensasi Uap",
+      "pose": "senang",
+      "latar": "kantor",
+      "benda": "air",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Dorongan Fokus",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Letakkan Kopi",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "botol",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim mengenai aroma kopi yang dapat meningkatkan kewaspadaan dan fokus secara psikologis/sensorik adalah valid secara ilmiah (aromaterapi kopi).",
+      "Visual secara umum sudah sesuai dengan narasi kalimat yang disampaikan."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Narasi mengandung klaim tentang efek neurobiologis aroma kopi (merangsang saraf penciuman, menurunkan beban stres, memicu respons fokus) yang perlu diverifikasi kepastian ilmiahnya."
+    ]
+  },
+  "youtube": {
+    "judul": "Kenapa Cium Aroma Kopi Bisa Bikin Kepala Langsung Fokus",
+    "deskripsi": "Molekul aroma kopi di meja kerja dapat merangsang saraf otak untuk meningkatkan kewaspadaan tanpa harus meminumnya. Simak penjelasan lengkap mengenai efek relaksasi sensorik ini untuk menemani aktivitasmu.",
+    "hashtag": [
+      "aromakopi",
+      "fokuskerja",
+      "tipsbekerja",
+      "produktivitas",
+      "kesehatanmental"
+    ]
+  },
+  "musik": "tenang"
+}
