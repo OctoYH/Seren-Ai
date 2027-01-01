@@ -5,12 +5,9 @@ from PIL import Image, ImageDraw, ImageFilter
 G = "#1B1B2A"
 NAMA = {"hormon": "Hormon stres", "otak": "Otak", "jantung": "Jantung", "paru": "Paru-paru", "perut": "Lambung",
         "mata": "Mata", "tidur": "Otak saat tidur", "otot": "Otot dan sendi", "tubuh": "Tubuh"}
-KATA = (("hormon", r"kortisol|hormon|stres|cemas|dopamin|melatonin|adrenalin"), ("jantung", r"jantung|darah"),
-        ("paru", r"napas|bernapas|\bparu|oksigen"), ("perut", r"\b((makan|minum)(an|lah|nya)?\b|perut|lambung|pencernaan|sarapan|kafein|kopi\b|gula\b)"),
-        ("mata", r"\bmata(mu|nya)?\b|layar|cahaya"), ("tidur", r"tidur|begadang|ngantuk"),
-        ("otot", r"\botot|sendi|olahraga|jalan kaki|bergerak|peregangan|punggung|leher"),
-        ("otak", r"otak|pikir|fokus|ingat|memori|saraf|belajar|konsentrasi|kebiasaan"),
-        ("tubuh", r"tubuh|badan|energi|lelah|capek|sehat"))
+KATA = (("hormon", r"kortisol|hormon|dopamin|melatonin|adrenalin|adenosin"), ("jantung", r"jantung|pembuluh darah"),
+        ("paru", r"paru-paru|\bparu\b|bernapas|\bnapas"), ("perut", r"\b(perut|lambung|pencernaan)"),
+        ("otot", r"\botot|sendi|punggung|leher|peregangan"), ("otak", r"\botak|saraf"))
 
 BAGIAN = ("punggung", "leher", "bahu", "lengan", "kaki")
 
@@ -27,7 +24,7 @@ def pilih(kalimat, visual, riset):
                       ((jurnal and jurnal in t.lower()) or re.search(r"jurnal|penelitian|studi\b", t.lower()))), None)
         if kartu is None and akhir > 1:
             kartu = max(1, len(kalimat)//2)
-    sebelum = False
+    sebelum, jumlah = False, 0      # rontgen paling banyak 4, hanya saat organnya disebut
     for n, (teks, v) in enumerate(zip(kalimat, visual)):
         if v.get("rebah"):
             v.update(rasa_="ngantuk", rasa="ngantuk")
@@ -35,14 +32,14 @@ def pilih(kalimat, visual, riset):
         if n == kartu:
             jenis = "jurnal"
         elif 0 < n < akhir and not sebelum and n+1 != kartu and not v.get("rebah") and not v.get("tirai") and not v.get("gerak"):
-            jenis = next((j for j, k in KATA if re.search(k, teks.lower())), "")
+            jenis = next((j for j, k in KATA if jumlah < 4 and re.search(k, teks.lower())), "")
         if jenis:
             v.update(ilustrasi=jenis, daftar=[], angka="", teman="", benda="kosong", benda_2="", tirai=False, rasa="", rasa_="", pose="diam")
             if jenis == "jurnal":
                 v.update(riset=riset, label="SUMBER RISET")
             if jenis == "otot":
                 v["bagian"] = next((b for b in BAGIAN if b in teks.lower()), utama)
-        sebelum = bool(jenis)
+        sebelum, jumlah = bool(jenis), jumlah + bool(jenis and jenis != "jurnal")
 
 def bungkus(d, teks, f, lebar):
     baris = [""]

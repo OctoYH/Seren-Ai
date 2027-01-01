@@ -9,7 +9,7 @@ lapor("rapat", "rapat", "rapat evaluasi")
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 tugas = ("Ini rapat evaluasi tim pembuat video pendek. Agent: perencana, penulis, editor, sutradara, animator, pemeriksa. "
     "Dari naskah dan rencana visual berikut, tiap agent menyebut SATU kekurangan nyata di bagiannya dan perbaikannya, "
-    "santai, maksimal 12 kata. Jangan mengarang data penonton. Durasi video WAJIB 1 sampai 2 menit (210-260 kata): jangan pernah menyarankan memendekkan video. Lalu tulis maksimal 6 pelajaran singkat untuk konten berikutnya, "
+    "santai, maksimal 12 kata. Jangan mengarang data penonton. Durasi video 60 sampai 75 detik (150-170 kata): padat, jangan menyarankan memanjangkan. Lalu tulis maksimal 6 pelajaran singkat untuk konten berikutnya, "
     "gabungkan dengan pelajaran lama yang masih relevan.\n"
     'Balas JSON {"rapat":[{"siapa":"perencana","teks":"..."}],"pelajaran":["..."]}\n'
     + json.dumps({"konten": naskah, "pelajaran_lama": lama["pelajaran"]}, ensure_ascii=False))

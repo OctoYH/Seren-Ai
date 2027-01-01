@@ -20,6 +20,10 @@ RISET = None
 def agent(peran, tugas, sebagai_json=False):
     awal = peran[:60].lower()
     if any(k in awal for k in ("penulis", "editor")):
+        peran += ("\nAturan isi: masalah utama harus sudah jelas dalam dua kalimat pertama. Tanpa kalimat pengisi dan tanpa mengulang gagasan. "
+                  "Beri penjelasan sebab-akibat yang masuk akal secara ilmiah dan sudah umum diketahui, pakai kata bisa atau membantu, "
+                  "tanpa angka dan tanpa menyajikan dugaan atau mitos sebagai fakta. Ajakan di akhir cukup satu kalimat.")
+    if any(k in awal for k in ("penulis", "editor")):
         peran += ("\nNarasi hanya membahas topik. Jangan pernah menyebut video ini, durasi, panjang, atau naskah. "
                   "Jangan menyebut nama jurnal, penelitian, universitas, atau angka riset.")
         if RISET:
@@ -83,13 +87,13 @@ for coba in range(3):     # ganti topik bila tidak ada jurnal yang cocok
 if RISET:
     ide = RISET.pop("ide")
 print("Sumber riset:", RISET["url"] if RISET else "tidak ada (tanpa klaim riset)", flush=True)
-draf = agent("Kamu penulis voice-over bahasa Indonesia santai, kalimat pendek, 230 sampai 260 kata (sekitar 90 detik), berupa cerita yang mengalir tanpa mengulang. "
+draf = agent("Kamu penulis voice-over bahasa Indonesia santai, kalimat pendek, 150 sampai 170 kata (sekitar 70 detik), berupa cerita yang mengalir tanpa mengulang. "
     "Jangan mengarang fakta atau angka. Balas narasinya saja.", json.dumps(ide, ensure_ascii=False))
-naskah = agent("Kamu editor. Perbaiki naskah agar jelas tanpa memendekkannya; panjang tetap 230 sampai 260 kata. Jangan menyatakan dugaan atau penyederhanaan ilmiah sebagai fakta; pakai kata sering atau bisa jadi. Hindari janji mutlak seperti pasti berhasil atau mustahil gagal, juga pada label. Balas narasi final saja, tanpa markdown.", draf)
+naskah = agent("Kamu editor. Perbaiki naskah agar jelas tanpa memendekkannya; panjang tetap 150 sampai 170 kata. Jangan menyatakan dugaan atau penyederhanaan ilmiah sebagai fakta; pakai kata sering atau bisa jadi. Hindari janji mutlak seperti pasti berhasil atau mustahil gagal, juga pada label. Balas narasi final saja, tanpa markdown.", draf)
 for percobaan in range(2):   # pastikan durasinya minimal sekitar 1 menit
-    if len(naskah.split()) >= 200:
+    if len(naskah.split()) >= 145:
         break
-    naskah = agent("Kamu penulis. Panjangkan naskah menjadi 230 sampai 260 kata dengan contoh nyata, "
+    naskah = agent("Kamu penulis. Panjangkan naskah menjadi 150 sampai 170 kata dengan contoh nyata, "
         "tanpa mengarang fakta. Balas narasi saja.", naskah)
 
 def periksa_naskah(teks):
@@ -101,15 +105,15 @@ for putaran in range(2):   # naskah direvisi sesuai catatan, lalu diperiksa lagi
     if cek_naskah.get("layak", True):
         break
     naskah = agent("Kamu editor. Perbaiki HANYA bagian yang disebut di catatan (lunakkan atau hapus klaimnya). "
-        "Panjang tetap 230 sampai 260 kata. Balas narasi final saja, tanpa markdown.",
+        "Panjang tetap 150 sampai 170 kata. Balas narasi final saja, tanpa markdown.",
         json.dumps({"naskah": naskah, "catatan": cek_naskah.get("catatan")}, ensure_ascii=False))
     cek_naskah = periksa_naskah(naskah)
 if not cek_naskah.get("layak", True):
     print("PERINGATAN: naskah masih perlu dicek manual:", cek_naskah.get("catatan"), flush=True)
 for ulang in range(3):   # revisi bisa memendekkan naskah
-    if len(naskah.split()) >= 210:
+    if len(naskah.split()) >= 145:
         break
-    naskah = agent("Kamu penulis. Panjangkan naskah menjadi 230 sampai 260 kata dengan contoh nyata, "
+    naskah = agent("Kamu penulis. Panjangkan naskah menjadi 150 sampai 170 kata dengan contoh nyata, "
         "tanpa mengarang fakta atau klaim baru. Balas narasi saja.", naskah)
     cek_naskah = periksa_naskah(naskah)
 print("Jumlah kata:", len(naskah.split()), flush=True)

@@ -1167,6 +1167,16 @@ for n, (teks, v) in enumerate(zip(kalimat, visual)):
         v.update(gerak=gerak, pose=gerak[0], latar=v.get("latar"), benda="kosong",
                  benda_2="", teman="", daftar=[], angka="")
 
+# latar mengikuti waktu cerita, dan cangkir hanya saat memang ada minuman
+pagi = any(re.search(r"\bpagi", t.lower()) for t in kalimat[:6])
+for n, (teks, v) in enumerate(zip(kalimat, visual)):
+    kecil = teks.lower()
+    if v.get("benda") == "kopi" and not re.search(r"\b(kopi|ngopi|teh|kafein)", kecil):
+        v["benda"] = "kosong"
+    if pagi and v.get("latar") in ("kamar", "bintang", "kota") and not v.get("rebah") \
+            and not re.search(r"\b(malam|begadang|semalam)", kecil):
+        v["latar"] = ("ruang_tamu", "taman", "dapur", "sinar")[n % 4]
+
 ilustrasi.pilih(kalimat, visual, data.get("riset"))
 
 daftar = []
