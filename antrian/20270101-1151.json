@@ -1,0 +1,176 @@
+{
+  "pilar": "curhat",
+  "riset": null,
+  "judul": "Kenapa Menulis Perasaan di Buku Harian Bikin Beban Kepala Langsung Berkurang?",
+  "kalimat": [
+    "Pernah nggak ngerasa isi kepala penuh banget sampai susah bernapas?",
+    "Beban pertemanan atau kegelisahan hari ini bisa bikin kamu stres berat.",
+    "Menuangkan emosi dan unek-unek secara tertulis di atas kertas sering membantu mengurangi aktivitas amygdala.",
+    "Bagian otak tersebut memproses stres yang sering bikin kamu cemas.",
+    "Saat kamu menulis unek-unek tanpa sensor di buku harian, otak bisa berhenti merenungkan masalah yang sama berulang-ulang.",
+    "Contoh nyata, saat Anggik merasa cemas karena tugas menumpuk dan masalah pertemanan di sekolah, ia duduk di meja belajar kamarnya.",
+    "Ia membuka buku catatan di samping laptop lalu menuliskan semua unek-uneknya dengan jujur tanpa sensor.",
+    "Beban di pikiran bisa berpindah ke halaman kosong secara perlahan karena proses penyaluran emosi.",
+    "Pikiran jadi terasa lebih ringan karena emosi negatif tersalurkan dengan baik melalui tulisan tangan.",
+    "Proses ini membantu kamu melihat situasi dengan kepala yang jauh lebih dingin dan tenang.",
+    "Ingat, menulis ini bisa menjadi langkah awal menenangkan diri saat menghadapi hari yang melelahkan.",
+    "Jangan ragu cerita ke orang dewasa yang kamu percaya ya kalau butuh bantuan.",
+    "Yuk, ambil buku catatan dan mulai tuliskan perasaanmu hari ini di kamar!"
+  ],
+  "visual": [
+    {
+      "label": "Kepala Penuh",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Beban Stres",
+      "pose": "lemas",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "marah",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tulis Emosi",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Fungsi Otak",
+      "pose": "pikir",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Buku Harian",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "senang",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kisah Anggik",
+      "pose": "diam",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Tuliskan Kejujuran",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Penyaluran Emosi",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pikiran Ringan",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kepala Dingin",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Menenangkan Diri",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Cari Bantuan",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "orangtua",
+      "daftar": []
+    },
+    {
+      "label": "Kepala Penuh",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim mengenai amygdala dan jurnal penulisan untuk mengurangi stres adalah valid secara psikologis.",
+      "Visual dan narasi sudah koheren dan aman untuk audiens."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Narasi menjelaskan klaim psikologis umum mengenai efek menulis terhadap penurunan stres dengan landasan yang masuk akal dan memberikan saran yang aman serta rujukan kepada orang dewasa yang dipercaya."
+    ]
+  },
+  "youtube": {
+    "judul": "Cara Tenangkan Pikiran Stres Lewat Menulis Buku Harian",
+    "deskripsi": "Menulis unek-unek secara jujur di buku catatan terbukti membantu mengurangi aktivitas otak yang memicu cemas. Cara sederhana ini membuat pikiran terasa lebih ringan dan tenang setelah menghadapi hari yang melelahkan.",
+    "hashtag": [
+      "KesehatanMental",
+      "TipsTenang",
+      "Journaling",
+      "AtasiStres"
+    ]
+  },
+  "musik": "tenang"
+}
