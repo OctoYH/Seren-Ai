@@ -1,0 +1,347 @@
+{
+  "judul": "Kenapa Ganti Baju Langsung Bikin Pikiran Segar?",
+  "kalimat": [
+    "Pernah nggak, kamu langsung rebahan pas baru pulang?",
+    "Padahal rasanya malah makin capek.",
+    "Coba deh ingat momen kemarin sore.",
+    "Kamu baru sampai rumah, gerah banget.",
+    "Pasti rasanya lengket dan bikin emosi kan?",
+    "Itu karena pakaian luar masih nempel di badan.",
+    "Otak kita ternyata bisa jadi gampang kena jebakan.",
+    "Pikiran mengira kalau kamu masih harus siaga.",
+    "Padahal aktivitas luar rumah udah selesai total.",
+    "Makanya, ganti pakaian itu sinyal penting banget.",
+    "Pakaian santai sering bikin tubuh sadar kalau ini waktunya istirahat.",
+    "Suasana hati pelan-pelan jadi jauh lebih tenang.",
+    "Tapi, ada sisi lain yang sering kita lewatkan begitu saja.",
+    "Baju rumah yang longgar bisa melancarkan aliran darah.",
+    "Otot yang tadinya kaku bisa lemas seketika.",
+    "Ada tiga langkah simpel buat mulai kebiasaan baru ini.",
+    "Pertama, langsung taro tas begitu masuk ke kamar tidur.",
+    "Buku catatan harian kecil juga bisa kamu taruh di meja dekat tempat tidur.",
+    "Kedua, ganti baju dengan pakaian longgar yang nyaman.",
+    "Ketiga, cuci muka pakai air dingin biar wajah kembali segar.",
+    "Rutin malam hari di kamar tidur sering bikin tidur makin pulas.",
+    "Intinya, perubahan kecil bisa beri dampak besar ke pikiran kita.",
+    "Biar nggak gampang stres pas pulang kerja nanti.",
+    "Yuk, coba nanti sore pas kamu sampai rumah.",
+    "Pakaian apa yang paling enak dipakai pas santai?",
+    "Coba tulis di kolom komentar ya!"
+  ],
+  "visual": [
+    {
+      "label": "Jebakan Capek",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Makin Lelah",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ingat Sore",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Gerah Banget",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "marah",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "ruang_tamu",
+        "pose": "lemas",
+        "benda": "kosong"
+      }
+    },
+    {
+      "label": "Bikin Emosi",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "marah",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pakaian Luar",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Jebakan Otak",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "otak",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "otak_besar",
+        "pose": "pikir",
+        "benda": "otak"
+      }
+    },
+    {
+      "label": "Pikiran Siaga",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Aktivitas Selesai",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sinyal Penting",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Waktu Istirahat",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "senang",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Hati Tenang",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "hati",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Sisi Terlewat",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Aliran Darah",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "air",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "kamar",
+        "pose": "senang",
+        "benda": "kosong"
+      }
+    },
+    {
+      "label": "Otot Rileks",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tiga Langkah",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Taro tas",
+        "Ganti baju",
+        "Cuci muka"
+      ]
+    },
+    {
+      "label": "Taruh Tas",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "kamar",
+        "pose": "jalan",
+        "benda": "kosong"
+      }
+    },
+    {
+      "label": "Catatan Harian",
+      "pose": "main_hp",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Ganti Pakaian",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "baju",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Baju longgar",
+        "Bebas gerah",
+        "Lebih santai",
+        "Siap istirahat"
+      ]
+    },
+    {
+      "label": "Cuci Muka",
+      "pose": "segar",
+      "latar": "kamar_mandi",
+      "benda": "air",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Air dingin",
+        "Wajah bersih",
+        "Mata melek",
+        "Segar kembali"
+      ]
+    },
+    {
+      "label": "Tidur Pulas",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Dampak Besar",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Bebas Stres",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Coba Sore Ini",
+      "pose": "tunjuk",
+      "latar": "halaman",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Baju Paling Santai",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tulis Pendapatmu",
+      "pose": "tunjuk",
+      "latar": "sinar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": [
+      "Klaim tentang baju longgar melancarkan aliran darah dan membuat otot lemas seketika bersifat asumtif dan tidak didukung bukti medis yang kuat."
+    ]
+  },
+  "youtube": {
+    "judul": "Kenapa Langsung Rebahan Malah Bikin Badan Makin Capek?",
+    "deskripsi": "Kebiasaan langsung rebahan saat baru pulang justru membuat otak mengira kita masih harus siaga. Ganti baju dan tiga langkah simpel ini bisa bantu tubuh lebih rileks.",
+    "hashtag": [
+      "tipsistirahat",
+      "kebiasaanbaik",
+      "kelolastres"
+    ]
+  },
+  "musik": "tenang"
+}
