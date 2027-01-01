@@ -1,0 +1,270 @@
+{
+  "riset": null,
+  "judul": "Kenapa Menghirup Udara Pagi Bikin Kepala Terasa Enteng?",
+  "kalimat": [
+    "Pernah nggak sih kamu ngerasa kepala langsung plong pas buka jendela pagi?",
+    "Padahal kamu belum cuci muka atau bikin kopi sama sekali, lho.",
+    "Coba ingat-ingat lagi momen pas kamu baru melek tadi pagi.",
+    "Mata masih berat banget dan rasanya malas buat beranjak dari kasur.",
+    "Pikiranmu mungkin langsung membatin, \"Aduh, masih ngantuk banget, pengin tidur lagi.\" \n\nTapi begitu gorden ditarik dan jendela dibuka, rasanya beda drastis.",
+    "Ada penjelasan sederhana di balik sensasi segar yang tiba-tiba muncul itu.",
+    "Udara luar dan cahaya matahari pagi punya peran penting buat tubuh kita.",
+    "Sinar pagi bantu menurunkan kadar zat alami pemicu rasa ngantuk di tubuh.",
+    "Di saat bersamaan, otak memicu rasa tenang sekaligus bikin suasana hati membaik.",
+    "Makanya kepala kamu mendadak terasa jauh lebih enteng dan jernih.",
+    "Bayangkan Anggik yang berdiri santai di samping jendela kamarnya pagi ini.",
+    "Anggik menarik napas panjang sambil membiarkan angin sejuk membelai wajahnya pelan.",
+    "Raut wajahnya yang tadinya lesu perlahan berubah jadi cerah dan bersemangat.",
+    "Kamu juga bisa menikmati kesegaran ini tanpa cara yang rumit, kok.",
+    "Cukup luangkan waktu lima menit saja berdiri dekat jendela kamar yang terbuka.",
+    "Kuncinya satu, tahan dulu tanganmu buat nggak langsung scrolling layar HP.",
+    "Biarkan tubuhmu merasakan hembusan angin pagi secara langsung tanpa gangguan apapun.",
+    "Langkah sederhana ini bisa bantu konsentrasi kamu tetap terjaga sepanjang hari.",
+    "Pikiran nggak gampang suntuk saat harus mulai beres-beres atau belajar nanti.",
+    "Pernah nggak kamu ngerasain bedanya pas sengaja melewatkan kebiasaan simpel ini?",
+    "Yuk, ceritakan pengalaman pagimu di kolom komentar dan ikuti akun ini ya!"
+  ],
+  "visual": [
+    {
+      "label": "Kepala Plong Pagi",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Malas Beranjak",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Segar Seketika",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Cahaya Alami",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Lima Menit Saja",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tanpa Ponsel",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Manfaat Udara Pagi",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Udara luar",
+        "Cahaya matahari",
+        "Tubuh sehat"
+      ]
+    },
+    {
+      "label": "Usir Ngantuk",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "petir",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Sinar pagi",
+        "Turunkan zat",
+        "Rasa ngantuk"
+      ]
+    },
+    {
+      "label": "Suasana Hati Baik",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Otak tenang",
+        "Suasana hati",
+        "Hati membaik"
+      ]
+    },
+    {
+      "label": "Kepala Enteng",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Anggik di Jendela",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Nikmati Angin",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Semangat Pagi",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Segar Mudah",
+      "pose": "diam",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Buka Jendela",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "jam",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tahan HP",
+      "pose": "tunjuk",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "bingung",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Nikmati Angin",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "angin",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Fokus Terjaga",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pikiran Tenang",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Kebiasaan Simpel",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Cerita Pagi",
+      "pose": "senang",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Kenapa Kepala Langsung Plong Pas Buka Jendela Pagi?",
+    "deskripsi": "Cari tahu alasan ilmiah kenapa udara dan cahaya matahari pagi bisa bikin kepala langsung terasa enteng. Cukup luangkan waktu lima menit di dekat jendela tanpa pegang HP untuk mulailah hari dengan lebih segar.",
+    "hashtag": [
+      "tips",
+      "pagi",
+      "segar",
+      "kebiasaanbaik"
+    ]
+  },
+  "musik": "tenang"
+}
