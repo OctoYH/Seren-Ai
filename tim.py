@@ -68,6 +68,11 @@ FORMAT = ["cerita pengalaman seseorang", "mitos lawan fakta", "tanya lalu jawab"
           "tantangan kecil 1 hari", "dialog dua teman"]
 bentuk = FORMAT[len(lama) % len(FORMAT)]
 STAT = json.load(open("statistik.json", encoding="utf-8")) if os.path.exists("statistik.json") else {}
+PILAR = {"curhat": "curhat remaja: pertemanan, hubungan, kegelisahan sehari-hari. Nada suportif, tanpa diagnosis, tanpa konten seksual, ajak cerita ke orang dewasa yang dipercaya",
+         "relate": "fakta yang relate dengan keseharian",
+         "remaja": "fakta tentang tubuh, otak, belajar, dan kebiasaan remaja"}
+pilar = list(PILAR)[len(lama) % len(PILAR)]
+NICHE = PILAR[pilar] + ". Tanpa tren viral, gosip, politik, berita, atau nama orang"
 ide = agent("Kamu perencana YouTube Shorts. Pilih SATU ide baru yang aman dan bukan berita/politik. "
     'Hook maksimal 8 kata berupa situasi sehari-hari yang bikin penasaran. '
     'Balas JSON {"judul": "...", "kerangka": "hook, cerita contoh, masalah, penjelasan, sisi lain, 3 langkah praktis, ringkasan, ajakan"}',
@@ -83,7 +88,7 @@ for coba in range(3):     # ganti topik bila tidak ada jurnal yang cocok
         break
     ditolak.append(ide["judul"])
     ide = agent("Kamu perencana YouTube Shorts. Pilih SATU ide kesehatan atau kebiasaan yang banyak diteliti ilmiah. "
-        'Balas JSON {"judul": "...", "kerangka": "..."}', f"Jangan ulangi: {lama + ditolak}", True)
+        'Balas JSON {"judul": "...", "kerangka": "..."}', f"Bidang: {NICHE}\nJangan ulangi: {lama + ditolak}", True)
 if RISET:
     ide = RISET.pop("ide")
 print("Sumber riset:", RISET["url"] if RISET else "tidak ada (tanpa klaim riset)", flush=True)
@@ -164,6 +169,8 @@ os.makedirs("antrian", exist_ok=True)
 nama = datetime.datetime.now(datetime.timezone.utc).strftime("antrian/%Y%m%d-%H%M")
 if RISET:      # link sumber tetap masuk walau metadata gagal dibuat
     youtube["deskripsi"] = f"{youtube.get('deskripsi', '')}\n\nSumber: {RISET['jurnal']} ({RISET['tahun']}) {RISET['url']}"
-data = {"riset": RISET, "judul": ide["judul"], "kalimat": kalimat, "visual": visual, "pemeriksa": cek, "pemeriksa_naskah": cek_naskah, "youtube": youtube, "musik": musik}
+if re.search(r"bunuh diri|menyakiti diri|melukai diri|self.?harm|ingin mati|mengakhiri hidup", naskah.lower()):
+    cek_naskah = {"layak": False, "catatan": ["Topik sensitif: cek manual sebelum ditayangkan."]}
+data = {"pilar": pilar, "riset": RISET, "judul": ide["judul"], "kalimat": kalimat, "visual": visual, "pemeriksa": cek, "pemeriksa_naskah": cek_naskah, "youtube": youtube, "musik": musik}
 json.dump(data, open(nama + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(json.dumps(data, ensure_ascii=False, indent=2))

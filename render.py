@@ -305,6 +305,15 @@ def latar(d, nama, t, warna, kasur=True):
         d.ellipse([470, 230, 600, 360], "#141B41")
         d.ellipse([-250, 850, 620, 1400], "#27385F")
         d.ellipse([200, 890, 1100, 1450], "#1F2D4D")
+    elif nama == "kamar_senja":
+        d.rectangle([0, 0, W, H], "#5B4A8A")
+        d.rounded_rectangle([430, 270, 660, 560], 24, "#F2A07B", G, 10)
+        d.ellipse([500, 420, 590, 510], "#FFD98A")
+        d.line([(545, 270), (545, 560)], fill=G, width=8)
+        for i in range(9):
+            x_ = 40+i*80
+            d.ellipse([x_-9, 235+int(math.sin(i)*14), x_+9, 253+int(math.sin(i)*14)], "#FFE9A0")
+        d.rectangle([0, 920, W, H], "#453563")
     elif nama == "gym":
         d.rectangle([0, 0, W, H], "#34406B")
         for x in (40, 280, 520):
@@ -691,6 +700,7 @@ def buat_tekstur():
 TEKSTUR = buat_tekstur()
 
 import ilustrasi
+import ornamen
 
 def mulus(x):
     x = max(0.0, min(1.0, x))
@@ -795,7 +805,10 @@ def gambar(t, durasi, teks, v, warna):
     butir = [str(x) for x in v.get("daftar") or []][:3]
     if not butir:
         # properti di sisi berlawanan dari karakter
-        benda(d, v.get("benda"), t, 130 if n % 4 == 1 and not v.get("angka") else 590)
+        sisi = 130 if n % 4 == 1 and not v.get("angka") else 590
+        benda(d, v.get("benda"), t, sisi)
+        if v.get("ornamen"):
+            ornamen.gambar(d, v["ornamen"], t, sisi, 370)
     p = mulus(t/durasi)
     mode = v.get("_n", 0) % 4
     z, fx, fy = 1+0.09*p, 0.5, 0.45
@@ -1178,6 +1191,7 @@ for n, (teks, v) in enumerate(zip(kalimat, visual)):
         v["latar"] = ("ruang_tamu", "taman", "dapur", "sinar")[n % 4]
 
 ilustrasi.pilih(kalimat, visual, data.get("riset"))
+ornamen.pasang(kalimat, visual, data.get("pilar"))
 
 daftar = []
 for n, teks in enumerate(kalimat):
