@@ -642,6 +642,8 @@ def buat_tekstur():
     return ImageChops.add(halus, kasar.resize((W, H), Image.BICUBIC), 1, -128).convert("RGB")
 TEKSTUR = buat_tekstur()
 
+import ilustrasi
+
 def mulus(x):
     x = max(0.0, min(1.0, x))
     return x*x*(3-2*x)
@@ -678,22 +680,20 @@ def gambar(t, durasi, teks, v, warna):
     rebah = bool(v.get("rebah"))
     if rebah:
         lawan = None
-        d = ImageDraw.Draw(im, "RGBA")
-        d.rounded_rectangle([40, 850, 690, 990], 30, "#6C8CD5", G, 8)
-        d.rounded_rectangle([60, 760, 230, 870], 40, "white", G, 8)
     def tempel(cx, skala, *arg, **kw):
         lapis = Image.new("RGBA", (W, H))
         karakter(ImageDraw.Draw(lapis), *arg, **kw)
         lw, lh = int(W*skala*(1+pipih)), int(H*skala*(1-pipih))
         kecil = lapis.resize((lw, lh), Image.BILINEAR)
         if rebah:
-            badan = lapis.crop(lapis.getbbox()).rotate(90, resample=Image.BICUBIC, expand=True)
-            s = min(1.0, 600/badan.width)
-            badan = badan.resize((int(badan.width*s), int(badan.height*s)), Image.BILINEAR)
-            im.paste(badan, ((W-badan.width)//2, 920-badan.height), badan)
-        else:
-            im.paste(kecil, (int(cx-lw/2), int(1000-1000*lh/H)), kecil)
-    if lawan:
+            ilustrasi.tidur(im, lapis, t)
+        else:       # napas dan ayunan halus supaya tidak kaku
+            lh2 = int(lh*(1+0.014*math.sin(t*4.2)))
+            kecil = lapis.resize((lw, lh2), Image.BILINEAR).rotate(math.sin(t*2.1)*1.7, resample=Image.BILINEAR, center=(lw/2, lh2*0.78))
+            im.paste(kecil, (int(cx-lw/2), int(1000-1000*lh2/H)), kecil)
+    if v.get("ilustrasi"):
+        ilustrasi.gambar(im, t, v, font)
+    elif lawan:
         reaksi = {"senang": "senang", "lemas": "tunjuk", "tunjuk": "pikir", "minum": "senang"}.get(v.get("pose"), "diam")
         tempel(190-geser, 0.7, t+1.3, reaksi, False, *lawan)
         tempel(500+geser, 0.8, t, v.get("pose"), int(t*8) % 2, rasa=v.get("rasa_", v.get("rasa", "")))
@@ -1075,6 +1075,8 @@ for teks, v in zip(kalimat, visual):
 for v in visual:      # perbaikan dari agent Kritikus menang atas aturan otomatis
     if isinstance(v, dict) and isinstance(v.get("kunci"), dict):
         v.update(v["kunci"])
+
+ilustrasi.pilih(kalimat, visual, data.get("riset"))
 
 daftar = []
 for n, teks in enumerate(kalimat):

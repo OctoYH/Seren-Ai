@@ -15,11 +15,16 @@ from lapor import lapor, data as status
 CATATAN = [p for f in ("catatan_rapat.json", "catatan_kritikus.json") if os.path.exists(f)
            for p in json.load(open(f, encoding="utf-8"))["pelajaran"]]
 
+RISET = None
+
 def agent(peran, tugas, sebagai_json=False):
     awal = peran[:60].lower()
     if any(k in awal for k in ("penulis", "editor")):
         peran += ("\nNarasi hanya membahas topik. Jangan pernah menyebut video ini, durasi, panjang, atau naskah. "
                   "Jangan menyebut nama jurnal, penelitian, universitas, atau angka riset.")
+        if RISET:
+            peran += (f"\nPENGECUALIAN: sebut tepat satu kali, dalam satu kalimat, bahwa penelitian di jurnal {RISET['jurnal']} "
+                      f"({RISET['tahun']}) menemukan: {RISET['temuan']} Jangan menambah klaim atau angka lain.")
     siapa = next((n for k, n in (("perencana", "perencana"), ("penulis", "penulis"), ("editor", "editor"),
         ("sutradara", "sutradara"), ("animator", "animator"), ("visual", "animator"), ("pemeriksa", "pemeriksa"),
         ("metadata", "editor"), ("musik", "sutradara")) if k in awal), "editor")
@@ -63,6 +68,19 @@ ide = agent("Kamu perencana YouTube Shorts. Pilih SATU ide baru yang aman dan bu
     'Hook maksimal 8 kata berupa situasi sehari-hari yang bikin penasaran. '
     'Balas JSON {"judul": "...", "kerangka": "hook, cerita contoh, masalah, penjelasan, sisi lain, 3 langkah praktis, ringkasan, ajakan"}',
     f"Bidang: {NICHE}\nFormat video kali ini: {bentuk}. Buat hook dan alur sesuai format itu.\nPaling banyak ditonton: {STAT.get('terbaik')}\nPaling sedikit: {STAT.get('terburuk')}\nPelajari polanya, jangan menyalin judul. Jangan ulangi: {lama}", True)
+import riset
+ditolak = []
+for coba in range(3):     # ganti topik bila tidak ada jurnal yang cocok
+    try:
+        RISET = riset.cari(agent, ide)
+    except Exception as e:
+        print("Riset gagal:", type(e).__name__, str(e)[:150], flush=True)
+    if RISET or coba == 2:
+        break
+    ditolak.append(ide["judul"])
+    ide = agent("Kamu perencana YouTube Shorts. Pilih SATU ide kesehatan atau kebiasaan yang banyak diteliti ilmiah. "
+        'Balas JSON {"judul": "...", "kerangka": "..."}', f"Jangan ulangi: {lama + ditolak}", True)
+print("Sumber riset:", RISET["url"] if RISET else "tidak ada (tanpa klaim riset)", flush=True)
 draf = agent("Kamu penulis voice-over bahasa Indonesia santai, kalimat pendek, 230 sampai 260 kata (sekitar 90 detik), berupa cerita yang mengalir tanpa mengulang. "
     "Jangan mengarang fakta atau angka. Balas narasinya saja.", json.dumps(ide, ensure_ascii=False))
 naskah = agent("Kamu editor. Perbaiki naskah agar jelas tanpa memendekkannya; panjang tetap 230 sampai 260 kata. Jangan menyatakan dugaan atau penyederhanaan ilmiah sebagai fakta; pakai kata sering atau bisa jadi. Hindari janji mutlak seperti pasti berhasil atau mustahil gagal, juga pada label. Balas narasi final saja, tanpa markdown.", draf)
@@ -74,7 +92,7 @@ for percobaan in range(2):   # pastikan durasinya minimal sekitar 1 menit
 
 def periksa_naskah(teks):
     return agent("Kamu pemeriksa fakta. Cek HANYA narasi: klaim meragukan atau terlalu mutlak, angka tanpa dasar, saran berisiko. "
-        'Balas JSON {"layak": true/false, "catatan": ["..."]}', teks, True)
+        'Balas JSON {"layak": true/false, "catatan": ["..."]}' + (f" Temuan berikut sudah diverifikasi dari abstrak jurnal: {json.dumps(RISET, ensure_ascii=False)}" if RISET else ""), teks, True)
 
 cek_naskah = periksa_naskah(naskah)
 for putaran in range(2):   # naskah direvisi sesuai catatan, lalu diperiksa lagi
@@ -138,6 +156,8 @@ musik = agent("Pilih suasana musik latar yang cocok. Balas satu kata saja: ceria
 
 os.makedirs("antrian", exist_ok=True)
 nama = datetime.datetime.now(datetime.timezone.utc).strftime("antrian/%Y%m%d-%H%M")
-data = {"judul": ide["judul"], "kalimat": kalimat, "visual": visual, "pemeriksa": cek, "pemeriksa_naskah": cek_naskah, "youtube": youtube, "musik": musik}
+if RISET and youtube:
+    youtube["deskripsi"] = f"{youtube.get('deskripsi', '')}\n\nSumber: {RISET['jurnal']} ({RISET['tahun']}) {RISET['url']}"
+data = {"riset": RISET, "judul": ide["judul"], "kalimat": kalimat, "visual": visual, "pemeriksa": cek, "pemeriksa_naskah": cek_naskah, "youtube": youtube, "musik": musik}
 json.dump(data, open(nama + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(json.dumps(data, ensure_ascii=False, indent=2))
