@@ -57,5 +57,6 @@ jobs:
           git add antrian catatan_rapat.json
           [ -f catatan_kritikus.json ] && git add catatan_kritikus.json || true
           [ -f statistik.json ] && git add statistik.json || true
+          [ -f ornamen.json ] && git add ornamen.json || true
           git commit -m "konten otomatis"
           git pull --rebase && git push
