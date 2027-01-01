@@ -4,8 +4,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 G = "#1B1B2A"
 NAMA = {"hormon": "Hormon stres", "otak": "Otak", "jantung": "Jantung", "paru": "Paru-paru", "perut": "Lambung",
-        "mata": "Mata", "tidur": "Otak saat tidur", "otot": "Otot dan sendi", "tubuh": "Tubuh"}
-KATA = (("hormon", r"kortisol|hormon|dopamin|melatonin|adrenalin|adenosin"), ("jantung", r"jantung|pembuluh darah"),
+        "mata": "Mata", "tidur": "Otak saat tidur", "otot": "Otot dan sendi", "tubuh": "Tubuh", "adenosin": "Adenosin dan kafein"}
+KATA = (("adenosin", r"adenosin|kafein"), ("hormon", r"kortisol|hormon|dopamin|melatonin|adrenalin"), ("jantung", r"jantung|pembuluh darah"),
         ("paru", r"paru-paru|\bparu\b|bernapas|\bnapas"), ("perut", r"\b(perut|lambung|pencernaan)"),
         ("otot", r"\botot|sendi|punggung|leher|peregangan"), ("otak", r"\botak|saraf"))
 
@@ -25,6 +25,7 @@ def pilih(kalimat, visual, riset):
         if kartu is None and akhir > 1:
             kartu = max(1, len(kalimat)//2)
     sebelum, jumlah = False, 0      # rontgen paling banyak 4, hanya saat organnya disebut
+    kopi = any(re.search(r"adenosin|kafein", t.lower()) for t in kalimat)
     for n, (teks, v) in enumerate(zip(kalimat, visual)):
         if v.get("rebah"):
             v.update(rasa_="ngantuk", rasa="ngantuk")
@@ -33,6 +34,14 @@ def pilih(kalimat, visual, riset):
             jenis = "jurnal"
         elif 0 < n < akhir and not sebelum and n+1 != kartu and not v.get("rebah") and not v.get("tirai") and not v.get("gerak"):
             jenis = next((j for j, k in KATA if jumlah < 4 and re.search(k, teks.lower())), "")
+        if kopi and 0 < n < akhir and n != kartu and not v.get("rebah") and not v.get("gerak"):
+            kecil = teks.lower()
+            fase = ("banjir" if re.search(r"efek\w* (kafein )?(habis|hilang|pudar|memudar|luntur)|menumpuk|numpuk|nyerang|menyerang", kecil)
+                    else "tahan" if re.search(r"menghambat|menahan|menutup|memblok|menempati|kafein", kecil)
+                    else "tumpuk" if "adenosin" in kecil else "")
+            if fase:
+                jenis = "adenosin"
+                v["fase"] = fase
         if jenis:
             v.update(ilustrasi=jenis, daftar=[], angka="", teman="", benda="kosong", benda_2="", tirai=False, rasa="", rasa_="", pose="diam")
             if jenis == "jurnal":
@@ -182,8 +191,47 @@ def kartu_kecil(im, t, v, font):
     potong = potong.resize((int(608*s), int(748*s)), Image.BICUBIC)
     im.paste(potong, (int(56+(14-56)*p), int(246+(330-246)*p+math.sin(t*2)*6)))
 
+def adenosin(im, t, fase, font):
+    """Otak, reseptor, bulatan adenosin (A) dan kafein (K). Skema sederhana, bukan skala asli."""
+    d = ImageDraw.Draw(im, "RGBA")
+    d.rectangle([0, 0, im.width, im.height], "#14163A")
+    for dx, dy in ((-105, 0), (0, -55), (105, 0), (-60, 60), (60, 60), (0, 10)):
+        d.ellipse([360+dx-90, 360+dy-75, 360+dx+90, 360+dy+75], "#E8779B", G, 6)
+    d.ellipse([200, 290, 520, 470], "#E8779B")          # badan otak menyatu
+    for x, y, r, a0, a1 in ((275, 340, 45, 180, 20), (360, 315, 40, 20, 200), (445, 345, 45, 160, 0),
+                            (255, 405, 38, 0, 190), (330, 390, 42, 190, 10), (420, 420, 45, 180, 340), (470, 390, 32, 20, 220)):
+        d.arc([x-r, y-r*0.7, x+r, y+r*0.7], a0, a1, "#A83E66", 9)
+    d.line([(360, 288), (348, 345), (372, 405), (355, 465)], fill="#A83E66", width=9, joint="curve")
+    def butir(x, y, huruf, warna):
+        d.ellipse([x-34, y-34, x+34, y+34], warna, G, 5)
+        d.text((x, y), huruf, font=font(34), fill="white", anchor="mm")
+    d.rounded_rectangle([40, 790, 680, 880], 26, "#3E5C9A", G, 7)
+    for i in range(4):
+        x = 135+i*150
+        d.chord([x-44, 750, x+44, 838], 0, 180, "#14163A", "#9FE8FF", 6)       # reseptor
+        turun = min(1.0, max(0.0, t*1.6-i*0.25))
+        if fase == "tahan":
+            butir(x, 540+245*turun, "K", "#9B5B32")
+            lompat = abs(math.sin(t*3+i))*55
+            butir(x+58, 640-lompat, "A", "#7B61D9")
+        elif fase == "banjir":
+            butir(x, 785-200*min(1.0, t*1.2), "K", "#9B5B32") if t < 0.9 else None
+            datang = min(1.0, max(0.0, t*1.5-0.5-i*0.15))
+            butir(x, 520+265*datang, "A", "#7B61D9")
+            butir(x+60, 590+math.sin(t*4+i)*14, "A", "#7B61D9")
+        else:
+            butir(x, 520+265*turun, "A", "#7B61D9")
+    ket = {"tumpuk": "Adenosin bikin ngantuk", "tahan": "Kafein menempati tempatnya",
+           "banjir": "Kafein pergi, adenosin masuk"}[fase]
+    d.rounded_rectangle([70, 910, 650, 975], 18, "#FFE14D", G, 5)
+    d.text((360, 942), ket, font=font(32), fill=G, anchor="mm")
+    d.text((660, 1010), "gambar ilustrasi", font=font(22), fill=(255, 255, 255, 170), anchor="rm")
+
 def gambar(im, t, v, font):
     jenis = v["ilustrasi"]
+    if jenis == "adenosin":
+        adenosin(im, t, v.get("fase", "tumpuk"), font)
+        return
     if jenis == "jurnal":
         d = ImageDraw.Draw(im, "RGBA")
         d.rectangle([0, 0, im.width, im.height], "#0E1A33")

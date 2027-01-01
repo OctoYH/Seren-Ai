@@ -87,9 +87,9 @@ for coba in range(3):     # ganti topik bila tidak ada jurnal yang cocok
 if RISET:
     ide = RISET.pop("ide")
 print("Sumber riset:", RISET["url"] if RISET else "tidak ada (tanpa klaim riset)", flush=True)
-draf = agent("Kamu penulis voice-over bahasa Indonesia santai, kalimat pendek, 150 sampai 170 kata (sekitar 70 detik), berupa cerita yang mengalir tanpa mengulang. "
+draf = agent("Kamu penulis voice-over bahasa Indonesia santai, kalimat pendek, 150 sampai 170 kata (sekitar 70 detik), berupa cerita yang mengalir tanpa mengulang. Kalau pembukanya bertanya kenapa sesuatu terjadi, WAJIB jawab sebab-akibatnya lengkap dalam 2 sampai 4 kalimat berurutan sebelum tips, dengan bahasa sederhana. "
     "Jangan mengarang fakta atau angka. Balas narasinya saja.", json.dumps(ide, ensure_ascii=False))
-naskah = agent("Kamu editor. Perbaiki naskah agar jelas tanpa memendekkannya; panjang tetap 150 sampai 170 kata. Jangan menyatakan dugaan atau penyederhanaan ilmiah sebagai fakta; pakai kata sering atau bisa jadi. Hindari janji mutlak seperti pasti berhasil atau mustahil gagal, juga pada label. Balas narasi final saja, tanpa markdown.", draf)
+naskah = agent("Kamu editor. Perbaiki naskah agar jelas tanpa memendekkannya; pastikan pertanyaan di pembuka terjawab dengan sebab yang jelas, bukan hanya \"bisa jadi beda\"; panjang tetap 150 sampai 170 kata. Jangan menyatakan dugaan atau penyederhanaan ilmiah sebagai fakta; pakai kata sering atau bisa jadi. Hindari janji mutlak seperti pasti berhasil atau mustahil gagal, juga pada label. Balas narasi final saja, tanpa markdown.", draf)
 for percobaan in range(2):   # pastikan durasinya minimal sekitar 1 menit
     if len(naskah.split()) >= 145:
         break
@@ -98,7 +98,7 @@ for percobaan in range(2):   # pastikan durasinya minimal sekitar 1 menit
 
 def periksa_naskah(teks):
     return agent("Kamu pemeriksa fakta. Cek HANYA narasi: klaim meragukan atau terlalu mutlak, angka tanpa dasar, saran berisiko. "
-        'Balas JSON {"layak": true/false, "catatan": ["..."]}' + (f" Temuan berikut sudah diverifikasi dari abstrak jurnal: {json.dumps(RISET, ensure_ascii=False)}" if RISET else ""), teks, True)
+        'Anggap tidak layak juga kalau pertanyaan di pembuka tidak dijawab dengan sebab yang jelas. Balas JSON {"layak": true/false, "catatan": ["..."]}' + (f" Temuan berikut sudah diverifikasi dari abstrak jurnal: {json.dumps(RISET, ensure_ascii=False)}" if RISET else ""), teks, True)
 
 cek_naskah = periksa_naskah(naskah)
 for putaran in range(2):   # naskah direvisi sesuai catatan, lalu diperiksa lagi
