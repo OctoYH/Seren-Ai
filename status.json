@@ -1,1 +1,1 @@
-{"kerja": "rapat", "aktif": "rapat", "pesan": "rapat evaluasi", "selesai": [], "log": ["00:04:05 rapat: rapat evaluasi"], "progres": 0, "keadaan": "jalan", "waktu": 1798909445}
+{"kerja": "rapat", "aktif": "rapat", "pesan": "Gagal", "selesai": [], "log": ["00:04:05 rapat: rapat evaluasi"], "progres": 100, "keadaan": "gagal", "waktu": 1798909543, "rusak": true}
