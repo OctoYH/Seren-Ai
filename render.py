@@ -487,7 +487,7 @@ def karakter(d, t, pose, buka, baju="#19B3A6", rambut="#3A2418", kacamata=False,
             d.ellipse([kx+dx-34, hy+dy-26, kx+dx+34, hy+dy+26], rambut)
     else:                     # teman dan orang tua: rambut pendek
         d.chord([kx-124, hy-142, kx+124, hy+62], 180, 360, rambut, G, 7)
-    kedip = int(t*10) % 29 == 0
+    kedip = int(t*10) % 29 == 28
     lirik = int(math.sin(t*1.7)*6)
     for k in (-1, 1):
         ex, ey = kx+k*46, hy+2
@@ -718,10 +718,43 @@ def mulus(x):
     x = max(0.0, min(1.0, x))
     return x*x*(3-2*x)
 
+def lenting(x, kuat=1.7):
+    """0 -> 1 dengan overshoot: lewat sedikit lalu kembali."""
+    x = max(0.0, min(1.0, x)) - 1
+    return 1 + (kuat+1)*x**3 + kuat*x**2
+
+def judul_sampul(im, judul, t):
+    """Judul besar di adegan pembuka (juga jadi calon sampul)."""
+    kata = re.sub(r"^(kenapa|mengapa|cara)\s+", "", judul.strip(" ?!."), flags=re.I).upper().split()[:5]
+    baris = []
+    for k in kata:          # paling banyak 3 baris pendek supaya hurufnya besar
+        if baris and (len(" ".join(baris[-1]+[k])) <= 13 or len(baris) == 3):
+            baris[-1].append(k)
+        else:
+            baris.append([k])
+    lapis = Image.new("RGBA", (W, 390))
+    d = ImageDraw.Draw(lapis)
+    for i, b in enumerate([" ".join(x) for x in baris if x]):
+        f = font(92)
+        while d.textlength(b, font=f) > W-130 and f.size > 40:
+            f = font(f.size-4)
+        d.text((W/2, 70+i*115), b, font=f, fill="#FFE14D" if i else "white", anchor="mm", stroke_width=12, stroke_fill=G)
+    s = 0.8+0.2*lenting(t/0.45, 3)
+    lapis = lapis.resize((int(W*s), int(390*s)), Image.BICUBIC).rotate(-3, resample=Image.BICUBIC)
+    im.paste(lapis, ((W-lapis.width)//2, 245-lapis.height//2), lapis)
+
 def gambar(t, durasi, teks, v, warna):
+    if v.get("sampul"):
+        warna = v["warna_sampul"]
     im = Image.new("RGB", (W, H), warna)
     d = ImageDraw.Draw(im, "RGBA")
-    latar(d, v.get("latar"), t, warna, not v.get("rebah"))
+    if v.get("sampul"):         # sinar berputar berwarna cerah
+        for i in range(14):
+            a = i*math.pi/7+t*0.35
+            d.polygon([(360, 760), (360+1500*math.cos(a), 760+1500*math.sin(a)),
+                       (360+1500*math.cos(a+0.22), 760+1500*math.sin(a+0.22))], (255, 255, 255, 45))
+    else:
+        latar(d, v.get("latar"), t, warna, not v.get("rebah"))
     bayang = Image.new("L", (1, H), 0)   # gradasi gelap ke bawah
     for y in range(H):
         bayang.putpixel((0, y), int(130*(y/H)**2))
@@ -744,7 +777,7 @@ def gambar(t, durasi, teks, v, warna):
     d.ellipse([W/2-170, 965, W/2+170, 1005], (0, 0, 0, 70))
     lawan = {"teman": ("#3D7BE0", G, False), "orangtua": ("#8E5BB5", "#B9B9C6", True)}.get(v.get("teman"))
     n = v.get("_n", 0)
-    masuk = 1-mulus(t/0.4)
+    masuk = 0 if v.get("sampul") else 1-lenting(t/0.5)
     geser = masuk*(-200 if n % 2 else 200) if n % 3 != 2 else 0
     pipih = math.sin(min(1, max(0, t-0.3)/0.35)*math.pi)*0.05
     rebah = bool(v.get("rebah"))
@@ -775,7 +808,9 @@ def gambar(t, durasi, teks, v, warna):
         tempel(500+geser, 0.8, t, v.get("pose"), int(t*8) % 2, rasa=v.get("rasa_", v.get("rasa", "")), barang=v.get("barang", ""))
     else:
         posisi_x = (360, 360, 415, 305)[n % 4] if not v.get("daftar") else 360
-        besar = 1.0 if n % 3 != 2 else 0.65+0.35*(mulus(t/0.35)+math.sin(mulus(t/0.35)*math.pi)*0.15)
+        besar = 1.0 if n % 3 != 2 else 0.65+0.35*lenting(t/0.45, 2.2)
+        if v.get("sampul"):
+            posisi_x, besar, geser = 360, 0.86+0.08*lenting(t/0.5, 3), 0
         if v.get("pose") in ("belajar", "dengar", "duduk"):
             posisi_x, besar, geser, pipih = 360, 1.0, 0, 0
         tempel(posisi_x+geser, besar, t, v.get("pose"), int(t*8) % 2 if v.get("pose") != "dengar" else 0,
@@ -827,7 +862,7 @@ def gambar(t, durasi, teks, v, warna):
     z, fx, fy = 1+0.09*p, 0.5, 0.45
     if v.get("ilustrasi") == "jurnal":
         z = 1.0            # kartu tidak di-zoom supaya tidak terpotong
-    if rebah or gerak or v.get("ilustrasi"):
+    if rebah or gerak or v.get("ilustrasi") or v.get("sampul"):
         mode = 0                  # tanpa zoom besar supaya tidak terpotong
     if mode == 1 and not v.get("ilustrasi") and not v.get("daftar") and v.get("benda") in (None, "kosong"):    # close-up
         z, fy = 1.22+0.05*p, 0.5
@@ -835,7 +870,7 @@ def gambar(t, durasi, teks, v, warna):
         z, fx = 1.07, 0.35+0.3*p
     elif mode == 3:
         z = 1.12-0.11*p
-    if t < 0.25:
+    if t < 0.25 and not v.get("sampul"):
         z += (0.25-t)*0.5
     getar = math.sin(t*60)*max(0, 0.4-t)*14 if v.get("pose") == "lemas" else 0
     cw, ch = W/z, H/z
@@ -848,19 +883,23 @@ def gambar(t, durasi, teks, v, warna):
     for i, isi in enumerate(butir):
         muncul = (t - i*durasi*0.8/len(butir))*5
         if muncul > 0:
-            geser = max(0, 1-muncul)*300
+            geser = (1-lenting(muncul))*300
             d.rounded_rectangle([110+geser, 240+i*62, 610+geser, 292+i*62], 18, "#20202C", "#FFD21F", 4)
             d.text((360+geser, 266+i*62), isi[:28], font=font(30), fill="white", anchor="mm")
     if v.get("angka") and t < 1.4:
-        d.text((110, 340), v["angka"], font=font(int(120+110*mulus(t/0.25))), fill="#FFE14D",
+        d.text((110, 340), v["angka"], font=font(int(120+110*lenting(t/0.35, 2.5))), fill="#FFE14D",
                anchor="mm", stroke_width=12, stroke_fill=G)
     label = str(v.get("label", "")).upper()
+    if v.get("sampul"):
+        judul_sampul(im, v["sampul"], t)
+        d = ImageDraw.Draw(im)
+        label = ""
     if label:
         f = font(46)
         while d.textlength(label, font=f) > W-100:
             f = font(f.size-2)
         l = d.textlength(label, font=f)/2 + 28
-        turun = max(0, 1-t*5)*60
+        turun = (1-lenting(t/0.35, 2.5))*80
         stiker = Image.new("RGBA", (W, 130))
         s2 = ImageDraw.Draw(stiker)
         s2.rounded_rectangle([W/2-l+7, 22, W/2+l+7, 118], 22, G)
@@ -881,25 +920,26 @@ def gambar(t, durasi, teks, v, warna):
     if v.get("waktu") and len(v["waktu"]) == len(kata):     # sorot kata tepat saat diucapkan
         aktif = max([j for j, w_ in enumerate(v["waktu"]) if w_ <= t+0.05] or [0])
     mulai_kata = aktif//3*3
-    potong = kata[mulai_kata:mulai_kata+3]
-    f = font(52)
-    if d.textlength(" ".join(potong), font=f) > W-90:
-        f = font(46)
-    baris = [[]]
-    for i, k in enumerate(potong, mulai_kata):
-        calon = " ".join([w for _, w in baris[-1]]+[k])
-        if baris[-1] and d.textlength(calon, font=f) > W-90:
-            baris.append([])
-        baris[-1].append((i, k))
-    lebar = max(d.textlength(" ".join(w for _, w in b), font=f) for b in baris)
-    d.rounded_rectangle([(W-lebar)/2-28, 1062, (W+lebar)/2+28, 1090+68*len(baris)], 24, "#1C1726", "#FFD21F", 5)
-    for n_b, b in enumerate(baris):
-        x = (W-d.textlength(" ".join(w for _, w in b), font=f))/2
-        for i, k in b:
-            d.text((x, 1110+n_b*68-(6 if i == aktif else 0)), k, font=f,
-                   fill="#FFE14D" if i == aktif else "white", anchor="lm", stroke_width=5, stroke_fill=G)
-            x += d.textlength(k+" ", font=f)
-    if 0.04 < t < 0.16:                   # sapuan tipis, tidak menutup layar
+    if not (v.get("sampul") and t < 1.0):        # detik pertama bersih untuk sampul
+        potong = kata[mulai_kata:mulai_kata+3]
+        f = font(52)
+        if d.textlength(" ".join(potong), font=f) > W-90:
+            f = font(46)
+        baris = [[]]
+        for i, k in enumerate(potong, mulai_kata):
+            calon = " ".join([w for _, w in baris[-1]]+[k])
+            if baris[-1] and d.textlength(calon, font=f) > W-90:
+                baris.append([])
+            baris[-1].append((i, k))
+        lebar = max(d.textlength(" ".join(w for _, w in b), font=f) for b in baris)
+        d.rounded_rectangle([(W-lebar)/2-28, 1062, (W+lebar)/2+28, 1090+68*len(baris)], 24, "#1C1726", "#FFD21F", 5)
+        for n_b, b in enumerate(baris):
+            x = (W-d.textlength(" ".join(w for _, w in b), font=f))/2
+            for i, k in b:
+                d.text((x, 1110+n_b*68-(6 if i == aktif else 0)), k, font=f,
+                       fill="#FFE14D" if i == aktif else "white", anchor="lm", stroke_width=5, stroke_fill=G)
+                x += d.textlength(k+" ", font=f)
+    if 0.04 < t < 0.16 and not v.get("sampul"):                   # sapuan tipis, tidak menutup layar
         tepi = (W+400)*mulus((t-0.04)/0.12)-200
         d.polygon([(tepi, 0), (tepi+170, 0), (tepi+10, H), (tepi-160, H)], "#FFD21F")
     d.rectangle([0, 0, W*(v.get("_n", 0)+t/durasi)/v.get("_jml", 1), 10], "#FFD21F")
@@ -1204,6 +1244,12 @@ for n, (teks, v) in enumerate(zip(kalimat, visual)):
         v["latar"] = ("ruang_tamu", "taman", "dapur", "sinar")[n % 4]
 
 ilustrasi.pilih(kalimat, visual, data.get("riset"))
+
+# adegan pembuka khusus: judul besar, ekspresi kaget, warna berbeda tiap video
+if visual:
+    judul = data.get("judul", "")
+    visual[0].update(sampul=judul, warna_sampul=("#FF7A29", "#7B4DFF", "#E8436B", "#0FA3A3", "#2F7BF5")[sum(map(ord, judul)) % 5],
+        latar="sinar", pose="bahu", rasa="kaget", rasa_="kaget", daftar=[], angka="", teman="", rebah=False, tirai=False, gerak="")
 ornamen.pasang(kalimat, visual, data.get("pilar"))
 ornamen.pegang(visual)
 
