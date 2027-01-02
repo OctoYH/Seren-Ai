@@ -1,0 +1,159 @@
+{
+  "pilar": "relate",
+  "riset": null,
+  "judul": "Kenapa Mengunyah Permen Karet Bikin Otak Langsung Melek?",
+  "kalimat": [
+    "Pernah nggak kamu ngerasa ngantuk berat padahal deadline masih numpuk di meja?",
+    "Banyak yang kira mengunyah permen karet cuma kebiasaan iseng pengisi waktu luang.",
+    "Padahal saat lembur malam di kantor, Anggik sering ngandelin sebutir permen karet rasa mint buat ngelawan rasa penat.",
+    "Gerakan rahang bisa membantu meningkatkan aliran darah dan suplai oksigen ke kepala secara alami.",
+    "Hal tersebut terjadi karena otot wajah yang aktif merangsang saraf yang terhubung langsung dengan pusat kesadaran otak.",
+    "Proses fisik ini bisa merangsang area otak yang mengatur fokus dan tingkat kewaspadaan kita.",
+    "Makanya ritme mengunyah yang konstan sering membantu tubuh terasa lebih segar dan nggak gampang mengantuk.",
+    "Jadi pas energi mulai drop di jam rawan dan kamu nggak mau nambah kopi lagi, sebutir permen karet bisa jadi penyelamat terbaik.",
+    "Yuk, tulis pengalamanmu di kolom komentar kalau kamu pernah coba trik ini pas lagi lesu!"
+  ],
+  "visual": [
+    {
+      "label": "Trik Lembur",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "buku",
+      "rasa": "ngantuk",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "kantor",
+        "pose": "lemas",
+        "benda": "laptop"
+      }
+    },
+    {
+      "label": "Kebiasaan",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Senjata Lembur",
+      "pose": "diam",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "kantor",
+        "pose": "diam",
+        "benda": "kosong"
+      }
+    },
+    {
+      "label": "Aliran Oksigen",
+      "pose": "angkat",
+      "latar": "kantor",
+      "benda": "botol",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [
+        "Aliran darah",
+        "Suplai oksigen",
+        "Kepala",
+        "Alami"
+      ]
+    },
+    {
+      "label": "Saraf Otak",
+      "pose": "tunjuk",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "otak_besar",
+        "pose": "diam",
+        "benda": "otak"
+      }
+    },
+    {
+      "label": "Fokus Terjaga",
+      "pose": "main_hp",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [
+        "Fokus",
+        "Kewaspadaan",
+        "Otak",
+        "Proses"
+      ]
+    },
+    {
+      "label": "Anti Ngantuk",
+      "pose": "segar",
+      "latar": "kantor",
+      "benda": "botol",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Solusi Praktis",
+      "pose": "pikir",
+      "latar": "kantor",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "kantor",
+        "pose": "lemas",
+        "benda": "kopi"
+      }
+    },
+    {
+      "label": "Yuk Cerita",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": false,
+    "catatan": [
+      "Narasi mengandung klaim berlebihan dan terlalu mutlak mengenai efektivitas permen karet dalam meningkatkan aliran darah ke kepala dan merangsang pusat kesadaran otak untuk mengatasi kantuk tanpa rujukan ilmiah yang memadai."
+    ]
+  },
+  "youtube": {
+    "judul": "Trik Mengatasi Kantuk Saat Lembur Tanpa Kopi",
+    "deskripsi": "Mengunyah permen karet saat lembur malam terbukti dapat membantu melancarkan aliran darah dan meningkatkan fokus secara alami. Yuk, bagikan pengalamanmu di kolom komentar jika pernah mencoba trik sederhana ini!",
+    "hashtag": [
+      "tipslembur",
+      "antimengantuk",
+      "produktivitas",
+      "ceritakantor"
+    ]
+  },
+  "musik": "semangat"
+}
