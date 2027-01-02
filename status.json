@@ -1,1 +1,1 @@
-{"kerja": "render", "aktif": "kritikus", "pesan": "Selesai", "selesai": ["kritikus"], "log": ["20:46:27 kritikus: menonton video"], "progres": 100, "keadaan": "selesai", "waktu": 1798897797}
+{"kerja": "render", "aktif": "pengunggah", "pesan": "mengunggah ke YouTube", "selesai": [], "log": ["20:50:28 pengunggah: mengunggah ke YouTube"], "progres": 95, "keadaan": "jalan", "waktu": 1798897828}
