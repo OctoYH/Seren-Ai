@@ -2,37 +2,33 @@
   "terbaik": [
     {
       "judul": "Kenapa Mandi Air Hangat Bikin Pikiran Kosong?",
-      "tayangan": 1343
+      "tayangan": 1366
+    },
+    {
+      "judul": "Kenapa Minum Kopi Malah Bikin Mengantuk?",
+      "tayangan": 1265
     },
     {
       "judul": "Kenapa Tidur Sering Tidak Nyenyak Padahal Sudah Lama?",
       "tayangan": 1261
     },
     {
-      "judul": "Kenapa Minum Kopi Malah Bikin Mengantuk?",
-      "tayangan": 1259
-    },
-    {
       "judul": "Kenapa Remaja Gampang Ikut Gaya Teman Sebaya?",
-      "tayangan": 1227
+      "tayangan": 1228
     },
     {
       "judul": "Kenapa Scrolling HP Bikin Badan Remuk Paginya?",
-      "tayangan": 1211
+      "tayangan": 1212
     }
   ],
   "terburuk": [
     {
-      "judul": "Kenapa Langsung Rebahan Malah Bikin Badan Makin Capek?",
-      "tayangan": 1112
+      "judul": "Cuci Piring Malam Hari Bikin Kepala Tenang?",
+      "tayangan": 12
     },
     {
       "judul": "Kenapa Menyapu Lantai Bisa Bikin Pikiran Jadi Tenang?",
       "tayangan": 12
-    },
-    {
-      "judul": "Cuci Piring Malam Hari Bikin Kepala Tenang?",
-      "tayangan": 11
     },
     {
       "judul": "Cara Mudah Atasi Susah Tidur dan Overthinking Malam Hari",
@@ -41,6 +37,10 @@
     {
       "judul": "Mata Berat Saat Kerja? Ini Cara Mengatasinya",
       "tayangan": 8
+    },
+    {
+      "judul": "Kenapa Habis Pensiun Gampang Lupa? Ini Penjelasannya",
+      "tayangan": 1
     }
   ]
 }

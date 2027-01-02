@@ -1,0 +1,153 @@
+{
+  "pilar": "curhat",
+  "riset": null,
+  "judul": "Kenapa Sering Merasa Semua Orang Menghakimi Kita?",
+  "kalimat": [
+    "Pernah nggak, pas baju kena noda dikit, kamu ngerasa satu ruangan lagi ngehakimi kamu?",
+    "Kenapa perasaan cemas itu bisa muncul begitu saja di kepala kita?",
+    "Hal itu terjadi karena kecenderungan otak kita yang mengira diri kita selalu menjadi pusat perhatian orang lain.",
+    "Kondisi tersebut bisa membuat kita merasa segala kesalahan kecil selalu diamati dan dinilai oleh orang di sekitar.",
+    "Padahal sebenarnya, kebanyakan orang lain sering kali terlalu sibuk memikirkan urusan dan kekurangan mereka sendiri.",
+    "Di masa remaja, wajar banget kalau kamu merasa cemas karena ingin diterima oleh lingkungan sekitar.",
+    "Perasaan gelisah itu memang nyata, tapi bisa jadi semua pikiran burukmu tentang omongan orang lain itu tidak benar.",
+    "Kalau rasa overthinking ini sering bikin kamu capek, jangan dipendam sendirian, ya.",
+    "Coba ceritakan kegelisahanmu ke orang dewasa yang kamu percaya, seperti orang tua atau guru di sekolah.",
+    "Berbagi cerita bisa membantu isi kepalamu jadi jauh lebih lega.",
+    "Coba tulis di komentar, apa hal sepele yang sering bikin kamu overthinking?"
+  ],
+  "visual": [
+    {
+      "label": "Dihakimi Orang",
+      "pose": "diam",
+      "latar": "sekolah",
+      "benda": "kosong",
+      "rasa": "kaget",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Asal Rasa Cemas",
+      "pose": "pikir",
+      "latar": "kamar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Efek Spotlight",
+      "pose": "tunjuk",
+      "latar": "sinar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Selalu Dinilai",
+      "pose": "lemas",
+      "latar": "sinar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Fokus Diri Sendiri",
+      "pose": "main_hp",
+      "latar": "taman",
+      "benda": "hp",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "teman",
+      "daftar": []
+    },
+    {
+      "label": "Wajar Dialami Remaja",
+      "pose": "pikir",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Pikiran Buruk",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "tanya",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Overthinking Capek",
+      "pose": "lemas",
+      "latar": "kamar",
+      "benda": "hp",
+      "rasa": "ngantuk",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Cerita Orang Dewasa",
+      "pose": "tunjuk",
+      "latar": "sekolah",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "orangtua",
+      "daftar": [
+        "orang tua",
+        "guru"
+      ]
+    },
+    {
+      "label": "Kepala Lega",
+      "pose": "senang",
+      "latar": "taman",
+      "benda": "hati",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "Tulis Komentar",
+      "pose": "angkat",
+      "latar": "kamar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": []
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Kenapa Kecil Hati Saat Noda Baju Dilihat Orang?",
+    "deskripsi": "Merasa semua orang memperhatikan kesalahan kecil kita adalah hal yang wajar, terutama di usia remaja. Cari tahu alasan ilmiahnya dan cara mengatasi rasa cemas berlebih ini.",
+    "hashtag": [
+      "psikologi",
+      "remaja",
+      "overthinking",
+      "kecemasan",
+      "kesehatanmental"
+    ]
+  },
+  "musik": "tenang"
+}
