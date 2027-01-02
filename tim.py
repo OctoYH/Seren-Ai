@@ -81,6 +81,7 @@ import riset
 ditolak = []
 for coba in range(3):     # ganti topik bila tidak ada jurnal yang cocok
     try:
+        lapor("naskah", "periset", "mencari sumber riset")
         RISET = riset.cari(agent, ide)
     except Exception as e:
         print("Riset gagal:", type(e).__name__, str(e)[:150], flush=True)

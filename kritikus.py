@@ -9,7 +9,7 @@ SAH = {"latar": "sinar kamar sekolah kantor kamar_mandi halaman otak_besar taman
 
 berkas = sorted(glob.glob("antrian/*.json"))[-1]
 naskah = json.load(open(berkas, encoding="utf-8"))
-lapor("render", "studio", "Kritikus menonton video", 92)
+lapor("render", "kritikus", "menonton video", 92)
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 video = client.files.upload(file="video_v2.mp4")
 for _ in range(60):

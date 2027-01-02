@@ -140,6 +140,8 @@ def buat(nama):
     return b if nilai.get("lolos") is True else None
 
 def pasang(kalimat, visual, pilar):
+    from lapor import lapor
+    lapor("render", "desainer", "menyiapkan ornamen", 1)
     kumpulan = LATAR.get(pilar)
     bebas = [n for n, v in enumerate(visual) if not (v.get("ilustrasi") or v.get("tirai") or v.get("rebah"))]
     if kumpulan:

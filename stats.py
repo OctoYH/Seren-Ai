@@ -4,6 +4,8 @@ import json, os, sys, urllib.request, urllib.parse, urllib.error
 k = [os.environ.get(n, "").strip() for n in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")]
 if not all(k):
     sys.exit(0)
+from lapor import lapor
+lapor("naskah", "analis", "membaca statistik penonton")
 try:
     token = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", urllib.parse.urlencode({
         "client_id": k[0], "client_secret": k[1], "refresh_token": k[2], "grant_type": "refresh_token"}).encode()))["access_token"]
