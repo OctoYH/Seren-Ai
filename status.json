@@ -1,1 +1,1 @@
-{"kerja": "render", "aktif": "studio", "pesan": "merekam suara Puck", "selesai": [], "log": ["20:48:10 studio: merekam suara Puck"], "progres": 2, "keadaan": "jalan", "waktu": 1798897690}
+{"kerja": "render", "aktif": "desainer", "pesan": "menyiapkan ornamen", "selesai": ["studio"], "log": ["20:48:10 studio: merekam suara Puck", "20:48:31 desainer: menyiapkan ornamen"], "progres": 1, "keadaan": "jalan", "waktu": 1798897711}
