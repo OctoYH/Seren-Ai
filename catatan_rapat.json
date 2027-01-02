@@ -2,27 +2,27 @@
   "rapat": [
     {
       "siapa": "perencana",
-      "teks": "Pilar relate sudah pas, tambahkan riset kecil agar makin kuat."
+      "teks": "Topik lansia kurang pas untuk pilar remaja, ganti targetnya."
     },
     {
       "siapa": "penulis",
-      "teks": "Naskah sudah padat, potong sedikit kata agar lebih mengalir cepat."
-    },
-    {
-      "siapa": "editor",
-      "teks": "Transisi antar adegan kurang mulus, percepat ritme potongan videonya."
+      "teks": "Judul menyinggung lansia padahal pilar remaja, perbaiki judulnya."
     },
     {
       "siapa": "sutradara",
-      "teks": "Pergerakan kamera terlalu monoton, variasikan sudut pandang di dapur."
+      "teks": "Transisi kamera masuk dan keluar terlalu monoton, variasikan gerakannya."
+    },
+    {
+      "siapa": "editor",
+      "teks": "Potongan gambar terlalu cepat, sesuaikan dengan tempo bacaan."
     },
     {
       "siapa": "animator",
-      "teks": "Teks label visual terlalu cepat hilang, durasi tampilkan ditambah."
+      "teks": "Gerakan objek otak kurang halus, buat animasinya lebih natural."
     },
     {
       "siapa": "pemeriksa",
-      "teks": "Latar tempat visual masih ada yang keliru, sesuaikan jadi dapur."
+      "teks": "Judul video tidak sinkron dengan pilar, segera selaraskan."
     }
   ],
   "pelajaran": [
@@ -31,6 +31,6 @@
     "Pastikan instruksi visual selaras dengan emosi pada naskah cerita.",
     "Hindari klaim medis asumtif dan gunakan bahasa yang lebih santai.",
     "Sertakan sumber jurnal di layar untuk memperkuat kredibilitas fakta.",
-    "Sesuaikan bahasa naskah riset agar tetap santai dan mudah dicerna."
+    "Selaraskan pilar konten dengan judul agar tepat sasaran."
   ]
 }

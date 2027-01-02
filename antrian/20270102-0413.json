@@ -1,0 +1,178 @@
+{
+  "pilar": "remaja",
+  "riset": {
+    "bagian": "kosong",
+    "judul": "Exercise training increases size of hippocampus and improves memory.",
+    "jurnal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "tahun": "2011",
+    "url": "https://doi.org/10.1073/pnas.1015950108",
+    "temuan": "latihan fisik terbukti meningkatkan ukuran bagian otak yang memengaruhi memori"
+  },
+  "judul": "Beneran, Jalan Kaki Bikin Otak Lansia Nggak Gampang Ciut?",
+  "kalimat": [
+    "Pernahkah kamu merasa gampang lupa naruh kunci rumah setelah pensiun?",
+    "Kondisi ini terjadi karena ukuran otak bisa menyusut seiring bertambahnya usia akibat berkurangnya aliran darah.",
+    "Penurunan aliran darah ini membuat volume bagian otak yang mengatur memori ikut mengecil.",
+    "Sebaliknya, aktivitas fisik yang teratur bisa melancarkan suplai oksigen dan membantu merangsang pertumbuhan sel baru.",
+    "Sebuah penelitian tahun 2011 menemukan: latihan fisik terbukti meningkatkan ukuran bagian otak yang memengaruhi memori.",
+    "Saat kamu jalan santai keliling kompleks, peredaran darah ke kepala menjadi lebih lancar.",
+    "Aliran darah yang lancar ini membantu menutrisi sel-sel saraf agar tetap berfungsi optimal.",
+    "Kamu bisa memulainya dengan melangkah ringan di sekitar rumah setiap pagi.",
+    "Kegiatan sederhana ini menjaga tubuh tetap bugar dan memori tetap tajam.",
+    "Yuk, mulai rutin jalan kaki setiap pagi!"
+  ],
+  "visual": [
+    {
+      "label": "GAMPANG LUPA",
+      "pose": "pikir",
+      "latar": "sinar",
+      "benda": "tanya",
+      "rasa": "bingung",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "sekolah",
+        "pose": "senang",
+        "benda": "kosong"
+      }
+    },
+    {
+      "label": "OTAK MENYUSUT",
+      "pose": "lemas",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "ngantuk",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "bintang",
+        "pose": "diam",
+        "benda": "otak"
+      }
+    },
+    {
+      "label": "FAKTA RISET",
+      "pose": "tunjuk",
+      "latar": "kantor",
+      "benda": "buku",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [
+        "Jurnal PNAS",
+        "Tahun 2011",
+        "Memori Otak",
+        "Latihan Fisik"
+      ],
+      "kunci": {
+        "latar": "sekolah",
+        "pose": "tunjuk",
+        "benda": "kosong"
+      }
+    },
+    {
+      "label": "JALAN SANTAI",
+      "pose": "angkat",
+      "latar": "halaman",
+      "benda": "matahari",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "perpustakaan",
+        "pose": "tunjuk",
+        "benda": "buku"
+      }
+    },
+    {
+      "label": "LANGKAH MUDAH",
+      "pose": "angkat",
+      "latar": "taman",
+      "benda": "kosong",
+      "rasa": "senang",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "YUK COBA",
+      "pose": "senang",
+      "latar": "sinar",
+      "benda": "hati",
+      "rasa": "senang",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": [],
+      "kunci": {
+        "latar": "taman",
+        "pose": "diam",
+        "benda": "buku"
+      }
+    },
+    {
+      "label": "NUTRISI SEL",
+      "pose": "senang",
+      "latar": "otak_besar",
+      "benda": "otak",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "LANGKAH PAGI",
+      "pose": "angkat",
+      "latar": "taman",
+      "benda": "matahari",
+      "rasa": "kosong",
+      "kamera": "keluar",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "TUBUH BUGAR",
+      "pose": "senang",
+      "latar": "halaman",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "diam",
+      "teman": "kosong",
+      "daftar": []
+    },
+    {
+      "label": "AYO JALAN",
+      "pose": "tunjuk",
+      "latar": "sinar",
+      "benda": "kosong",
+      "rasa": "kosong",
+      "kamera": "masuk",
+      "teman": "kosong",
+      "daftar": []
+    }
+  ],
+  "pemeriksa": {
+    "layak": true,
+    "catatan": [
+      "Klaim medis mengenai penyusutan otak akibat berkurangnya aliran darah dan penelitian tahun 2011 (referensi terkenal terkait hippocampus dan exercise oleh Erickson et al. di PNAS) secara ilmiah valid dan selaras dengan literatur neurosains.",
+      "Visual dan teks sudah konsisten dan aman."
+    ]
+  },
+  "pemeriksa_naskah": {
+    "layak": true,
+    "catatan": []
+  },
+  "youtube": {
+    "judul": "Kenapa Habis Pensiun Gampang Lupa? Ini Penjelasannya",
+    "deskripsi": "Penyusutan volume otak seiring bertambahnya usia bisa diatasi dengan rutin jalan santai di pagi hari. Berdasarkan penelitian, aktivitas fisik terbukti membantu melancarkan aliran darah dan menjaga ketajaman memori.\n\nSumber: Proceedings of the National Academy of Sciences of the United States of America (2011) https://doi.org/10.1073/pnas.1015950108",
+    "hashtag": [
+      "kesehatanotak",
+      "tipslansia",
+      "jagakesehatan",
+      "jalanpagi"
+    ]
+  },
+  "musik": "tenang"
+}
